@@ -1,6 +1,6 @@
 {
   "name": "fusioncss",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "Responsive CSS framework",
   "devDependencies": {
     "@parcel/transformer-less": "^2.8.3",
@@ -14,7 +14,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/paularlott/fusionCSS.git"
+    "url": "https://github.com/paularlott/fusionCSS"
   },
   "author": "Paul Arlott",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "build-docs": "panini --root=./docs_src/ --layouts=./docs_src/layouts/ --partials=./docs_src/partials/ --helpers=./docs_src/helpers/ --data=./docs_src/data/ --output=./docs/ ./docs_src/*.html",
     "watch-less": "onchange \"./less/**/*.less\" -- npm-run-all -l -p build-themes build-single",
     "watch-js": "onchange \"./js/src/**/*.js\" -- npm run build-js",
-		"watch": "npm-run-all -l -p watch-less watch-js",
+    "watch": "npm-run-all -l -p watch-less watch-js",
     "clean": "rimraf ./css/* ./js/*.js ./docs/*.html"
   }
 }

@@ -1,6 +1,6 @@
 <a href="http://fusioncss.com/"><img src="artwork/logo.png" alt="fusionCSS" /></a>
 
-fusionCSS V3.3.1
+fusionCSS V3.4.0
 ====
 
 [http://fusioncss.com](http://fusioncss.com)

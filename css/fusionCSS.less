@@ -995,239 +995,241 @@ button {
 	}
 }
 .makeFlexGrid(@flexGridEnabled, @rowName) when (@flexGridEnabled = true) {
-	.@{rowName} {
-		clear: both;
-		display: flex;
-		flex-wrap: wrap;
+  .@{rowName} {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
 
-		.@{rowName} {
-			margin-left: -(@colGutter / 2);
-			margin-right: -(@colGutter / 2);
-		}
+    .@{rowName} {
+      margin-left: -(@colGutter / 2);
+      margin-right: -(@colGutter / 2);
+    }
 
-		&.flex-wrap-reverse {
-			flex-wrap: wrap-reverse;
-		}
-		&.flex-row-reverse {
-			flex-direction: row-reverse;
-		}
-		&.flex-column {
-			flex-direction: column;
-		}
-		&.flex-column-reverse {
-			flex-direction: column-reverse;
-		}
+    &.flex-wrap-reverse {
+      flex-wrap: wrap-reverse;
+    }
+    &.flex-row-reverse {
+      flex-direction: row-reverse;
+    }
+    &.flex-column {
+      flex-direction: column;
+    }
+    &.flex-column-reverse {
+      flex-direction: column-reverse;
+    }
 
-		&.justify-content-center {
-			justify-content: center;
-		}
-		&.justify-content-start {
-			justify-content: flex-start;
-		}
-		&.justify-content-end {
-			justify-content: flex-end;
-		}
-		&.justify-content-around {
-			justify-content: space-around;
-		}
-		&.justify-content-between {
-			justify-content: space-between;
-		}
+    &.justify-content-center {
+      justify-content: center;
+    }
+    &.justify-content-start {
+      justify-content: flex-start;
+    }
+    &.justify-content-end {
+      justify-content: flex-end;
+    }
+    &.justify-content-around {
+      justify-content: space-around;
+    }
+    &.justify-content-between {
+      justify-content: space-between;
+    }
 
-		&.align-items-start {
-			align-items: flex-start;
-		}
-		&.align-items-end {
-			align-items: flex-end;
-		}
-		&.align-items-center {
-			align-items: center;
-		}
-		&.align-items-stretch {
-			align-items: stretch;
-		}
-		&.align-items-baseline {
-			align-items: baseline;
-		}
-		&.align-items-stretch {
-			align-items: stretch;
-		}
+    &.align-items-start {
+      align-items: flex-start;
+    }
+    &.align-items-end {
+      align-items: flex-end;
+    }
+    &.align-items-center {
+      align-items: center;
+    }
+    &.align-items-stretch {
+      align-items: stretch;
+    }
+    &.align-items-baseline {
+      align-items: baseline;
+    }
 
-		.makeGrid(@gridEnabled, @colName, @offsetName, @orderName, @tinyName, @smallName, @mediumName, @largeName, @extraLargeName) when (@gridEnabled = true) {
+    .makeGrid(@gridEnabled, @colName, @offsetName, @orderName, @tinyName, @smallName, @mediumName, @largeName, @extraLargeName)
+      when
+      (@gridEnabled = true) {
+      [class*="@{colName}"] {
+        display: block;
+        min-height: 1px;
+        padding-left: (@colGutter / 2);
+        padding-right: (@colGutter / 2);
+        width: 100%;
+        float: none;
+        position: static;
 
-			[class*="@{colName}"] {
-				display: block;
-				min-height: 1px;
-				padding-left: (@colGutter / 2);
-				padding-right: (@colGutter / 2);
-				width: 100%;
-				float: none;
-				position: static;
+        &.no-left-gutter {
+          padding-left: 0;
+        }
 
-				&.no-left-gutter {
-					padding-left: 0;
-				}
+        &.no-right-gutter {
+          padding-right: 0;
+        }
 
-				&.no-right-gutter {
-					padding-right: 0;
-				}
+        &.no-gutter {
+          padding-left: 0;
+          padding-right: 0;
+        }
+      }
 
-				&.no-gutter {
-					padding-left: 0;
-					padding-right: 0;
-				}
-			}
+      // Build a row of columns
+      .makeRow(@spanName) {
+        // Trim trailing - from span names
+        @spanNameClean: replace(@spanName, "-$", "");
+        @colWidth: percentage(((100 / @numColumns) / 100));
 
-			// Build a row of columns
-			.makeRow(@spanName) {
-				// Trim trailing - from span names
-				@spanNameClean: replace(@spanName, "-$", "");
-				@colWidth: percentage(((100 / @numColumns) / 100));
+        &.flex-@{spanNameClean}-row {
+          flex-direction: row;
+        }
+        &.flex-@{spanNameClean}-row-reverse {
+          flex-direction: row-reverse;
+        }
+        &.flex-@{spanNameClean}-column {
+          flex-direction: column;
+        }
+        &.flex-@{spanNameClean}-column-reverse {
+          flex-direction: column-reverse;
+        }
 
-				&.flex-@{spanNameClean}-row {
-					flex-direction: row;
-				}
-				&.flex-@{spanNameClean}-row-reverse {
-					flex-direction: row-reverse;
-				}
-				&.flex-@{spanNameClean}-column {
-					flex-direction: column;
-				}
-				&.flex-@{spanNameClean}-column-reverse {
-					flex-direction: column-reverse;
-				}
+        &.justify-content-@{spanNameClean}-center {
+          justify-content: center;
+        }
+        &.justify-content-@{spanNameClean}-start {
+          justify-content: flex-start;
+        }
+        &.justify-content-@{spanNameClean}-end {
+          justify-content: flex-end;
+        }
+        &.justify-content-@{spanNameClean}-around {
+          justify-content: space-around;
+        }
+        &.justify-content-@{spanNameClean}-between {
+          justify-content: space-between;
+        }
 
-				&.justify-content-@{spanNameClean}-center {
-					justify-content: center;
-				}
-				&.justify-content-@{spanNameClean}-start {
-					justify-content: flex-start;
-				}
-				&.justify-content-@{spanNameClean}-end {
-					justify-content: flex-end;
-				}
-				&.justify-content-@{spanNameClean}-around {
-					justify-content: space-around;
-				}
-				&.justify-content-@{spanNameClean}-between {
-					justify-content: space-between;
-				}
+        &.align-items-@{spanNameClean}-start {
+          align-items: flex-start;
+        }
+        &.align-items-@{spanNameClean}-end {
+          align-items: flex-end;
+        }
+        &.align-items-@{spanNameClean}-center {
+          align-items: center;
+        }
+        &.align-items-@{spanNameClean}-stretch {
+          align-items: stretch;
+        }
+        &.align-items-@{spanNameClean}-baseline {
+          align-items: baseline;
+        }
+        &.align-items-@{spanNameClean}-stretch {
+          align-items: stretch;
+        }
 
-				&.align-items-@{spanNameClean}-start {
-					align-items: flex-start;
-				}
-				&.align-items-@{spanNameClean}-end {
-					align-items: flex-end;
-				}
-				&.align-items-@{spanNameClean}-center {
-					align-items: center;
-				}
-				&.align-items-@{spanNameClean}-stretch {
-					align-items: stretch;
-				}
-				&.align-items-@{spanNameClean}-baseline {
-					align-items: baseline;
-				}
-				&.align-items-@{spanNameClean}-stretch {
-					align-items: stretch;
-				}
+        [class*="@{colName}"] {
+          &.left-gutter-@{spanNameClean} {
+            padding-left: @colGutter / 2;
+          }
 
-				[class*="@{colName}"] {
-					&.left-gutter-@{spanNameClean} {
-						padding-left: @colGutter / 2;
-					}
+          &.no-left-gutter-@{spanNameClean} {
+            padding-left: 0;
+          }
 
-					&.no-left-gutter-@{spanNameClean} {
-						padding-left: 0;
-					}
+          &.right-gutter-@{spanNameClean} {
+            padding-right: @colGutter / 2;
+          }
 
-					&.right-gutter-@{spanNameClean} {
-						padding-right: @colGutter / 2;
-					}
+          &.no-right-gutter-@{spanNameClean} {
+            padding-right: 0;
+          }
 
-					&.no-right-gutter-@{spanNameClean} {
-						padding-right: 0;
-					}
+          &.gutter-@{spanNameClean} {
+            padding-left: @colGutter / 2;
+            padding-right: @colGutter / 2;
+          }
 
-					&.gutter-@{spanNameClean} {
-						padding-left: @colGutter / 2;
-						padding-right: @colGutter / 2;
-					}
+          &.no-gutter-@{spanNameClean} {
+            padding-left: 0;
+            padding-right: 0;
+          }
+        }
 
-					&.no-gutter-@{spanNameClean} {
-						padding-left: 0;
-						padding-right: 0;
-					}
-				}
+        .makeCols(@name, @span) when (@span > 0) {
+          .@{colName}@{name}@{span} {
+            width: @colWidth + (@colWidth * (@span - 1));
+          }
 
-				.makeCols(@name, @span) when (@span > 0) {
-					.@{colName}@{name}@{span} {
-						width: @colWidth + (@colWidth * (@span - 1));
-					}
+          // If in bootstrap compatible mode
+          .makeOffset(@colName) when (@colName = col-) {
+            .@{colName}@{name}@{offsetName}@{span} {
+              margin-left: @colWidth * @span;
+            }
 
-					// If in bootstrap compatible mode
-					.makeOffset(@colName) when (@colName = col-) {
-						.@{colName}@{name}@{offsetName}@{span} {
-							margin-left: @colWidth * @span;
-						}
+            .@{colName}@{name}@{orderName}@{span} {
+              order: @span;
+            }
+          }
+          // Else in fusionCSS
+          .makeOffset(@colName) when not (@colName = col-) {
+            .@{offsetName}@{name}@{span} {
+              margin-left: @colWidth * @span;
+            }
 
-						.@{colName}@{name}@{orderName}@{span} {
-							order: @span;
-						}
-					}
-					// Else in fusionCSS
-					.makeOffset(@colName) when not (@colName = col-) {
-						.@{offsetName}@{name}@{span} {
-							margin-left: @colWidth * @span;
-						}
+            .@{orderName}@{name}@{span} {
+              order: @span;
+            }
+          }
+          .makeOffset(@colName);
 
-						.@{orderName}@{name}@{span} {
-							order: @span;
-						}
-					}
-					.makeOffset(@colName);
+          .makeCols(@name, @span - 1);
+        }
 
-					.makeCols(@name, @span - 1);
-				}
+        .makeCols(@spanName, @numColumns);
+      }
 
-				.makeCols(@spanName, @numColumns);
-			}
+      .makeRow(@tinyName);
 
-			.makeRow(@tinyName);
+      @media (min-width: @breakpoint-s) {
+        .makeRow(@smallName);
+      }
 
-			@media (min-width: @breakpoint-s) {
-				.makeRow(@smallName);
-			}
+      @media (min-width: @breakpoint-m) {
+        .makeRow(@mediumName);
+      }
 
-			@media (min-width: @breakpoint-m) {
-				.makeRow(@mediumName);
-			}
+      @media (min-width: @breakpoint-l) {
+        .makeRow(@largeName);
+      }
 
-			@media (min-width: @breakpoint-l) {
-				.makeRow(@largeName);
-			}
+      @media (min-width: @breakpoint-x) {
+        .makeRow(@extraLargeName);
+      }
+    }
 
-			@media (min-width: @breakpoint-x) {
-				.makeRow(@extraLargeName);
-			}
-		}
+    // Build the grid for fusionCSS
+    .makeGrid(@fusionCSSStyle, span-, offset-, order-, t, s, m, l, x);
 
-		// Build the grid for fusionCSS
-		.makeGrid(@fusionCSSStyle, span-, offset-, order-, t, s, m, l, x);
-
-		// Build the grid for Bootstap 3
-		.makeGrid(@bootstrap3Style, col-, offset-, order-, xs-, sm-, md-, lg-, xl-);
-	}
+    // Build the grid for Bootstap 3
+    .makeGrid(@bootstrap3Style, col-, offset-, order-, xs-, sm-, md-, lg-, xl-);
+  }
 }
 
 .makeFlexGrid(@withFlexGrid, @flexRowName);
 
 // If using float grid then we need to allow flex rows in rows or rows in flex rows
-.nestFlexInFloat(@flexGridEnabled, @floatGridEnabled, @rowName) when (@flexGridEnabled = true) and (@floatGridEnabled = true) {
-	.row .@{rowName},
-	.@{rowName} .row {
-		&:extend(.row .row);
-	}
+.nestFlexInFloat(@flexGridEnabled, @floatGridEnabled, @rowName)
+  when
+  (@flexGridEnabled = true)
+  and
+  (@floatGridEnabled = true) {
+  .row .@{rowName},
+  .@{rowName} .row {
+    &:extend(.row .row);
+  }
 }
 .nestFlexInFloat(@withFlexGrid, @withFloatGrid, @flexRowName);
 
@@ -1857,52 +1859,52 @@ form {
 // fusionCSS Mixins
 
 .transition(@prop: all, @time: 150ms, @ease: ease) {
-	transition: @prop @time @ease;
+  transition: @prop @time @ease;
 }
 
 .transform(@rotation: 0deg, @scale: 1, @skew: 0deg, @translatex: 0, @translatey: 0) {
-	transform: rotate(@rotation) scale(@scale) skew(@skew) translate(@translatex, @translatey);
+  transform: rotate(@rotation) scale(@scale) skew(@skew)
+    translate(@translatex, @translatey);
 }
 
 .rotate(@rotation) {
-	transform: rotate(@rotation);
+  transform: rotate(@rotation);
 }
 
 .scale(@scale) {
-	transform: scale(@scale);
+  transform: scale(@scale);
 }
 
 .skew(@skew, @skew2: 0) {
-	transform: skew(@skew, @skew2);
+  transform: skew(@skew, @skew2);
 }
 
 .translate(@translatex, @translatey) {
-	transform: translate(@translatex, @translatey);
+  transform: translate(@translatex, @translatey);
 }
 
 .tint(@direction, @start, @end) {
-	background-image: linear-gradient(@direction, @start, @end);
+  background-image: linear-gradient(@direction, @start, @end);
 }
 
 .gradient(@direction, @start, @end) {
-	background-color: @start;
-	.tint(@direction, @start, @end);
+  background-color: @start;
+  .tint(@direction, @start, @end);
 }
 
 .transform-origin(@x:center, @y:center) {
-	transform-origin: @x @y;
+  transform-origin: @x @y;
 }
 
 .user-select(@select: none) {
-	-webkit-touch-callout: @select;
-	-webkit-user-select: @select;
-	-moz-user-select: @select;
-	-ms-user-select: @select;
-	user-select: @select;
+  -webkit-touch-callout: @select;
+  -webkit-user-select: @select;
+  -ms-user-select: @select;
+  user-select: @select;
 }
 
 .font-size-ems(@sizepx, @basesizepx: 16px) {
-	font-size: (@sizepx / @basesizepx) * 1em;
+  font-size: (@sizepx / @basesizepx) * 1em;
 }
 
 
@@ -2603,11 +2605,6 @@ blockquote {
 	margin: -1;
 }
 
-// IE10 Metro, see http://timkadlec.com/2012/10/ie10-snap-mode-and-responsive-design/
-@-ms-viewport{
-	width: device-width;
-}
-
 // Clear floats
 .clear {
 	content: " ";
@@ -2623,7 +2620,6 @@ img {
 	max-width: 100%;
 	height: auto;
 	border: none;
-	-ms-interpolation-mode: bicubic;
 	vertical-align: middle;
 }
 
@@ -2686,137 +2682,166 @@ img {
 	transform: translateX(-50%);
 }
 
-.show { display: initial !important };
-.hide { display: none !important; };
+.show {
+  display: initial !important;
+}
+.hide {
+  display: none !important;
+}
 
 .makeVisibleHidden(@visibleHiddenEnabled) when (@visibleHiddenEnabled = true) {
-	.makeVisibility(@gridEnabled, @visTinyName, @visSmallName, @visMediumName, @visLargeName, @visXLargeName) when (@gridEnabled = true) {
-		.visible-@{visTinyName}, .visible-phone,
-		.visible-@{visTinyName}-block, .visible-@{visTinyName}-inline, .visible-@{visTinyName}-inline-block,
-		.visible-@{visSmallName}, .visible-tablet,
-		.visible-@{visSmallName}-block, .visible-@{visSmallName}-inline, .visible-@{visSmallName}-inline-block,
-		.visible-@{visMediumName}, .visible-desktop,
-		.visible-@{visMediumName}-block, .visible-@{visMediumName}-inline, .visible-@{visMediumName}-inline-block,
-		.visible-@{visLargeName},
-		.visible-@{visLargeName}-block, .visible-@{visLargeName}-inline, .visible-@{visLargeName}-inline-block,
-		.visible-@{visXLargeName},
-		.visible-@{visXLargeName}-block, .visible-@{visXLargeName}-inline, .visible-@{visXLargeName}-inline-block {
-			display: none !important;
-		}
+  .makeVisibility(@gridEnabled, @visTinyName, @visSmallName, @visMediumName, @visLargeName, @visXLargeName)
+    when
+    (@gridEnabled = true) {
+    .visible-@{visTinyName},
+    .visible-phone,
+    .visible-@{visTinyName}-block,
+    .visible-@{visTinyName}-inline,
+    .visible-@{visTinyName}-inline-block,
+    .visible-@{visSmallName},
+    .visible-tablet,
+    .visible-@{visSmallName}-block,
+    .visible-@{visSmallName}-inline,
+    .visible-@{visSmallName}-inline-block,
+    .visible-@{visMediumName},
+    .visible-desktop,
+    .visible-@{visMediumName}-block,
+    .visible-@{visMediumName}-inline,
+    .visible-@{visMediumName}-inline-block,
+    .visible-@{visLargeName},
+    .visible-@{visLargeName}-block,
+    .visible-@{visLargeName}-inline,
+    .visible-@{visLargeName}-inline-block,
+    .visible-@{visXLargeName},
+    .visible-@{visXLargeName}-block,
+    .visible-@{visXLargeName}-inline,
+    .visible-@{visXLargeName}-inline-block {
+      display: none !important;
+    }
 
-		@media (max-width: (@breakpoint-s - 1)) {
-			.visible-@{visTinyName}, .visible-phone {
-				display: inherit !important;
-			}
+    @media (max-width: (@breakpoint-s - 1)) {
+      .visible-@{visTinyName},
+      .visible-phone {
+        display: inherit !important;
+      }
 
-			.hidden-@{visTinyName}, .hidden-phone {
-				display: none !important;
-			}
+      .hidden-@{visTinyName},
+      .hidden-phone {
+        display: none !important;
+      }
 
-			.visible-@{visTinyName}-block {
-				display: block !important;
-			}
+      .visible-@{visTinyName}-block {
+        display: block !important;
+      }
 
-			.visible-@{visTinyName}-inline {
-				display: inline !important;
-			}
+      .visible-@{visTinyName}-inline {
+        display: inline !important;
+      }
 
-			.visible-@{visTinyName}-inline-block {
-				display: inline-block !important;
-			}
-		}
+      .visible-@{visTinyName}-inline-block {
+        display: inline-block !important;
+      }
+    }
 
-		@media (min-width: @breakpoint-s) and (max-width: (@breakpoint-m - 1)) {
-			.visible-@{visSmallName}, .visible-tablet {
-				display: inherit !important;
-			}
+    @media (min-width: @breakpoint-s) and (max-width: (@breakpoint-m - 1)) {
+      .visible-@{visSmallName},
+      .visible-tablet {
+        display: inherit !important;
+      }
 
-			.hidden-@{visSmallName}, .hidden-tablet {
-				display: none !important;
-			}
+      .hidden-@{visSmallName},
+      .hidden-tablet {
+        display: none !important;
+      }
 
-			.visible-@{visSmallName}-block {
-				display: block !important;
-			}
+      .visible-@{visSmallName}-block {
+        display: block !important;
+      }
 
-			.visible-@{visSmallName}-inline {
-				display: inline !important;
-			}
+      .visible-@{visSmallName}-inline {
+        display: inline !important;
+      }
 
-			.visible-@{visSmallName}-inline-block {
-				display: inline-block !important;
-			}
-		}
+      .visible-@{visSmallName}-inline-block {
+        display: inline-block !important;
+      }
+    }
 
-		@media (min-width: @breakpoint-m) and (max-width: (@breakpoint-l - 1)) {
-			.visible-@{visMediumName}, .visible-desktop {
-				display: inherit !important;
-			}
+    @media (min-width: @breakpoint-m) and (max-width: (@breakpoint-l - 1)) {
+      .visible-@{visMediumName},
+      .visible-desktop {
+        display: inherit !important;
+      }
 
-			.hidden-@{visMediumName}, .hidden-desktop {
-				display: none !important;
-			}
+      .hidden-@{visMediumName},
+      .hidden-desktop {
+        display: none !important;
+      }
 
-			.visible-@{visMediumName}-block {
-				display: block !important;
-			}
+      .visible-@{visMediumName}-block {
+        display: block !important;
+      }
 
-			.visible-@{visMediumName}-inline {
-				display: inline !important;
-			}
+      .visible-@{visMediumName}-inline {
+        display: inline !important;
+      }
 
-			.visible-@{visMediumName}-inline-block {
-				display: inline-block !important;
-			}
-		}
-		@media (min-width: @breakpoint-l) and (max-width: (@breakpoint-x - 1)) {
-			.visible-@{visLargeName}, .visible-desktop {
-				display: inherit !important;
-			}
+      .visible-@{visMediumName}-inline-block {
+        display: inline-block !important;
+      }
+    }
+    @media (min-width: @breakpoint-l) and (max-width: (@breakpoint-x - 1)) {
+      .visible-@{visLargeName},
+      .visible-desktop {
+        display: inherit !important;
+      }
 
-			.hidden-@{visLargeName}, .hidden-desktop {
-				display: none !important;
-			}
+      .hidden-@{visLargeName},
+      .hidden-desktop {
+        display: none !important;
+      }
 
-			.visible-@{visLargeName}-block {
-				display: block !important;
-			}
+      .visible-@{visLargeName}-block {
+        display: block !important;
+      }
 
-			.visible-@{visLargeName}-inline {
-				display: inline !important;
-			}
+      .visible-@{visLargeName}-inline {
+        display: inline !important;
+      }
 
-			.visible-@{visLargeName}-inline-block {
-				display: inline-block !important;
-			}
-		}
-		@media (min-width: @breakpoint-x) {
-			.visible-@{visXLargeName}, .visible-desktop {
-				display: inherit !important;
-			}
+      .visible-@{visLargeName}-inline-block {
+        display: inline-block !important;
+      }
+    }
+    @media (min-width: @breakpoint-x) {
+      .visible-@{visXLargeName},
+      .visible-desktop {
+        display: inherit !important;
+      }
 
-			.hidden-@{visXLargeName}, .hidden-desktop {
-				display: none !important;
-			}
+      .hidden-@{visXLargeName},
+      .hidden-desktop {
+        display: none !important;
+      }
 
-			.visible-@{visXLargeName}-block {
-				display: block !important;
-			}
+      .visible-@{visXLargeName}-block {
+        display: block !important;
+      }
 
-			.visible-@{visXLargeName}-inline {
-				display: inline !important;
-			}
+      .visible-@{visXLargeName}-inline {
+        display: inline !important;
+      }
 
-			.visible-@{visXLargeName}-inline-block {
-				display: inline-block !important;
-			}
-		}
-	}
+      .visible-@{visXLargeName}-inline-block {
+        display: inline-block !important;
+      }
+    }
+  }
 
-	// Build the visibility for fusionCSS
-	.makeVisibility(@fusionCSSStyle, t, s, m, l, x);
+  // Build the visibility for fusionCSS
+  .makeVisibility(@fusionCSSStyle, t, s, m, l, x);
 
-	// Build the visibility for Bootstrap 3
-	.makeVisibility(@bootstrap3Style, xs, sm, md, lg, xl);
+  // Build the visibility for Bootstrap 3
+  .makeVisibility(@bootstrap3Style, xs, sm, md, lg, xl);
 }
 .makeVisibleHidden(@visibleHidden);
