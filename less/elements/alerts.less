@@ -10,41 +10,45 @@
 		&:hover {
 			text-decoration: none;
 		}
+
+		&:focus-visible {
+			outline-color: currentColor;
+		}
 	}
 
 	&.success {
-		color: @alertColorSuccessFg;
-		background-color: @alertColorSuccessBg;
+		color: var(--fc-on-success);
+		background-color: var(--fc-success);
 
 		a {
-			color: @alertColorSuccessFg;
+			color: var(--fc-on-success);
 		}
 	}
 
 	&.error {
-		color: @alertColorErrorFg;
-		background-color: @alertColorErrorBg;
+		color: var(--fc-on-error);
+		background-color: var(--fc-error);
 
 		a {
-			color: @alertColorErrorFg;
+			color: var(--fc-on-error);
 		}
 	}
 
 	&.warning {
-		color: @alertColorWarningFg;
-		background-color: @alertColorWarningBg;
+		color: var(--fc-on-warning);
+		background-color: var(--fc-warning);
 
 		a {
-			color: @alertColorWarningFg;
+			color: var(--fc-on-warning);
 		}
 	}
 
 	&.info {
-		color: @alertColorInfoFg;
-		background-color: @alertColorInfoBg;
+		color: var(--fc-on-info);
+		background-color: var(--fc-info);
 
 		a {
-			color: @alertColorInfoFg;
+			color: var(--fc-on-info);
 		}
 	}
 }

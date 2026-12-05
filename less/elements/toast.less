@@ -1,7 +1,7 @@
 // Toast popup
 #toast {
-	color: @toastFgColor;
-	background-color: @toastBgColor;
+	color: var(--fc-toast-fg);
+	background-color: var(--fc-toast-bg);
 	position: fixed;
 	z-index: 9008;
 	bottom:  -100px;
@@ -18,11 +18,15 @@
 		float: right;
 		display: inline-block;
 		margin-left: 1.5rem;
-		color: @toastFgColor;
+		color: inherit;
 		text-transform: uppercase;
 
 		&:hover {
 			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline-color: currentColor;
 		}
 	}
 
@@ -37,27 +41,27 @@
 	}
 
 	&.success {
-		color: @alertColorSuccessFg;
-		background-color: @alertColorSuccessBg;
+		color: var(--fc-on-success);
+		background-color: var(--fc-success);
 	}
 
 	&.error {
-		color: @alertColorErrorFg;
-		background-color: @alertColorErrorBg;
+		color: var(--fc-on-error);
+		background-color: var(--fc-error);
 	}
 
 	&.warning {
-		color: @alertColorWarningFg;
-		background-color: @alertColorWarningBg;
+		color: var(--fc-on-warning);
+		background-color: var(--fc-warning);
 	}
 
 	&.primary {
-		color: @colorPrimaryText;
-		background-color: @colorPrimary;
+		color: var(--fc-on-primary);
+		background-color: var(--fc-primary);
 	}
 
 	&.accent {
-		color: @colorAccentText;
-		background-color: @colorAccent;
+		color: var(--fc-on-accent);
+		background-color: var(--fc-accent);
 	}
 }

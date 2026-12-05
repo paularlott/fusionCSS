@@ -5,7 +5,7 @@
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background-color: @black-alpha-26;
+	background-color: var(--fc-overlay);
 	cursor: pointer;
 	z-index: 9010;
 
@@ -22,7 +22,8 @@
 	max-width: 16rem;
 	height: 100%;
 	overflow-y: auto;
-	background-color: @slideInBg;
+	color: var(--fc-slidein-fg);
+	background-color: var(--fc-slidein-bg);
 	z-index: 9020;
 	display: block;
 	.transition();
@@ -32,11 +33,11 @@
 	&.slideInMenuShow {
 		opacity: 1;
 		width: 80%;
-		box-shadow: 3px 0 6px rgba(0,0,0,0.16), 3px 0 6px rgba(0,0,0,0.23);
+		box-shadow: var(--fc-shadow-slidein);
 	}
 
 	a {
-		color: @slideInLink;
+		color: var(--fc-slidein-fg);
 		padding: .75rem 1rem;
 		display: block;
 		white-space: nowrap;
@@ -45,7 +46,11 @@
 		text-decoration: none;
 
 		&:hover {
-			background-color: @slideInLinkHoverBg;
+			background-color: var(--fc-slidein-hover);
+		}
+
+		&:focus-visible {
+			outline-offset: -2px;
 		}
 	}
 
@@ -57,7 +62,7 @@
 		& + ul {
 			margin-top: .5rem;
 			padding-top: .5rem;
-			border-top: 1px solid @colorDivider;
+			border-top: 1px solid var(--fc-border);
 		}
 	}
 

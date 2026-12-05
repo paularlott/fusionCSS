@@ -1,0 +1,510 @@
+//////////////////////////////////////////////////////////////////////
+//
+// Colour tokens and colour modes.
+//
+// Every colour the components use is read from a CSS custom property
+// (--fc-*). This file writes those properties from the LESS variables,
+// once for light mode and once for dark mode, and picks the mode:
+//
+//   :root, [data-theme="light"]          light values
+//   @media (prefers-color-scheme: dark)  dark values unless the page
+//                                        sets data-theme="light"
+//   [data-theme="dark"]                  dark values
+//
+// With @fcEnforceContrast the values are checked against the surfaces
+// they sit on and nudged until they meet WCAG 2.2 AA.
+//
+//////////////////////////////////////////////////////////////////////
+
+// Composite a translucent colour over an opaque one.
+.fc-flat(@c; @over) when (alpha(@c) < 1) {
+	@r: mix(fade(@c, 100%), @over, alpha(@c) * 100%);
+}
+.fc-flat(@c; @over) when (default()) {
+	@r: @c;
+}
+
+// WCAG contrast ratio of two colours. A translucent colour is composited
+// over the other one first.
+.fc-ratio(@a; @b) {
+	@fb: .fc-flat(@b; #808080)[@r];
+	@fa: .fc-flat(@a; @fb)[@r];
+	@fb2: .fc-flat(@b; @fa)[@r];
+	@la: unit(luma(@fa)) + 5;
+	@lb: unit(luma(@fb2)) + 5;
+	@r: if((@la > @lb), (@la / @lb), (@lb / @la));
+}
+
+// Move @c away from @against, 1% lightness at a time, until the ratio
+// reaches @min.
+.fc-step(@c; @against; @min; @i) when (@i < 60) and (.fc-ratio(@c; @against)[@r] < @min) {
+	@away: .fc-flat(@against; @c)[@r];
+	@n: if((luma(@away) > luma(@c)), darken(@c, 1%), lighten(@c, 1%));
+	@n2: if((luma(@away) = luma(@c)), if((luma(@away) > 18%), darken(@c, 1%), lighten(@c, 1%)), @n);
+	@r: .fc-step(@n2; @against; @min; @i + 1)[@r];
+}
+.fc-step(@c; @against; @min; @i) when (default()) {
+	@r: @c;
+}
+
+// Return @c, adjusted if needed so it reaches @min against @against.
+.fc-ensure(@c; @against; @min) when (@fcEnforceContrast = true) and (iscolor(@c)) and (.fc-ratio(@c; @against)[@r] < @min) {
+	@flat: .fc-flat(@c; .fc-flat(@against; #808080)[@r])[@r];
+	@r: .fc-step(@flat; @against; @min; 0)[@r];
+}
+.fc-ensure(@c; @against; @min) when (default()) {
+	@r: @c;
+}
+
+// Text or UI colour that must work on up to three backgrounds.
+.fc-on(@c; @min; @b1) {
+	@r: .fc-ensure(@c; @b1; @min)[@r];
+}
+.fc-on(@c; @min; @b1; @b2) {
+	@t1: .fc-ensure(@c; @b1; @min)[@r];
+	@r: .fc-ensure(@t1; @b2; @min)[@r];
+}
+.fc-on(@c; @min; @b1; @b2; @b3) {
+	@t1: .fc-ensure(@c; @b1; @min)[@r];
+	@t2: .fc-ensure(@t1; @b2; @min)[@r];
+	@r: .fc-ensure(@t2; @b3; @min)[@r];
+}
+
+// Hover state of a fill: move it further from its text colour, then make
+// sure the text still reads.
+.fc-hover(@fill; @text) {
+	@t: .fc-flat(@text; @fill)[@r];
+	@h: if((luma(@t) > luma(@fill)), darken(@fill, @btnHoverLighten), lighten(@fill, @btnHoverLighten));
+	@r: .fc-ensure(@h; @text; @fcTextContrast)[@r];
+}
+
+//////////////////////////////////////////////////////////////////////
+// The two palettes. Keys are token names without the --fc- prefix.
+//////////////////////////////////////////////////////////////////////
+
+@fc-light: {
+	mode: light;
+	bg: @colorBg;
+	fg: @colorText;
+	fg-muted: @colorTextMuted;
+	border: @colorDivider;
+	border-control: @colorBorderControl;
+	surface: @colorSurface;
+	surface-hover: @colorSurfaceHover;
+	overlay: @colorOverlay;
+	link: @colorLink;
+	link-hover: @colorLinkHover;
+	focus: @colorFocus;
+
+	primary: @colorPrimary;
+	on-primary: @colorPrimaryText;
+	primary-ink: @colorPrimaryInk;
+	primary-light: @colorPrimaryLight;
+	primary-dark: @colorPrimaryDark;
+	accent: @colorAccent;
+	on-accent: @colorAccentText;
+	accent-ink: @colorAccentInk;
+	danger: @btnColorDanger;
+	on-danger: @btnColorDangerText;
+	danger-ink: @btnColorDangerInk;
+	secondary: @btnColorSecondaryBg;
+	on-secondary: @btnColorSecondaryFg;
+	success: @alertColorSuccessBg;
+	on-success: @alertColorSuccessFg;
+	success-ink: @btnColorSuccessInk;
+	warning: @alertColorWarningBg;
+	on-warning: @alertColorWarningFg;
+	warning-ink: @btnColorWarningInk;
+	info: @alertColorInfoBg;
+	on-info: @alertColorInfoFg;
+	info-ink: @btnColorInfoInk;
+	error: @alertColorErrorBg;
+	on-error: @alertColorErrorFg;
+
+	btn-bg: @btnColorDefault;
+	btn-fg: @btnColorDefaultText;
+	btn-flat-hover: @btnColorFlatBg;
+	input-bg: @formInputBg;
+	input-border: @formInputBorder;
+	label: @formTextDesc;
+	float-label: @formFloatLabel;
+	required: @formValidatorReq;
+	invalid: @formValidatorFailed;
+	checklist-hover: @checklistHoverBg;
+	checklist-selected: @checklistSelectedBg;
+	checklist-default: @checklistDefaultBg;
+	checklist-default-selected: @checklistSelDefaultBg;
+	checklist-default-hover: @checkListSelDefHoverBg;
+	tag-invalid-bg: @tagInvalidBg;
+	tag-invalid-fg: @tagInvalidFg;
+
+	appbar-bg: @appbarColorBg;
+	appbar-fg: @appbarColorText;
+	nav-bg: @mnuColorBg;
+	nav-fg: @mnuColorText;
+	toast-bg: @toastBgColor;
+	toast-fg: @toastFgColor;
+	table-head-fg: @tableHeaderColorText;
+	table-border: @tableBorderColor;
+	table-stripe: @tableOddColor;
+	table-stripe-even: @tableEvenColor;
+	table-hover: @tableHoverColor;
+	breadcrumb-fg: @bcTextColor;
+	breadcrumb-hover-border: @bcHoverColor;
+	breadcrumb-flat-bg: @bcFlatBgColor;
+	breadcrumb-flat-fg: @bcFlatText;
+	breadcrumb-flat-accent: @bcFlatAccent;
+	breadcrumb-flat-on-accent: @bcFlatAccentText;
+	slidein-bg: @slideInBg;
+	slidein-fg: @slideInLink;
+	slidein-hover: @slideInLinkHoverBg;
+	tab-fg: @tabsTextColor;
+	tab-active: @tabsActiveColor;
+	tab-hover: @tabsHoverColor;
+	pagination-fg: @paginColorText;
+	pagination-active-bg: @paginColorActiveBg;
+	pagination-active-fg: @paginColorActiveText;
+	pagination-hover: @paginColorHoverBg;
+	chip-bg: @chipColorBg;
+	chip-fg: @chipColorText;
+	chip-icon-bg: @chipIconBg;
+	chip-icon-fg: @chipIconText;
+	chip-icon-hover: @chipIconHoverBg;
+	blockquote-border: @colorBlockquote;
+	blockquote-cite: @colorBlockquoteCite;
+
+	shadow-1: @shadow1;
+	shadow-2: @shadow2;
+	shadow-3: @shadow3;
+	shadow-4: @shadow4;
+	shadow-5: @shadow5;
+	shadow-slidein: @shadowSlideIn;
+}
+
+@fc-dark: {
+	mode: dark;
+	bg: @darkColorBg;
+	fg: @darkColorText;
+	fg-muted: @darkColorTextMuted;
+	border: @darkColorDivider;
+	border-control: @darkColorBorderControl;
+	surface: @darkColorSurface;
+	surface-hover: @darkColorSurfaceHover;
+	overlay: @darkColorOverlay;
+	link: @darkColorLink;
+	link-hover: @darkColorLinkHover;
+	focus: @darkColorFocus;
+
+	primary: @darkColorPrimary;
+	on-primary: @darkColorPrimaryText;
+	primary-ink: @darkColorPrimaryInk;
+	primary-light: @darkColorPrimaryLight;
+	primary-dark: @darkColorPrimaryDark;
+	accent: @darkColorAccent;
+	on-accent: @darkColorAccentText;
+	accent-ink: @darkColorAccentInk;
+	danger: @darkBtnColorDanger;
+	on-danger: @darkBtnColorDangerText;
+	danger-ink: @darkBtnColorDangerInk;
+	secondary: @darkBtnColorSecondaryBg;
+	on-secondary: @darkBtnColorSecondaryFg;
+	success: @darkAlertColorSuccessBg;
+	on-success: @darkAlertColorSuccessFg;
+	success-ink: @darkBtnColorSuccessInk;
+	warning: @darkAlertColorWarningBg;
+	on-warning: @darkAlertColorWarningFg;
+	warning-ink: @darkBtnColorWarningInk;
+	info: @darkAlertColorInfoBg;
+	on-info: @darkAlertColorInfoFg;
+	info-ink: @darkBtnColorInfoInk;
+	error: @darkAlertColorErrorBg;
+	on-error: @darkAlertColorErrorFg;
+
+	btn-bg: @darkBtnColorDefault;
+	btn-fg: @darkBtnColorDefaultText;
+	btn-flat-hover: @darkBtnColorFlatBg;
+	input-bg: @darkFormInputBg;
+	input-border: @darkFormInputBorder;
+	label: @darkFormTextDesc;
+	float-label: @darkFormFloatLabel;
+	required: @darkFormValidatorReq;
+	invalid: @darkFormValidatorFailed;
+	checklist-hover: @darkChecklistHoverBg;
+	checklist-selected: @darkChecklistSelectedBg;
+	checklist-default: @darkChecklistDefaultBg;
+	checklist-default-selected: @darkChecklistSelDefaultBg;
+	checklist-default-hover: @darkCheckListSelDefHoverBg;
+	tag-invalid-bg: @darkTagInvalidBg;
+	tag-invalid-fg: @darkTagInvalidFg;
+
+	appbar-bg: @darkAppbarColorBg;
+	appbar-fg: @darkAppbarColorText;
+	nav-bg: @darkMnuColorBg;
+	nav-fg: @darkMnuColorText;
+	toast-bg: @darkToastBgColor;
+	toast-fg: @darkToastFgColor;
+	table-head-fg: @darkTableHeaderColorText;
+	table-border: @darkTableBorderColor;
+	table-stripe: @darkTableOddColor;
+	table-stripe-even: @darkTableEvenColor;
+	table-hover: @darkTableHoverColor;
+	breadcrumb-fg: @darkBcTextColor;
+	breadcrumb-hover-border: @darkBcHoverColor;
+	breadcrumb-flat-bg: @darkBcFlatBgColor;
+	breadcrumb-flat-fg: @darkBcFlatText;
+	breadcrumb-flat-accent: @darkBcFlatAccent;
+	breadcrumb-flat-on-accent: @darkBcFlatAccentText;
+	slidein-bg: @darkSlideInBg;
+	slidein-fg: @darkSlideInLink;
+	slidein-hover: @darkSlideInLinkHoverBg;
+	tab-fg: @darkTabsTextColor;
+	tab-active: @darkTabsActiveColor;
+	tab-hover: @darkTabsHoverColor;
+	pagination-fg: @darkPaginColorText;
+	pagination-active-bg: @darkPaginColorActiveBg;
+	pagination-active-fg: @darkPaginColorActiveText;
+	pagination-hover: @darkPaginColorHoverBg;
+	chip-bg: @darkChipColorBg;
+	chip-fg: @darkChipColorText;
+	chip-icon-bg: @darkChipIconBg;
+	chip-icon-fg: @darkChipIconText;
+	chip-icon-hover: @darkChipIconHoverBg;
+	blockquote-border: @darkColorBlockquote;
+	blockquote-cite: @darkColorBlockquoteCite;
+
+	shadow-1: @darkShadow1;
+	shadow-2: @darkShadow2;
+	shadow-3: @darkShadow3;
+	shadow-4: @darkShadow4;
+	shadow-5: @darkShadow5;
+	shadow-slidein: @darkShadowSlideIn;
+}
+
+//////////////////////////////////////////////////////////////////////
+// Write one palette as custom properties.
+//////////////////////////////////////////////////////////////////////
+
+.fc-tokens(@t) {
+	@txt: @fcTextContrast;
+	@ui: @fcUiContrast;
+
+	@bg: @t[bg];
+	@surface: @t[surface];
+	@hover: @t[surface-hover];
+
+	@fg: .fc-on(@t[fg]; @txt; @bg; @surface; @hover)[@r];
+
+	@onPrimary: @t[on-primary];
+	@primary: .fc-ensure(@t[primary]; @onPrimary; @txt)[@r];
+	@onAccent: @t[on-accent];
+	@accent: .fc-ensure(@t[accent]; @onAccent; @txt)[@r];
+	@onDanger: @t[on-danger];
+	@danger: .fc-ensure(@t[danger]; @onDanger; @txt)[@r];
+	@onSecondary: @t[on-secondary];
+	@secondary: .fc-ensure(@t[secondary]; @onSecondary; @txt)[@r];
+	@onSuccess: @t[on-success];
+	@success: .fc-ensure(@t[success]; @onSuccess; @txt)[@r];
+	@onWarning: @t[on-warning];
+	@warning: .fc-ensure(@t[warning]; @onWarning; @txt)[@r];
+	@onInfo: @t[on-info];
+	@info: .fc-ensure(@t[info]; @onInfo; @txt)[@r];
+	@onError: @t[on-error];
+	@error: .fc-ensure(@t[error]; @onError; @txt)[@r];
+
+	@flatHover: @t[btn-flat-hover];
+	@focus: .fc-on(@t[focus]; @ui; @bg; @surface)[@r];
+
+	@appbarFg: @t[appbar-fg];
+	@navFg: @t[nav-fg];
+	@navBg: .fc-ensure(@t[nav-bg]; @navFg; @txt)[@r];
+	@toastFg: @t[toast-fg];
+	@chipFg: .fc-on(@t[chip-fg]; @txt; @t[chip-bg])[@r];
+	@chipIconFg: @t[chip-icon-fg];
+	@paginActiveFg: @t[pagination-active-fg];
+	@bcFlatBg: @t[breadcrumb-flat-bg];
+	@bcFlatOnAccent: @t[breadcrumb-flat-on-accent];
+	@slideBg: @t[slidein-bg];
+	@slideHover: @t[slidein-hover];
+
+	--fc-mode: @t[mode];
+
+	// Page, text and surfaces
+	--fc-bg: @bg;
+	--fc-fg: @fg;
+	--fc-fg-muted: .fc-on(@t[fg-muted]; @txt; @bg; @surface)[@r];
+	--fc-border: @t[border];
+	--fc-border-control: .fc-on(@t[border-control]; @ui; @bg; @surface)[@r];
+	--fc-surface: @surface;
+	--fc-surface-hover: @hover;
+	--fc-overlay: @t[overlay];
+	--fc-link: .fc-on(@t[link]; @txt; @bg; @surface)[@r];
+	--fc-link-hover: .fc-on(@t[link-hover]; @txt; @bg; @surface)[@r];
+	--fc-focus: @focus;
+
+	// Brand and status colours: fill, text on the fill, hover fill, and
+	// the "ink" variant for text and icons on the page.
+	--fc-primary: @primary;
+	--fc-on-primary: @onPrimary;
+	--fc-primary-hover: .fc-hover(@primary; @onPrimary)[@r];
+	--fc-primary-ink: .fc-on(@t[primary-ink]; @txt; @bg; @surface; @flatHover)[@r];
+	--fc-primary-light: @t[primary-light];
+	--fc-primary-dark: .fc-on(@t[primary-dark]; @txt; @bg)[@r];
+
+	--fc-accent: @accent;
+	--fc-on-accent: @onAccent;
+	--fc-accent-hover: .fc-hover(@accent; @onAccent)[@r];
+	--fc-accent-ink: .fc-on(@t[accent-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-danger: @danger;
+	--fc-on-danger: @onDanger;
+	--fc-danger-hover: .fc-hover(@danger; @onDanger)[@r];
+	--fc-danger-ink: .fc-on(@t[danger-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-secondary: @secondary;
+	--fc-on-secondary: @onSecondary;
+	--fc-secondary-hover: .fc-hover(@secondary; @onSecondary)[@r];
+	--fc-secondary-ink: .fc-on(@t[secondary]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-success: @success;
+	--fc-on-success: @onSuccess;
+	--fc-success-hover: .fc-hover(@success; @onSuccess)[@r];
+	--fc-success-ink: .fc-on(@t[success-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-warning: @warning;
+	--fc-on-warning: @onWarning;
+	--fc-warning-hover: .fc-hover(@warning; @onWarning)[@r];
+	--fc-warning-ink: .fc-on(@t[warning-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-info: @info;
+	--fc-on-info: @onInfo;
+	--fc-info-hover: .fc-hover(@info; @onInfo)[@r];
+	--fc-info-ink: .fc-on(@t[info-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-error: @error;
+	--fc-on-error: @onError;
+
+	// Buttons
+	--fc-btn-bg: @t[btn-bg];
+	--fc-btn-fg: .fc-on(@t[btn-fg]; @txt; @bg; @surface; @flatHover)[@r];
+	--fc-btn-flat-hover: @flatHover;
+
+	// Forms
+	--fc-input-bg: @t[input-bg];
+	--fc-input-fg: @fg;
+	--fc-input-border: .fc-on(@t[input-border]; @ui; @bg; @surface)[@r];
+	--fc-label: .fc-on(@t[label]; @txt; @bg; @surface)[@r];
+	--fc-float-label: .fc-on(@t[float-label]; @txt; @bg; @surface)[@r];
+	--fc-required: .fc-on(@t[required]; @txt; @bg; @surface)[@r];
+	--fc-invalid: .fc-on(@t[invalid]; @txt; @bg; @surface)[@r];
+	--fc-checklist-hover: .fc-ensure(@t[checklist-hover]; @fg; @txt)[@r];
+	--fc-checklist-selected: .fc-ensure(@t[checklist-selected]; @fg; @txt)[@r];
+	--fc-checklist-default: .fc-ensure(@t[checklist-default]; @fg; @txt)[@r];
+	--fc-checklist-default-selected: .fc-ensure(@t[checklist-default-selected]; @fg; @txt)[@r];
+	--fc-checklist-default-hover: .fc-ensure(@t[checklist-default-hover]; @fg; @txt)[@r];
+	--fc-tag-invalid-bg: @t[tag-invalid-bg];
+	--fc-tag-invalid-fg: .fc-on(@t[tag-invalid-fg]; @txt; @t[tag-invalid-bg])[@r];
+
+	// App bar and navigation
+	--fc-appbar-bg: .fc-ensure(@t[appbar-bg]; @appbarFg; @txt)[@r];
+	--fc-appbar-fg: @appbarFg;
+	--fc-nav-bg: @navBg;
+	--fc-nav-fg: @navFg;
+	--fc-nav-hover: .fc-hover(@navBg; @navFg)[@r];
+
+	// Toast
+	--fc-toast-bg: .fc-ensure(@t[toast-bg]; @toastFg; @txt)[@r];
+	--fc-toast-fg: @toastFg;
+
+	// Tables
+	--fc-table-head-fg: .fc-on(@t[table-head-fg]; @txt; @bg; @surface)[@r];
+	--fc-table-border: @t[table-border];
+	--fc-table-stripe: @t[table-stripe];
+	--fc-table-stripe-even: @t[table-stripe-even];
+	--fc-table-hover: .fc-ensure(@t[table-hover]; @fg; @txt)[@r];
+
+	// Breadcrumb
+	--fc-breadcrumb-fg: .fc-on(@t[breadcrumb-fg]; @txt; @bg; @surface)[@r];
+	--fc-breadcrumb-hover-border: @t[breadcrumb-hover-border];
+	--fc-breadcrumb-flat-bg: @bcFlatBg;
+	--fc-breadcrumb-flat-fg: .fc-on(@t[breadcrumb-flat-fg]; @txt; @bcFlatBg)[@r];
+	--fc-breadcrumb-flat-accent: .fc-ensure(@t[breadcrumb-flat-accent]; @bcFlatOnAccent; @txt)[@r];
+	--fc-breadcrumb-flat-on-accent: @bcFlatOnAccent;
+
+	// Slide-in menu
+	--fc-slidein-bg: @slideBg;
+	--fc-slidein-fg: .fc-on(@t[slidein-fg]; @txt; @slideBg; @slideHover)[@r];
+	--fc-slidein-hover: @slideHover;
+
+	// Tabs
+	--fc-tab-fg: .fc-on(@t[tab-fg]; @txt; @bg; @surface)[@r];
+	--fc-tab-active: .fc-on(@t[tab-active]; @ui; @bg; @surface)[@r];
+	--fc-tab-hover: @t[tab-hover];
+
+	// Pagination
+	--fc-pagination-fg: .fc-on(@t[pagination-fg]; @txt; @bg; @t[pagination-hover])[@r];
+	--fc-pagination-active-bg: .fc-ensure(@t[pagination-active-bg]; @paginActiveFg; @txt)[@r];
+	--fc-pagination-active-fg: @paginActiveFg;
+	--fc-pagination-hover: @t[pagination-hover];
+
+	// Chips
+	--fc-chip-bg: @t[chip-bg];
+	--fc-chip-fg: @chipFg;
+	--fc-chip-icon-bg: .fc-ensure(@t[chip-icon-bg]; @chipIconFg; @txt)[@r];
+	--fc-chip-icon-fg: @chipIconFg;
+	--fc-chip-icon-hover: .fc-ensure(@t[chip-icon-hover]; @chipIconFg; @txt)[@r];
+
+	// Blockquote
+	--fc-blockquote-border: .fc-on(@t[blockquote-border]; @ui; @bg; @surface)[@r];
+	--fc-blockquote-cite: .fc-on(@t[blockquote-cite]; @txt; @bg; @surface)[@r];
+
+	// Shadows
+	--fc-shadow-1: @t[shadow-1];
+	--fc-shadow-2: @t[shadow-2];
+	--fc-shadow-3: @t[shadow-3];
+	--fc-shadow-4: @t[shadow-4];
+	--fc-shadow-5: @t[shadow-5];
+	--fc-shadow-slidein: @t[shadow-slidein];
+}
+
+//////////////////////////////////////////////////////////////////////
+// Choose the mode
+//////////////////////////////////////////////////////////////////////
+
+:root,
+[data-theme="light"] {
+	.fc-tokens(@fc-light);
+}
+
+:root {
+	color-scheme: if((@fcColorModes = auto), light dark, light);
+}
+
+.fc-color-modes() when (@fcColorModes = auto) {
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) {
+			.fc-tokens(@fc-dark);
+		}
+	}
+}
+
+.fc-color-modes() when (@fcColorModes = auto), (@fcColorModes = manual) {
+	[data-theme="dark"] {
+		.fc-tokens(@fc-dark);
+	}
+}
+
+.fc-color-modes();
+
+[data-theme="light"] {
+	color-scheme: light;
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+// A themed section inside the page (not <html>) paints its own colours.
+[data-theme]:not(html) {
+	color: var(--fc-fg);
+	background-color: var(--fc-bg);
+}

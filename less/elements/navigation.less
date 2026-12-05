@@ -1,7 +1,7 @@
 
 // Horizontal navigation
 .hnav, .vnav {
-	background-color: @mnuColorBg;
+	background-color: var(--fc-nav-bg);
 	list-style: none;
 	margin: 0;
 	.user-select();
@@ -13,24 +13,29 @@
 		a {
 			padding: .5rem 1rem;
 			display: block;
-			color: @mnuColorText;
+			color: var(--fc-nav-fg);
 			text-decoration: none;
 
 			&:hover {
-				background-color: lighten(@mnuColorBg, 5%);
+				background-color: var(--fc-nav-hover);
+			}
+
+			&:focus-visible {
+				outline-color: var(--fc-nav-fg);
+				outline-offset: -3px;
 			}
 		}
 	}
 
 	.active a {
-		background-color: lighten(@mnuColorBg, 5%);
+		background-color: var(--fc-nav-hover);
 	}
 
 	&.pill {
 		background-color: transparent;
 		a {
 			border-radius: @radius;
-			background-color: @mnuColorBg;
+			background-color: var(--fc-nav-bg);
 		}
 		li {
 			margin-right: .5rem;

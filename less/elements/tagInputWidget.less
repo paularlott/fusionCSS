@@ -1,8 +1,14 @@
 .tagInputWidget {
-	border: 1px solid @colorDivider;
+	border: 1px solid var(--fc-input-border);
 	padding: .5rem .5rem 0 .5rem;
 	width: 100%;
 	overflow-y: auto;
+
+	&:focus-within {
+		border-color: var(--fc-focus);
+		outline: 2px solid var(--fc-focus);
+		outline-offset: 0;
+	}
 
 	input.tagInput {
 		display: inline-block;
@@ -15,11 +21,12 @@
 		border-radius: 2rem;
 		outline: none;
 		width: 10rem;
+		color: var(--fc-input-fg);
 		background-color: transparent;
 
 		&.invalidTag {
-			background-color: @red-100;
-			color: @red-900;
+			background-color: var(--fc-tag-invalid-bg);
+			color: var(--fc-tag-invalid-fg);
 		}
 	}
 }

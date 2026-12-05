@@ -6,9 +6,9 @@ table {
 	border-collapse: collapse;
 
 	th {
-		color: @tableHeaderColorText;
+		color: var(--fc-table-head-fg);
 		font-weight: @tableHeaderFontWeight;
-		border-bottom: 2px solid @tableBorderColor;
+		border-bottom: 2px solid var(--fc-table-border);
 	}
 	td, th {
 		text-align: left;
@@ -20,11 +20,11 @@ table {
 	&.striped {
 		tr {
 			td {
-				background-color: @tableOddColor;
+				background-color: var(--fc-table-stripe);
 			}
 
 			&:nth-child(even) td {
-				background-color: @tableEvenColor;
+				background-color: var(--fc-table-stripe-even);
 			}
 		}
 	}
@@ -37,7 +37,7 @@ table {
 			}
 
 			&:hover td {
-				background-color: @tableHoverColor;
+				background-color: var(--fc-table-hover);
 			}
 		}
 	}
@@ -45,7 +45,7 @@ table {
 	// Bordered
 	&.bordered {
 		td {
-			border-bottom: 1px solid @tableBorderColor;
+			border-bottom: 1px solid var(--fc-table-border);
 		}
 	}
 

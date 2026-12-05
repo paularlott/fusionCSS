@@ -1,12 +1,12 @@
 .card {
-	color: @colorText;
-	background-color: @white;
+	color: var(--fc-fg);
+	background-color: var(--fc-surface);
 	margin-bottom: 1rem;
 	.z-depth1();
 
 	.header {
 		padding: .5rem 1rem;
-		border-bottom: 1px solid @colorDivider;
+		border-bottom: 1px solid var(--fc-border);
 	}
 
 	.content {
@@ -15,6 +15,6 @@
 
 	.footer {
 		padding: .5rem 1rem;
-		border-top: 1px solid @colorDivider;
+		border-top: 1px solid var(--fc-border);
 	}
 }

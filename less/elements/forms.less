@@ -12,7 +12,7 @@ form {
 	}
 
 	fieldset {
-		border: 1px solid @colorDivider;
+		border: 1px solid var(--fc-border);
 		margin: 1rem 0;
 		padding: 1rem;
 		border-radius: @radius;
@@ -21,7 +21,7 @@ form {
 
 	legend {
 		padding: 0 .5rem;
-		border: 1px solid @colorDivider;
+		border: 1px solid var(--fc-border);
 		border-radius: @radius;
 	}
 
@@ -31,14 +31,14 @@ form {
 		position: relative;
 		font-weight: 500;
 		font-size: 1rem;
-		color: @formTextDesc;
+		color: var(--fc-label);
 		top: 0;
 		.transition();
 
 		em {
 			font-size: .85rem;
 			font-style: normal;
-			color: fadeout(@formValidatorReq, 13%);
+			color: var(--fc-required);
 		}
 
 		&.validationError span:first-child {
@@ -46,7 +46,7 @@ form {
 		}
 
 		&.focused {
-			color: @colorPrimary;
+			color: var(--fc-primary-ink);
 		}
 	}
 
@@ -54,11 +54,11 @@ form {
 		clear: both;
 		padding: .25rem 0 0 0;
 		font-size: .85rem;
-		color: @formTextDesc;
+		color: var(--fc-label);
 	}
 
 	.validation {
-		color: @formValidatorFailed;
+		color: var(--fc-invalid);
 		display: none;
 
 		strong {
@@ -88,24 +88,33 @@ form {
 	input[type="search"],
 	select,
 	textarea {
-		outline: none;
 		font-family: inherit;
 		font-size: 1rem;
 		width: 100%;
 		padding: .5rem .25rem;
-		border: 1px solid @colorDivider;
-		color: @colorText;
-		background-color: transparent;
+		border: 1px solid var(--fc-input-border);
+		color: var(--fc-input-fg);
+		background-color: var(--fc-input-bg);
 		.transition();
 		-webkit-appearance: none;
 		border-radius: 0;
 
+		&::placeholder {
+			color: var(--fc-fg-muted);
+			opacity: 1;
+		}
+
 		&:focus {
-			border: 1px solid @colorPrimary;
+			border: 1px solid var(--fc-focus);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--fc-focus);
+			outline-offset: 0;
 		}
 
 		&.validationError {
-			border-color: @formValidatorFailed;
+			border-color: var(--fc-invalid);
 		}
 	}
 
@@ -114,7 +123,8 @@ form {
 	}
 
 	option {
-		color: @colorText;
+		color: var(--fc-input-fg);
+		background-color: var(--fc-surface);
 	}
 
 	dt {
@@ -142,7 +152,7 @@ form {
 		}
 
 		label {
-			color: @colorText;
+			color: var(--fc-fg);
 			font-size: 1rem;
 		}
 	}
@@ -153,7 +163,7 @@ form {
 		margin: 0;
 		list-style: none;
 		overflow: auto;
-		border: 1px solid @colorDivider;
+		border: 1px solid var(--fc-border);
 		border-radius: @radius;
 
 		li {
@@ -163,30 +173,30 @@ form {
 			.transition();
 
 			&.default {
-				background-color: @checklistDefaultBg;
+				background-color: var(--fc-checklist-default);
 			}
 
 			&.selected {
-				background-color: @checklistSelectedBg;
+				background-color: var(--fc-checklist-selected);
 			}
 
 			&.default.selected {
-				background-color: @checklistSelDefaultBg;
+				background-color: var(--fc-checklist-default-selected);
 			}
 
 			&:hover {
-				background-color: @checklistHoverBg;
+				background-color: var(--fc-checklist-hover);
 
 				&.default,
 				&.default.selected {
-					background-color: @checkListSelDefHoverBg;
+					background-color: var(--fc-checklist-default-hover);
 				}
 			}
 
 			label {
 				display: block;
 				font-weight: normal;
-				color: @colorText;
+				color: var(--fc-fg);
 				font-size: 1rem;
 				cursor: pointer;
 			}
@@ -223,7 +233,7 @@ form {
 			height: 0;
 			border-style: solid;
 			border-width: .5rem .5rem 0 .5rem;
-			border-color: @colorPrimary transparent transparent transparent;
+			border-color: var(--fc-primary-ink) transparent transparent transparent;
 			position: absolute;
 			top: 50%;
 			right: 1rem;
@@ -246,16 +256,16 @@ form {
 		textarea {
 			padding: .5rem 0;
 			border: none;
-			border-bottom: 2px solid @colorDivider;
+			border-bottom: 2px solid var(--fc-input-border);
 
 			&:focus {
 				border: none;
-				border-bottom: 2px solid @colorPrimary;
+				border-bottom: 2px solid var(--fc-focus);
 			}
 
 			&.validationError {
 				border: none;
-				border-bottom: 2px solid @formValidatorFailed;
+				border-bottom: 2px solid var(--fc-invalid);
 			}
 		}
 	}
@@ -266,26 +276,26 @@ form {
 		.user-select();
 
 		&.floatUp {
-			color: @formTextDesc;
+			color: var(--fc-label);
 			position: absolute;
 			top: .25rem;
 			left: .25rem;
 			font-size: .75rem;
 
 			&.focused {
-				color: @colorPrimary;
+				color: var(--fc-primary-ink);
 			}
 		}
 
 		&.floatDown {
-			color: @formFloatLabel;
+			color: var(--fc-float-label);
 			position: absolute;
 			top: 1rem;
 			left: .25rem;
 			cursor: text;
 
 			&.focused {
-				color: @colorPrimary;
+				color: var(--fc-primary-ink);
 			}
 		}
 	}
@@ -310,15 +320,14 @@ form {
 			select {
 				padding: 1.5rem 2.5rem .5rem .25rem;
 				margin: 0;
-				outline: none;
 				border-radius: 0;
 				-webkit-appearance: none;
 				-moz-appearance: none;
 
-				// Hide focus on Firefox
+				// Hide the dotted inner focus ring on Firefox
 				&:-moz-focusring {
 					color: transparent;
-					text-shadow: 0 0 0 #000;
+					text-shadow: 0 0 0 var(--fc-input-fg);
 				}
 
 				&:disabled {
@@ -394,7 +403,7 @@ form.hform {
 		label {
 			text-align: right;
 			padding: .4rem 0 .5rem 0;
-			color: @colorText;
+			color: var(--fc-fg);
 		}
 	}
 	dd {
@@ -466,7 +475,7 @@ form {
 		dt label {
 			text-align: left;
 			font-size: .85rem;
-			color: @formTextDesc;
+			color: var(--fc-label);
 		}
 
 		.validation {

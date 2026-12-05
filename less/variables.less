@@ -46,33 +46,74 @@
 @radius:                3px;
 
 //////////////////////////////////////////////////////////////////////
-// Define the default color palette
+// Colour modes
+//
+// Every colour the components use is a CSS custom property (--fc-*).
+// The variables below set the values the build writes into those
+// properties, once for light mode and once for dark mode.
+//
+// @fcColorModes:
+//   auto   - light by default, dark under prefers-color-scheme: dark,
+//            data-theme="light" / "dark" on <html> forces a mode.
+//   manual - light by default, dark only with data-theme="dark".
+//   light  - light only, no dark values are emitted.
+//
+// @fcEnforceContrast: when true the build adjusts any text colour that
+// falls below 4.5:1 and any border, icon or focus colour below 3:1
+// against the surfaces it sits on (WCAG 2.2 AA). Set to false to use
+// the values exactly as given.
+//////////////////////////////////////////////////////////////////////
+
+@fcColorModes:          auto;
+@fcEnforceContrast:     true;
+@fcTextContrast:        4.5;
+@fcUiContrast:          3;
+
+//////////////////////////////////////////////////////////////////////
+// Light mode: page, text and surfaces
+//////////////////////////////////////////////////////////////////////
+
+@colorBg:               @white;
+@colorText:             @black-alpha-87;
+@colorTextMuted:        rgba(0, 0, 0, .6);
+@colorDivider:          @black-alpha-12;    // Decorative lines, card and table rules
+@colorBorderControl:    rgba(0, 0, 0, .5);  // Input and control boundaries (3:1)
+@colorSurface:          @white;             // Cards, menus, dropdowns
+@colorSurfaceHover:     @grey-200;          // Hover/selected rows in lists and menus
+@colorOverlay:          @black-alpha-26;
+
+//////////////////////////////////////////////////////////////////////
+// Light mode: brand palette
+//
+// @colorPrimary / @colorAccent are solid fills used with
+// @colorPrimaryText / @colorAccentText on top. The *Ink colours are
+// used where the hue is text or an icon on the page (flat buttons,
+// links, focused labels, the select arrow) and default to the fill.
 //////////////////////////////////////////////////////////////////////
 
 @colorPrimaryText:  @white;
-@colorPrimary:      @blue-500;
+@colorPrimary:      @blue-700;
 @colorPrimaryLight: @blue-100;
-@colorPrimaryDark:  @blue-700;
+@colorPrimaryDark:  @blue-900;
+@colorPrimaryInk:   @blue-800;
 
 @colorAccentText:   @white;
-@colorAccent:       @pink-A200;
+@colorAccent:       @pink-600;
+@colorAccentInk:    @pink-800;
 
-//////////////////////////////////////////////////////////////////////
-// Text and dividers
-//////////////////////////////////////////////////////////////////////
-
-@colorText:             @black-alpha-87;
-@colorDivider:          @black-alpha-12;
+@colorLink:         @colorPrimaryInk;
+@colorLinkHover:    darken(@colorLink, 10%);
+@colorFocus:        @colorPrimaryInk;
 
 //////////////////////////////////////////////////////////////////////
 // Alerts
 //////////////////////////////////////////////////////////////////////
 
 @alertColorSuccessFg:   @white;
-@alertColorSuccessBg:   @light-green-600;
+@alertColorSuccessBg:   @green-800;
 @alertColorErrorFg:     @white;
-@alertColorErrorBg:     @red-600;
-@alertColorWarningFg:   @white;
+@alertColorErrorBg:     @red-700;
+@alertColorWarningFg:   @black-alpha-87;
 @alertColorWarningBg:   @amber-700;
 @alertColorInfoFg:      @white;
 @alertColorInfoBg:      @blue-700;
@@ -84,21 +125,29 @@
 @btnColorDefaultText:   @colorText;
 @btnColorDefault:       transparent;
 @btnColorDangerText:    @white;
-@btnColorDanger:        @red-500;
-@btnColorFlatBg:        @grey-200;
+@btnColorDanger:        @red-700;
+@btnColorDangerInk:     @red-800;
+@btnColorFlatBg:        @colorSurfaceHover;
 @btnColorSecondaryFg:   @white;
-@btnColorSecondaryBg:   @grey-500;
-@btnHoverLighten:       5%;
+@btnColorSecondaryBg:   @grey-700;
+@btnColorSuccessInk:    @green-800;
+@btnColorWarningInk:    @deep-orange-900;
+@btnColorInfoInk:       @blue-800;
+@btnHoverLighten:       5%;     // Hover moves a fill this far away from its text colour
 @btnDisabled:           .6;
-@formValidatorReq:      @red-500;
-@formValidatorFailed:   @red-500;
-@formTextDesc:          @black-alpha-54;
-@formFloatLabel:        @black-alpha-54;
+@formValidatorReq:      @btnColorDangerInk;
+@formValidatorFailed:   @btnColorDangerInk;
+@formTextDesc:          @colorTextMuted;
+@formFloatLabel:        @colorTextMuted;
+@formInputBg:           transparent;
+@formInputBorder:       @colorBorderControl;
 @checklistHoverBg:      @grey-300;
 @checklistSelectedBg:   @grey-200;
 @checklistDefaultBg:    @yellow-100;
 @checklistSelDefaultBg: @yellow-200;
 @checkListSelDefHoverBg:@yellow-300;
+@tagInvalidBg:          @red-100;
+@tagInvalidFg:          @red-900;
 
 //////////////////////////////////////////////////////////////////////
 // Toast popup colours
@@ -112,7 +161,7 @@
 //////////////////////////////////////////////////////////////////////
 
 @tableHeaderFontWeight: normal;
-@tableHeaderColorText:  @black-alpha-54;
+@tableHeaderColorText:  @colorTextMuted;
 @tableOddColor:         @black-alpha-5;
 @tableEvenColor:        transparent;
 @tableBorderColor:      @colorDivider;
@@ -125,7 +174,7 @@
 @bcTextColor:           @colorText;
 @bcHoverColor:          @black-alpha-26;
 
-@bcFlatBgColor:         @white;
+@bcFlatBgColor:         @colorSurface;
 @bcFlatAccent:          @colorAccent;
 @bcFlatAccentText:      @colorAccentText;
 @bcFlatText:            @colorText;
@@ -134,16 +183,16 @@
 // Slide in nav
 //////////////////////////////////////////////////////////////////////
 
-@slideInBg:             @white;
+@slideInBg:             @colorSurface;
 @slideInLink:           @colorText;
-@slideInLinkHoverBg:    @grey-200;
+@slideInLinkHoverBg:    @colorSurfaceHover;
 
 //////////////////////////////////////////////////////////////////////
 // Tabs
 //////////////////////////////////////////////////////////////////////
 
 @tabsTextColor:         @colorText;
-@tabsActiveColor:       @colorPrimary;
+@tabsActiveColor:       @colorPrimaryInk;
 @tabsHoverColor:        @colorPrimaryLight;
 
 //////////////////////////////////////////////////////////////////////
@@ -151,20 +200,159 @@
 //////////////////////////////////////////////////////////////////////
 
 @paginColorText:        @colorText;
-@paginColorActiveText:  @white;
+@paginColorActiveText:  @colorAccentText;
 @paginColorActiveBg:    @colorAccent;
-@paginColorHoverBg:     @grey-200;
+@paginColorHoverBg:     @colorSurfaceHover;
 
 //////////////////////////////////////////////////////////////////////
-// Menus
+// Menus and app bar
 //////////////////////////////////////////////////////////////////////
 
 @mnuColorText:          @colorPrimaryText;
 @mnuColorBg:            @colorPrimary;
+@appbarColorText:       @colorPrimaryText;
+@appbarColorBg:         @colorPrimary;
+
+//////////////////////////////////////////////////////////////////////
+// Chips
+//////////////////////////////////////////////////////////////////////
+
+@chipColorBg:           @grey-300;
+@chipColorText:         @colorText;
+@chipIconBg:            @grey-700;
+@chipIconText:          @white;
+@chipIconHoverBg:       @grey-800;
 
 //////////////////////////////////////////////////////////////////////
 // Misc
 //////////////////////////////////////////////////////////////////////
 
-@colorBlockquote:       @colorAccent;
-@colorBlockquoteCite:   @black-alpha-54;
+@colorBlockquote:       @colorAccentInk;
+@colorBlockquoteCite:   @colorTextMuted;
+
+//////////////////////////////////////////////////////////////////////
+// Shadows (box-shadow values, per mode)
+//////////////////////////////////////////////////////////////////////
+
+@shadow1:   0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+@shadow2:   0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+@shadow3:   0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+@shadow4:   0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+@shadow5:   0 19px 38px rgba(0,0,0,0.30), 0 15px 12px rgba(0,0,0,0.22);
+@shadowSlideIn: 3px 0 6px rgba(0,0,0,0.16), 3px 0 6px rgba(0,0,0,0.23);
+
+//////////////////////////////////////////////////////////////////////
+// Dark mode
+//
+// A theme can set any of these after importing variables.less. The
+// defaults are derived from the light palette: brand fills are tinted
+// towards white so dark text can sit on them, and the app bar and
+// navigation use a deep shade of the primary colour.
+//////////////////////////////////////////////////////////////////////
+
+@darkColorBg:               #121212;
+@darkColorText:             @white-alpha-87;
+@darkColorTextMuted:        rgba(255, 255, 255, .65);
+@darkColorDivider:          @white-alpha-12;
+@darkColorBorderControl:    rgba(255, 255, 255, .45);
+@darkColorSurface:          #1e1e1e;
+@darkColorSurfaceHover:     #2c2c2c;
+@darkColorOverlay:          rgba(0, 0, 0, .6);
+
+@darkColorPrimaryText:      @black-alpha-87;
+@darkColorPrimary:          tint(@colorPrimary, 55%);
+@darkColorPrimaryLight:     shade(@colorPrimary, 60%);  // Subtle tint for backgrounds
+@darkColorPrimaryDark:      tint(@colorPrimary, 75%);   // Stronger variant, reads on dark
+@darkColorPrimaryInk:       @darkColorPrimary;
+
+@darkColorAccentText:       @black-alpha-87;
+@darkColorAccent:           tint(@colorAccent, 45%);
+@darkColorAccentInk:        @darkColorAccent;
+
+@darkColorLink:             @darkColorPrimaryInk;
+@darkColorLinkHover:        lighten(@darkColorLink, 10%);
+@darkColorFocus:            @darkColorPrimaryInk;
+
+@darkAlertColorSuccessFg:   @alertColorSuccessFg;
+@darkAlertColorSuccessBg:   shade(@alertColorSuccessBg, 20%);
+@darkAlertColorErrorFg:     @alertColorErrorFg;
+@darkAlertColorErrorBg:     shade(@alertColorErrorBg, 20%);
+@darkAlertColorWarningFg:   @alertColorWarningFg;
+@darkAlertColorWarningBg:   @alertColorWarningBg;
+@darkAlertColorInfoFg:      @alertColorInfoFg;
+@darkAlertColorInfoBg:      shade(@alertColorInfoBg, 20%);
+
+@darkBtnColorDefaultText:   @darkColorText;
+@darkBtnColorDefault:       transparent;
+@darkBtnColorDangerText:    @black-alpha-87;
+@darkBtnColorDanger:        tint(@btnColorDanger, 45%);
+@darkBtnColorDangerInk:     @darkBtnColorDanger;
+@darkBtnColorFlatBg:        @darkColorSurfaceHover;
+@darkBtnColorSecondaryFg:   @black-alpha-87;
+@darkBtnColorSecondaryBg:   @grey-400;
+@darkBtnColorSuccessInk:    @green-300;
+@darkBtnColorWarningInk:    @amber-300;
+@darkBtnColorInfoInk:       @blue-300;
+@darkFormValidatorReq:      @darkBtnColorDangerInk;
+@darkFormValidatorFailed:   @darkBtnColorDangerInk;
+@darkFormTextDesc:          @darkColorTextMuted;
+@darkFormFloatLabel:        @darkColorTextMuted;
+@darkFormInputBg:           transparent;
+@darkFormInputBorder:       @darkColorBorderControl;
+@darkChecklistHoverBg:      #383838;
+@darkChecklistSelectedBg:   @darkColorSurfaceHover;
+@darkChecklistDefaultBg:    #3a3416;
+@darkChecklistSelDefaultBg: #4a421b;
+@darkCheckListSelDefHoverBg:#5a5021;
+@darkTagInvalidBg:          #4e1c1c;
+@darkTagInvalidFg:          @red-100;
+
+@darkToastBgColor:          @grey-300;
+@darkToastFgColor:          @black-alpha-87;
+
+@darkTableHeaderColorText:  @darkColorTextMuted;
+@darkTableOddColor:         @white-alpha-5;
+@darkTableEvenColor:        transparent;
+@darkTableBorderColor:      @darkColorDivider;
+@darkTableHoverColor:       #333333;
+
+@darkBcTextColor:           @darkColorText;
+@darkBcHoverColor:          @white-alpha-30;
+@darkBcFlatBgColor:         @darkColorSurface;
+@darkBcFlatAccent:          @darkColorAccent;
+@darkBcFlatAccentText:      @darkColorAccentText;
+@darkBcFlatText:            @darkColorText;
+
+@darkSlideInBg:             @darkColorSurface;
+@darkSlideInLink:           @darkColorText;
+@darkSlideInLinkHoverBg:    @darkColorSurfaceHover;
+
+@darkTabsTextColor:         @darkColorText;
+@darkTabsActiveColor:       @darkColorPrimaryInk;
+@darkTabsHoverColor:        @darkColorPrimaryLight;
+
+@darkPaginColorText:        @darkColorText;
+@darkPaginColorActiveText:  @darkColorAccentText;
+@darkPaginColorActiveBg:    @darkColorAccent;
+@darkPaginColorHoverBg:     @darkColorSurfaceHover;
+
+@darkMnuColorText:          @white;
+@darkMnuColorBg:            shade(@colorPrimary, 60%);
+@darkAppbarColorText:       @white;
+@darkAppbarColorBg:         shade(@colorPrimary, 60%);
+
+@darkChipColorBg:           #3a3a3a;
+@darkChipColorText:         @darkColorText;
+@darkChipIconBg:            @grey-400;
+@darkChipIconText:          @grey-900;
+@darkChipIconHoverBg:       @grey-300;
+
+@darkColorBlockquote:       @darkColorAccentInk;
+@darkColorBlockquoteCite:   @darkColorTextMuted;
+
+@darkShadow1:   0 1px 3px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.6);
+@darkShadow2:   0 3px 6px rgba(0,0,0,0.5), 0 3px 6px rgba(0,0,0,0.6);
+@darkShadow3:   0 10px 20px rgba(0,0,0,0.55), 0 6px 6px rgba(0,0,0,0.6);
+@darkShadow4:   0 14px 28px rgba(0,0,0,0.6), 0 10px 10px rgba(0,0,0,0.6);
+@darkShadow5:   0 19px 38px rgba(0,0,0,0.65), 0 15px 12px rgba(0,0,0,0.6);
+@darkShadowSlideIn: 3px 0 6px rgba(0,0,0,0.5), 3px 0 6px rgba(0,0,0,0.6);

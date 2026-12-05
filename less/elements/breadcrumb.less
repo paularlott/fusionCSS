@@ -7,7 +7,7 @@
 	li {
 		display: inline-block;
 		margin-right: .25rem;
-		color: @bcTextColor;
+		color: var(--fc-breadcrumb-fg);
 
 		&:last-child {
 			font-weight: 600;
@@ -15,13 +15,13 @@
 	}
 	a {
 		text-decoration: none;
-		color: @bcTextColor;
+		color: var(--fc-breadcrumb-fg);
 		border: 1px solid transparent;
 		padding: .25rem;
 
 		&:hover {
-			color: @bcTextColor;
-			border-color: @bcHoverColor;
+			color: var(--fc-breadcrumb-fg);
+			border-color: var(--fc-breadcrumb-hover-border);
 			text-decoration: none;
 		}
 	}
@@ -41,7 +41,7 @@
 		text-align: center;
 		display: inline-block;
 		overflow: hidden;
-		background-color: @bcFlatBgColor;
+		background-color: var(--fc-breadcrumb-flat-bg);
 		.z-depth1();
 		border-radius: @radius;
 
@@ -81,7 +81,7 @@
 			}
 
 			a {
-				color: @bcFlatText;
+				color: var(--fc-breadcrumb-flat-fg);
 				background-color: transparent;
 				display: block;
 				padding: 0 1rem 0 2rem;
@@ -97,19 +97,19 @@
 					width: 2rem;
 					height: 2rem;
 					z-index: 1;
-					background-color: @bcFlatBgColor;
+					background-color: var(--fc-breadcrumb-flat-bg);
 					.transform(45deg, .65);
-					box-shadow: 2px -2px 0 2px @bcFlatAccent;
+					box-shadow: 2px -2px 0 2px var(--fc-breadcrumb-flat-accent);
 					border-radius: 0 @radius 0 100%;
 					.transition(all, 0.25s);
 				}
 
 				&:hover {
-					color: @bcFlatAccentText;
-					background-color: @bcFlatAccent;
+					color: var(--fc-breadcrumb-flat-on-accent);
+					background-color: var(--fc-breadcrumb-flat-accent);
 
 					&:after {
-						background-color: @bcFlatAccent;
+						background-color: var(--fc-breadcrumb-flat-accent);
 					}
 				}
 			}

@@ -1,7 +1,7 @@
 
 .appbar {
-	color: @colorPrimaryText;
-	background-color: @colorPrimary;
+	color: var(--fc-appbar-fg);
+	background-color: var(--fc-appbar-bg);
 	font-size: 1.3rem;
 	padding: .5rem 1rem;
 	.z-depth2();
@@ -17,12 +17,16 @@
 	}
 
 	a, a:hover {
-		color: @colorPrimaryText;
+		color: var(--fc-appbar-fg);
 		margin-bottom: 1rem;
 	}
 
 	&:after {
 		&:extend(.clear);
+	}
+
+	:focus-visible {
+		outline-color: var(--fc-appbar-fg);
 	}
 
 	ul {

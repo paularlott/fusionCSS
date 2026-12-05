@@ -1,15 +1,13 @@
-
 .uploadButton,
 input[type="submit"],
 button {
 	// Normal buttons
-	color: @btnColorDefaultText;
-	background-color: @btnColorDefault;
+	color: var(--fc-btn-fg);
+	background-color: var(--fc-btn-bg);
 	font-weight: 400;
 	text-transform: uppercase;
 	padding: .5rem 1rem;
 	cursor: pointer;
-	outline: none;
 	border: none;
 	display: inline-block;
 	margin-bottom: .5rem;
@@ -25,7 +23,7 @@ button {
 
 	&:hover {
 		text-decoration: none;
-		background-color: lighten(@btnColorDefault, @btnHoverLighten);
+		background-color: var(--fc-btn-bg);
 		.z-depth2();
 	}
 
@@ -37,109 +35,54 @@ button {
 	}
 }
 
+// A filled button variant: fill, text on the fill, and hover fill.
+.fc-btn-fill(@name) {
+	color: ~"var(--fc-on-@{name})";
+	background-color: ~"var(--fc-@{name})";
+
+	&:hover {
+		background-color: ~"var(--fc-@{name}-hover)";
+	}
+
+	&.disabled,
+	&:disabled {
+		background-color: ~"var(--fc-@{name})";
+	}
+}
+
 .makeButtonStyles(@styleEnabled, @btnPrefix, @btnOutline, @btnOutlinePrefix) when (@styleEnabled = true) {
 	.uploadButton,
 	input[type="submit"],
 	button {
 		&@{btnPrefix}primary {
-			color: @colorPrimaryText;
-			background-color: @colorPrimary;
-
-			&:hover {
-				background-color: lighten(@colorPrimary, @btnHoverLighten);
-			}
-
-			&.disabled,
-			&:disabled {
-				background-color: @colorPrimary;
-			}
+			.fc-btn-fill(primary);
 		}
 
 		&@{btnPrefix}accent {
-			color: @colorAccentText;
-			background-color: @colorAccent;
-
-			&:hover {
-				background-color: lighten(@colorAccent, @btnHoverLighten);
-			}
-
-			&.disabled,
-			&:disabled {
-				background-color: @colorAccent;
-			}
+			.fc-btn-fill(accent);
 		}
 
 		&@{btnPrefix}alert,
 		&@{btnPrefix}danger {
-			color: @btnColorDangerText;
-			background-color: @btnColorDanger;
-
-			&:hover {
-				background-color: lighten(@btnColorDanger, @btnHoverLighten);
-			}
-
-			&.disabled,
-			&:disabled {
-				background-color: @btnColorDanger;
-			}
+			.fc-btn-fill(danger);
 		}
 
 		.extraButtons(@allButtons) when (@allButtons = true) {
 
 			&@{btnPrefix}secondary {
-				color: @btnColorSecondaryFg;
-				background-color: @btnColorSecondaryBg;
-
-				&:hover {
-					background-color: lighten(@btnColorSecondaryBg, @btnHoverLighten);
-				}
-
-				&.disabled,
-				&:disabled {
-					background-color: @btnColorSecondaryBg;
-				}
+				.fc-btn-fill(secondary);
 			}
 
 			&@{btnPrefix}success {
-				color: @alertColorSuccessFg;
-				background-color: @alertColorSuccessBg;
-
-				&:hover {
-					background-color: lighten(@alertColorSuccessBg, @btnHoverLighten);
-				}
-
-				&.disabled,
-				&:disabled {
-					background-color: @alertColorSuccessBg;
-				}
+				.fc-btn-fill(success);
 			}
 
 			&@{btnPrefix}warning {
-				color: @alertColorWarningFg;
-				background-color: @alertColorWarningBg;
-
-				&:hover {
-					background-color: lighten(@alertColorWarningBg, @btnHoverLighten);
-				}
-
-				&.disabled,
-				&:disabled {
-					background-color: @alertColorWarningBg;
-				}
+				.fc-btn-fill(warning);
 			}
 
 			&@{btnPrefix}info {
-				color: @alertColorInfoFg;
-				background-color: @alertColorInfoBg;
-
-				&:hover {
-					background-color: lighten(@alertColorInfoBg, @btnHoverLighten);
-				}
-
-				&.disabled,
-				&:disabled {
-					background-color: @alertColorInfoBg;
-				}
+				.fc-btn-fill(info);
 			}
 		}
 		.extraButtons(@btnAdditional);
@@ -147,11 +90,11 @@ button {
 		// Flat buttons
 		&@{btnOutline},
 		&.flat {
-			color: @btnColorDefaultText;
+			color: var(--fc-btn-fg);
 			background-color: transparent;
 
 			&:hover {
-				background-color: @btnColorFlatBg;
+				background-color: var(--fc-btn-flat-hover);
 				.z-depth0();
 			}
 
@@ -161,30 +104,30 @@ button {
 			}
 
 			&.primary {
-				color: @colorPrimary;
+				color: var(--fc-primary-ink);
 			}
 
 			&.accent {
-				color: @colorAccent;
+				color: var(--fc-accent-ink);
 			}
 
 			&.alert,
 			&.danger {
-				color: @btnColorDanger;
+				color: var(--fc-danger-ink);
 			}
 
 			.extraButtons(@allButtons) when (@allButtons = true) {
 				&.secondary {
-					color: @btnColorSecondaryBg;
+					color: var(--fc-secondary-ink);
 				}
 				&.success {
-					color: @alertColorSuccessBg;
+					color: var(--fc-success-ink);
 				}
 				&.warning {
-					color: @alertColorWarningBg;
+					color: var(--fc-warning-ink);
 				}
 				&.info {
-					color: @alertColorInfoBg;
+					color: var(--fc-info-ink);
 				}
 			}
 			.extraButtons(@btnAdditional);
@@ -192,66 +135,47 @@ button {
 
 		// Outline buttons
 		&@{btnOutline} {
-			border: 1px solid @btnColorDefaultText;
+			border: 1px solid var(--fc-btn-fg);
 
 			&:hover {
-				color: @white;
-				background-color: @btnColorDefaultText;
+				color: var(--fc-bg);
+				background-color: var(--fc-btn-fg);
+			}
+
+			.fc-btn-outline(@name) {
+				border-color: ~"var(--fc-@{name}-ink)";
+
+				&:hover {
+					color: ~"var(--fc-on-@{name})";
+					background-color: ~"var(--fc-@{name})";
+				}
 			}
 
 			&@{btnOutlinePrefix}primary {
-				border-color: @colorPrimary;
-
-				&:hover {
-					background-color: @colorPrimary;
-				}
+				.fc-btn-outline(primary);
 			}
 
 			&@{btnOutlinePrefix}accent {
-				border-color: @colorAccent;
-
-				&:hover {
-					background-color: @colorAccent;
-				}
+				.fc-btn-outline(accent);
 			}
 
 			&@{btnOutlinePrefix}alert, &@{btnOutlinePrefix}danger {
-				border-color: @btnColorDanger;
-
-				&:hover {
-					background-color: @btnColorDanger;
-				}
+				.fc-btn-outline(danger);
 			}
 
 			.extraButtons(@allButtons) when (@allButtons = true) {
 
 				&@{btnOutlinePrefix}secondary {
-					border-color: @btnColorSecondaryBg;
-
-					&:hover {
-						background-color: @btnColorSecondaryBg;
-					}
+					.fc-btn-outline(secondary);
 				}
 				&@{btnOutlinePrefix}success {
-					border-color: @alertColorSuccessBg;
-
-					&:hover {
-						background-color: @alertColorSuccessBg;
-					}
+					.fc-btn-outline(success);
 				}
 				&@{btnOutlinePrefix}warning {
-					border-color: @alertColorWarningBg;
-
-					&:hover {
-						background-color: @alertColorWarningBg;
-					}
+					.fc-btn-outline(warning);
 				}
 				&@{btnOutlinePrefix}info {
-					border-color: @alertColorInfoBg;
-
-					&:hover {
-						background-color: @alertColorInfoBg;
-					}
+					.fc-btn-outline(info);
 				}
 			}
 			.extraButtons(@btnAdditional);

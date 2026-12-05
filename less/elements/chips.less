@@ -6,7 +6,8 @@
 
 .chips li,
 .chip {
-	background-color: @grey-300;
+	color: var(--fc-chip-fg);
+	background-color: var(--fc-chip-bg);
 	display: inline-block;
 	border-radius: 2rem;
 	line-height: 2rem;
@@ -22,8 +23,8 @@
 
 	i {
 		border-radius: 100%;
-		color: @grey-300;
-		background-color: @grey-500;
+		color: var(--fc-chip-icon-fg);
+		background-color: var(--fc-chip-icon-bg);
 		width: 1.4rem;
 		height: 1.4rem;
 		line-height: 1.4rem;
@@ -36,7 +37,7 @@
 		cursor: pointer;
 
 		&:hover {
-			background-color: @grey-400;
+			background-color: var(--fc-chip-icon-hover);
 		}
 	}
 
@@ -62,12 +63,12 @@
 	}
 
 	.primary {
-		color: @colorPrimaryText;
-		background-color: @colorPrimary;
+		color: var(--fc-on-primary);
+		background-color: var(--fc-primary);
 	}
 
 	.accent {
-		color: @colorAccentText;
-		background-color: @colorAccent;
+		color: var(--fc-on-accent);
+		background-color: var(--fc-accent);
 	}
 }
