@@ -10,8 +10,6 @@ html {
 }
 
 body {
-	color: rgba(0, 0, 0, 0.87);
-	background-color: #eeeeee;
 	font-family: 'Roboto', sans-serif;
 	padding: 4rem 0 10px 0;
 }
@@ -19,19 +17,19 @@ body {
 /* Make the spans visible */
 .example [class^="span"] {
 	text-align: center;
-	background-color: #BBDEFB;
-	border: 1px solid #0D47A1;
+	background-color: var(--fc-primary-light);
+	border: 1px solid var(--fc-primary-ink);
 	line-height: 2rem;
 	margin-top: .25rem;
 }
 .example [class^="span"] [class^="span"] {
 	margin-top: 0;
-	background-color: #90CAF9;
+	background-color: var(--fc-surface-hover);
 }
-.example [class^="span"].result { background-color: #90CAF9; }
+.example [class^="span"].result { background-color: var(--fc-surface-hover); }
 .example.tall {
 	height: 5rem;
-	background-color: #eeeeee;
+	background-color: var(--fc-surface-hover);
 	margin-bottom: 1rem;
 }
 
@@ -41,8 +39,8 @@ body {
 }
 
 .examplerow {
-	background-color: #BBDEFB;
-	border: 1px solid #0D47A1;
+	background-color: var(--fc-primary-light);
+	border: 1px solid var(--fc-primary-ink);
 	line-height: 2rem;
 	margin-bottom: .25rem;
 	padding: 0 .5rem;
@@ -59,8 +57,6 @@ body {
 .container { max-width: 980px; margin: 0 auto; }
 
 /* Style elements */
-a { color: #03A9F4; text-decoration: none; }
-a:hover { color: #000; }
 img {vertical-align: middle; }
 body > .container > header { margin-bottom: 2em; position: relative; }
 footer { padding-top: 1em; }
@@ -69,7 +65,7 @@ table.centered {
 }
 
 pre {
-	border: solid 1px rgba(0, 0, 0, 0.12);
+	border: solid 1px var(--fc-border);
 	margin-top: 1rem;
 }
 pre[class*="language-"] {
@@ -87,10 +83,25 @@ pre[class*="language-"] {
 }
 #viewSlideInMenu:hover { background-color: rgba(0, 0, 0, .15); }
 
+.appbar .themeToggle {
+	color: inherit;
+	background-color: transparent;
+	font-size: 1.3rem;
+	line-height: 2rem;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	margin: 0;
+	border-radius: 100%;
+	vertical-align: top;
+}
+.appbar .themeToggle:hover { background-color: rgba(0, 0, 0, .15); box-shadow: none; }
+.appbar .themeToggle[aria-pressed="true"] .fa-moon-o:before { content: "\f185"; }
+
 #slideInMenu .logo {
 	padding-bottom: 1rem;
 	margin-bottom: .5rem;
-	border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+	border-bottom: 1px solid var(--fc-border);
 	text-align: center;
 }
 #slideInMenu .logo a {
@@ -100,7 +111,7 @@ pre[class*="language-"] {
 	background-color: transparent;
 }
 #slideInMenu li.active {
-	background-color: #EEEEEE;
+	background-color: var(--fc-surface-hover);
 }
 
 #scrollToTop {
@@ -108,8 +119,8 @@ pre[class*="language-"] {
 	right: 10px;
 	bottom: 10px;
 	cursor: pointer;
-	color: #fff;
-	background-color: #000;
+	color: var(--fc-toast-fg);
+	background-color: var(--fc-toast-bg);
 	padding: 7px;
 	border-radius: 5px;
 }
@@ -134,10 +145,10 @@ pre[class*="language-"] {
 #cssoption {
 	position: absolute;
 	top: 3rem;
-	color: rgba(0, 0, 0, 0.87);
-	background-color: #fff;
+	color: var(--fc-fg);
+	background-color: var(--fc-surface);
 	font-size: 1rem;
-	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+	box-shadow: var(--fc-shadow-2);
 	width: 12rem;
 }
 #cssoption li {
@@ -145,14 +156,14 @@ pre[class*="language-"] {
 	display: block;
 }
 #cssoption a {
-	color: rgba(0, 0, 0, 0.87);
+	color: var(--fc-fg);
 	padding: .5rem 1rem;
 	display: block;
 	margin-bottom: 0;
 }
 #cssoption a:hover {
-	color: rgba(0, 0, 0, 0.87);
-	background-color: #eee;
+	color: var(--fc-fg);
+	background-color: var(--fc-surface-hover);
 }
 
 .styleSel { position: relative; padding-right: 1.5rem; }
@@ -163,7 +174,7 @@ pre[class*="language-"] {
 	height: 0;
 	border-style: solid;
 	border-width: .5rem .5rem 0 .5rem;
-	border-color: #fff transparent transparent transparent;
+	border-color: var(--fc-appbar-fg) transparent transparent transparent;
 	position: absolute;
 	top: 50%;
 	right: 0;
@@ -200,8 +211,8 @@ pre[class*="language-"] {
 	max-width: 956px;
 }
 
-.stickyBar { background-color: #FFCC80; }
-.stickyBar2 { background-color: #A5D6A7; }
+.stickyBar { color: rgba(0, 0, 0, .87); background-color: #FFCC80; }
+.stickyBar2 { color: rgba(0, 0, 0, .87); background-color: #A5D6A7; }
 
 @media (max-width: 980px) {
 	.stickyBar.stuck,
@@ -209,4 +220,10 @@ pre[class*="language-"] {
 		left: 0;
 		max-width: 100%;
 	}
+}
+
+/* Show which colour mode button is active */
+.button[aria-pressed="true"] {
+	color: var(--fc-bg);
+	background-color: var(--fc-btn-fg);
 }

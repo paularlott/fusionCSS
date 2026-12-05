@@ -1,0 +1,180 @@
+
+<h1>Colour Modes</h1>
+
+<p>From version 4 every colour fusionCSS uses comes from a CSS custom property, so a page can switch between light and dark at runtime. The LESS variables still choose the palette: the build writes a set of light values and a set of dark values into the stylesheet.</p>
+
+<section class="card">
+	<div class="header">Try it</div>
+	<div class="content">
+		<p>
+			<button type="button" class="button outline" data-theme-set="light">Light</button>
+			<button type="button" class="button outline" data-theme-set="dark">Dark</button>
+			<button type="button" class="button outline" data-theme-set="system">System</button>
+		</p>
+		<p>
+			<label for="themeSelect">Colour mode</label>
+			<select id="themeSelect" data-theme-select>
+				<option value="system">Follow system</option>
+				<option value="light">Light</option>
+				<option value="dark">Dark</option>
+			</select>
+		</p>
+		<p>
+			<button type="button" class="button primary">Primary</button>
+			<button type="button" class="button accent">Accent</button>
+			<button type="button" class="button danger">Danger</button>
+			<button type="button" class="button flat primary">Flat</button>
+		</p>
+		<div class="alert success">A success alert with <a href="#stays">a link</a>.</div>
+		<div class="alert warning">A warning alert.</div>
+		<p>Body text with <a href="#stays">a link</a>, <span class="primary">primary</span> and <span class="accent">accent</span> text.</p>
+	</div>
+</section>
+
+<h2>Choosing the mode</h2>
+
+<ul>
+	<li>With no attribute the page follows the visitor's system setting, using <code>prefers-color-scheme</code>.</li>
+	<li><code>data-theme="light"</code> or <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> forces a mode.</li>
+	<li><code>color-scheme</code> is set to match, so form controls and scrollbars follow the mode too.</li>
+	<li>The attribute also works on an element inside the page. That element and its children use the other palette, and it paints its own background.</li>
+</ul>
+
+<pre><code class="language-markup">&lt;html lang="en" data-theme="dark">
+...
+&lt;section data-theme="light">Always light&lt;/section></code></pre>
+
+<p>A build can limit this with <code>@fcColorModes</code> in <code>variables.less</code>:</p>
+
+<table class="bordered">
+	<thead>
+		<tr><th>Value</th><th>Behaviour</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>auto</code></td><td>Default. Follows the system, and <code>data-theme</code> forces a mode.</td></tr>
+		<tr><td><code>manual</code></td><td>Light unless the page sets <code>data-theme="dark"</code>.</td></tr>
+		<tr><td><code>light</code></td><td>Light only. No dark values are written.</td></tr>
+	</tbody>
+</table>
+
+<h2>Theme toggle</h2>
+
+<p>fusionCSS.js includes a small helper with no dependencies. It is also available on its own as <code>js/fusionCSSTheme.js</code> for pages that don't load jQuery. It sets <code>data-theme</code> on <code>&lt;html&gt;</code>, remembers the choice in localStorage, and can go back to following the system.</p>
+
+<p>Mark up the controls and the helper wires them up:</p>
+
+<pre><code class="language-markup">&lt;!-- A toggle: aria-pressed="true" while dark is showing -->
+&lt;button type="button" data-theme-toggle aria-pressed="false">Dark mode&lt;/button>
+
+&lt;!-- Separate choices: aria-pressed="true" on the active one -->
+&lt;button type="button" data-theme-set="light">Light&lt;/button>
+&lt;button type="button" data-theme-set="dark">Dark&lt;/button>
+&lt;button type="button" data-theme-set="system">System&lt;/button>
+
+&lt;!-- Or a labelled select -->
+&lt;label for="mode">Colour mode&lt;/label>
+&lt;select id="mode" data-theme-select>
+	&lt;option value="system">Follow system&lt;/option>
+	&lt;option value="light">Light&lt;/option>
+	&lt;option value="dark">Dark&lt;/option>
+&lt;/select></code></pre>
+
+<p>Keep the toggle's label fixed ("Dark mode") and let <code>aria-pressed</code> say whether it is on. If the button only shows an icon, give it a visually hidden label.</p>
+
+<p>From JavaScript:</p>
+
+<pre><code class="language-javascript">fusionCSSTheme.get();          // 'light', 'dark' or 'system' (the saved choice)
+fusionCSSTheme.resolved();     // 'light' or 'dark' (what is showing now)
+fusionCSSTheme.set('dark');    // 'light', 'dark' or 'system'
+fusionCSSTheme.toggle();       // switch between light and dark
+fusionCSSTheme.onChange(function (mode, choice) { ... });
+
+document.addEventListener('fusioncss:themechange', function (e) {
+	console.log(e.detail.mode, e.detail.choice);
+});</code></pre>
+
+<p>The choice is stored under the localStorage key <code>fusionCSS.theme</code> (<code>fusionCSSTheme.storageKey</code>). Choosing "system" removes it. If storage is blocked the choice lasts until the page is left.</p>
+
+<h2>Avoiding a flash on load</h2>
+
+<p>Put this in <code>&lt;head&gt;</code>, before the stylesheet, so a saved choice applies before the first paint:</p>
+
+<pre><code class="language-markup">&lt;script>
+(function () {
+	try {
+		var t = localStorage.getItem('fusionCSS.theme');
+		if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+	} catch (e) {}
+})();
+&lt;/script></code></pre>
+
+<p>Sites with a strict Content Security Policy can serve the snippet as a small file instead, loaded without <code>defer</code> or <code>async</code>.</p>
+
+<h2>Tokens</h2>
+
+<p>Components read these custom properties. Override any of them in your own CSS, for one mode or both:</p>
+
+<pre><code class="language-css">:root { --fc-primary: #00695c; --fc-primary-ink: #00695c; }
+[data-theme="dark"] { --fc-primary: #80cbc4; --fc-on-primary: #000; }</code></pre>
+
+<p>Values set this way skip the build's contrast check, so check them yourself.</p>
+
+<table class="bordered">
+	<thead>
+		<tr><th>Group</th><th>Tokens</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Page and text</td><td><code>--fc-bg</code> <code>--fc-fg</code> <code>--fc-fg-muted</code> <code>--fc-border</code> <code>--fc-border-control</code> <code>--fc-surface</code> <code>--fc-surface-hover</code> <code>--fc-overlay</code> <code>--fc-link</code> <code>--fc-link-hover</code> <code>--fc-focus</code></td></tr>
+		<tr><td>Brand</td><td><code>--fc-primary</code> <code>--fc-on-primary</code> <code>--fc-primary-hover</code> <code>--fc-primary-ink</code> <code>--fc-primary-light</code> <code>--fc-primary-dark</code> <code>--fc-accent</code> <code>--fc-on-accent</code> <code>--fc-accent-hover</code> <code>--fc-accent-ink</code></td></tr>
+		<tr><td>Status</td><td>For each of <code>danger</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>info</code>: <code>--fc-<em>name</em></code> <code>--fc-on-<em>name</em></code> <code>--fc-<em>name</em>-hover</code> <code>--fc-<em>name</em>-ink</code>. Also <code>--fc-error</code> <code>--fc-on-error</code> (alerts and toasts).</td></tr>
+		<tr><td>Buttons</td><td><code>--fc-btn-bg</code> <code>--fc-btn-fg</code> <code>--fc-btn-flat-hover</code></td></tr>
+		<tr><td>Forms</td><td><code>--fc-input-bg</code> <code>--fc-input-fg</code> <code>--fc-input-border</code> <code>--fc-label</code> <code>--fc-float-label</code> <code>--fc-required</code> <code>--fc-invalid</code> <code>--fc-checklist-hover</code> <code>--fc-checklist-selected</code> <code>--fc-checklist-default</code> <code>--fc-checklist-default-selected</code> <code>--fc-checklist-default-hover</code> <code>--fc-tag-invalid-bg</code> <code>--fc-tag-invalid-fg</code></td></tr>
+		<tr><td>App bar and navigation</td><td><code>--fc-appbar-bg</code> <code>--fc-appbar-fg</code> <code>--fc-nav-bg</code> <code>--fc-nav-fg</code> <code>--fc-nav-hover</code></td></tr>
+		<tr><td>Tables</td><td><code>--fc-table-head-fg</code> <code>--fc-table-border</code> <code>--fc-table-stripe</code> <code>--fc-table-stripe-even</code> <code>--fc-table-hover</code></td></tr>
+		<tr><td>Breadcrumb</td><td><code>--fc-breadcrumb-fg</code> <code>--fc-breadcrumb-hover-border</code> <code>--fc-breadcrumb-flat-bg</code> <code>--fc-breadcrumb-flat-fg</code> <code>--fc-breadcrumb-flat-accent</code> <code>--fc-breadcrumb-flat-on-accent</code></td></tr>
+		<tr><td>Slide-in menu</td><td><code>--fc-slidein-bg</code> <code>--fc-slidein-fg</code> <code>--fc-slidein-hover</code></td></tr>
+		<tr><td>Tabs</td><td><code>--fc-tab-fg</code> <code>--fc-tab-active</code> <code>--fc-tab-hover</code></td></tr>
+		<tr><td>Pagination</td><td><code>--fc-pagination-fg</code> <code>--fc-pagination-hover</code> <code>--fc-pagination-active-bg</code> <code>--fc-pagination-active-fg</code></td></tr>
+		<tr><td>Chips</td><td><code>--fc-chip-bg</code> <code>--fc-chip-fg</code> <code>--fc-chip-icon-bg</code> <code>--fc-chip-icon-fg</code> <code>--fc-chip-icon-hover</code></td></tr>
+		<tr><td>Toast</td><td><code>--fc-toast-bg</code> <code>--fc-toast-fg</code></td></tr>
+		<tr><td>Typography</td><td><code>--fc-blockquote-border</code> <code>--fc-blockquote-cite</code></td></tr>
+		<tr><td>Shadows</td><td><code>--fc-shadow-1</code> to <code>--fc-shadow-5</code> <code>--fc-shadow-slidein</code></td></tr>
+		<tr><td>Mode</td><td><code>--fc-mode</code> is <code>light</code> or <code>dark</code>, for scripts.</td></tr>
+	</tbody>
+</table>
+
+<p><em>Ink</em> is the colour of a hue used as text or an icon on the page, as in flat buttons, links and the select arrow. It is often a darker shade than the fill in light mode, because text needs 4.5:1. <code>-light</code> and <code>-dark</code> mean subtle and strong: in dark mode <code>--fc-primary-light</code> is a deep tint and <code>--fc-primary-dark</code> a pale one, so both still read against the page.</p>
+
+<h2>Theme palettes</h2>
+
+<p>A theme file imports <code>variables.less</code>, sets the light palette, and can set dark values with the same names prefixed <code>dark</code>. Anything left out is derived from the light palette.</p>
+
+<pre><code class="language-css">@import "../variables";
+
+// Light
+@colorPrimary:      @teal-700;
+@colorPrimaryText:  @white;
+@colorPrimaryInk:   @teal-800;
+@colorAccent:       @deep-orange-800;
+
+// Dark
+@darkColorPrimary:      @teal-200;
+@darkColorPrimaryText:  @black-alpha-87;
+@darkColorAccent:       @deep-orange-200;
+@darkColorBg:           #101418;
+
+@import "../fusionCSS.less";</code></pre>
+
+<p>See the dark section of <code>variables.less</code> for every dark variable, from <code>@darkColorBg</code> and <code>@darkColorSurface</code> to <code>@darkTableHoverColor</code>.</p>
+
+<h2>Contrast</h2>
+
+<p>The default palettes meet WCAG 2.2 AA in both modes: 4.5:1 for text, 3:1 for borders of controls, focus rings and icons. With <code>@fcEnforceContrast: true</code> (the default) the build also checks a custom palette and adjusts any colour that falls short, darkening or lightening it in small steps until it passes. Set it to <code>false</code> to use your values exactly.</p>
+
+<p>To see the ratios for every theme, run:</p>
+
+<pre><code class="language-bash">npm run check-contrast            # failures only
+npm run check-contrast -- --all   # every pair
+npm run check-contrast -- --raw   # the palette as written, without adjustments</code></pre>
+
+<p>Keyboard focus shows a 2px ring in <code>--fc-focus</code> using <code>:focus-visible</code>. On coloured fills such as the app bar, navigation, alerts and toasts the ring uses the fill's text colour instead.</p>
