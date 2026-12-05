@@ -10,49 +10,53 @@
 		&:hover {
 			text-decoration: none;
 		}
+
+		&:focus-visible {
+			outline-color: currentColor;
+		}
 	}
 
 	&.success {
-		color: @alertColorSuccessFg;
-		background-color: @alertColorSuccessBg;
+		color: var(--fc-on-success);
+		background-color: var(--fc-success);
 
 		a {
-			color: @alertColorSuccessFg;
+			color: var(--fc-on-success);
 		}
 	}
 
 	&.error {
-		color: @alertColorErrorFg;
-		background-color: @alertColorErrorBg;
+		color: var(--fc-on-error);
+		background-color: var(--fc-error);
 
 		a {
-			color: @alertColorErrorFg;
+			color: var(--fc-on-error);
 		}
 	}
 
 	&.warning {
-		color: @alertColorWarningFg;
-		background-color: @alertColorWarningBg;
+		color: var(--fc-on-warning);
+		background-color: var(--fc-warning);
 
 		a {
-			color: @alertColorWarningFg;
+			color: var(--fc-on-warning);
 		}
 	}
 
 	&.info {
-		color: @alertColorInfoFg;
-		background-color: @alertColorInfoBg;
+		color: var(--fc-on-info);
+		background-color: var(--fc-info);
 
 		a {
-			color: @alertColorInfoFg;
+			color: var(--fc-on-info);
 		}
 	}
 }
 
 
 .appbar {
-	color: @colorPrimaryText;
-	background-color: @colorPrimary;
+	color: var(--fc-appbar-fg);
+	background-color: var(--fc-appbar-bg);
 	font-size: 1.3rem;
 	padding: .5rem 1rem;
 	.z-depth2();
@@ -68,12 +72,16 @@
 	}
 
 	a, a:hover {
-		color: @colorPrimaryText;
+		color: var(--fc-appbar-fg);
 		margin-bottom: 1rem;
 	}
 
 	&:after {
 		&:extend(.clear);
+	}
+
+	:focus-visible {
+		outline-color: var(--fc-appbar-fg);
 	}
 
 	ul {
@@ -99,7 +107,7 @@
 	li {
 		display: inline-block;
 		margin-right: .25rem;
-		color: @bcTextColor;
+		color: var(--fc-breadcrumb-fg);
 
 		&:last-child {
 			font-weight: 600;
@@ -107,13 +115,13 @@
 	}
 	a {
 		text-decoration: none;
-		color: @bcTextColor;
+		color: var(--fc-breadcrumb-fg);
 		border: 1px solid transparent;
 		padding: .25rem;
 
 		&:hover {
-			color: @bcTextColor;
-			border-color: @bcHoverColor;
+			color: var(--fc-breadcrumb-fg);
+			border-color: var(--fc-breadcrumb-hover-border);
 			text-decoration: none;
 		}
 	}
@@ -133,7 +141,7 @@
 		text-align: center;
 		display: inline-block;
 		overflow: hidden;
-		background-color: @bcFlatBgColor;
+		background-color: var(--fc-breadcrumb-flat-bg);
 		.z-depth1();
 		border-radius: @radius;
 
@@ -173,7 +181,7 @@
 			}
 
 			a {
-				color: @bcFlatText;
+				color: var(--fc-breadcrumb-flat-fg);
 				background-color: transparent;
 				display: block;
 				padding: 0 1rem 0 2rem;
@@ -189,19 +197,19 @@
 					width: 2rem;
 					height: 2rem;
 					z-index: 1;
-					background-color: @bcFlatBgColor;
+					background-color: var(--fc-breadcrumb-flat-bg);
 					.transform(45deg, .65);
-					box-shadow: 2px -2px 0 2px @bcFlatAccent;
+					box-shadow: 2px -2px 0 2px var(--fc-breadcrumb-flat-accent);
 					border-radius: 0 @radius 0 100%;
 					.transition(all, 0.25s);
 				}
 
 				&:hover {
-					color: @bcFlatAccentText;
-					background-color: @bcFlatAccent;
+					color: var(--fc-breadcrumb-flat-on-accent);
+					background-color: var(--fc-breadcrumb-flat-accent);
 
 					&:after {
-						background-color: @bcFlatAccent;
+						background-color: var(--fc-breadcrumb-flat-accent);
 					}
 				}
 			}
@@ -209,18 +217,16 @@
 	}
 }
 
-
 .uploadButton,
 input[type="submit"],
 button {
 	// Normal buttons
-	color: @btnColorDefaultText;
-	background-color: @btnColorDefault;
+	color: var(--fc-btn-fg);
+	background-color: var(--fc-btn-bg);
 	font-weight: 400;
 	text-transform: uppercase;
 	padding: .5rem 1rem;
 	cursor: pointer;
-	outline: none;
 	border: none;
 	display: inline-block;
 	margin-bottom: .5rem;
@@ -236,7 +242,7 @@ button {
 
 	&:hover {
 		text-decoration: none;
-		background-color: lighten(@btnColorDefault, @btnHoverLighten);
+		background-color: var(--fc-btn-bg);
 		.z-depth2();
 	}
 
@@ -248,109 +254,54 @@ button {
 	}
 }
 
+// A filled button variant: fill, text on the fill, and hover fill.
+.fc-btn-fill(@name) {
+	color: ~"var(--fc-on-@{name})";
+	background-color: ~"var(--fc-@{name})";
+
+	&:hover {
+		background-color: ~"var(--fc-@{name}-hover)";
+	}
+
+	&.disabled,
+	&:disabled {
+		background-color: ~"var(--fc-@{name})";
+	}
+}
+
 .makeButtonStyles(@styleEnabled, @btnPrefix, @btnOutline, @btnOutlinePrefix) when (@styleEnabled = true) {
 	.uploadButton,
 	input[type="submit"],
 	button {
 		&@{btnPrefix}primary {
-			color: @colorPrimaryText;
-			background-color: @colorPrimary;
-
-			&:hover {
-				background-color: lighten(@colorPrimary, @btnHoverLighten);
-			}
-
-			&.disabled,
-			&:disabled {
-				background-color: @colorPrimary;
-			}
+			.fc-btn-fill(primary);
 		}
 
 		&@{btnPrefix}accent {
-			color: @colorAccentText;
-			background-color: @colorAccent;
-
-			&:hover {
-				background-color: lighten(@colorAccent, @btnHoverLighten);
-			}
-
-			&.disabled,
-			&:disabled {
-				background-color: @colorAccent;
-			}
+			.fc-btn-fill(accent);
 		}
 
 		&@{btnPrefix}alert,
 		&@{btnPrefix}danger {
-			color: @btnColorDangerText;
-			background-color: @btnColorDanger;
-
-			&:hover {
-				background-color: lighten(@btnColorDanger, @btnHoverLighten);
-			}
-
-			&.disabled,
-			&:disabled {
-				background-color: @btnColorDanger;
-			}
+			.fc-btn-fill(danger);
 		}
 
 		.extraButtons(@allButtons) when (@allButtons = true) {
 
 			&@{btnPrefix}secondary {
-				color: @btnColorSecondaryFg;
-				background-color: @btnColorSecondaryBg;
-
-				&:hover {
-					background-color: lighten(@btnColorSecondaryBg, @btnHoverLighten);
-				}
-
-				&.disabled,
-				&:disabled {
-					background-color: @btnColorSecondaryBg;
-				}
+				.fc-btn-fill(secondary);
 			}
 
 			&@{btnPrefix}success {
-				color: @alertColorSuccessFg;
-				background-color: @alertColorSuccessBg;
-
-				&:hover {
-					background-color: lighten(@alertColorSuccessBg, @btnHoverLighten);
-				}
-
-				&.disabled,
-				&:disabled {
-					background-color: @alertColorSuccessBg;
-				}
+				.fc-btn-fill(success);
 			}
 
 			&@{btnPrefix}warning {
-				color: @alertColorWarningFg;
-				background-color: @alertColorWarningBg;
-
-				&:hover {
-					background-color: lighten(@alertColorWarningBg, @btnHoverLighten);
-				}
-
-				&.disabled,
-				&:disabled {
-					background-color: @alertColorWarningBg;
-				}
+				.fc-btn-fill(warning);
 			}
 
 			&@{btnPrefix}info {
-				color: @alertColorInfoFg;
-				background-color: @alertColorInfoBg;
-
-				&:hover {
-					background-color: lighten(@alertColorInfoBg, @btnHoverLighten);
-				}
-
-				&.disabled,
-				&:disabled {
-					background-color: @alertColorInfoBg;
-				}
+				.fc-btn-fill(info);
 			}
 		}
 		.extraButtons(@btnAdditional);
@@ -358,11 +309,11 @@ button {
 		// Flat buttons
 		&@{btnOutline},
 		&.flat {
-			color: @btnColorDefaultText;
+			color: var(--fc-btn-fg);
 			background-color: transparent;
 
 			&:hover {
-				background-color: @btnColorFlatBg;
+				background-color: var(--fc-btn-flat-hover);
 				.z-depth0();
 			}
 
@@ -372,30 +323,30 @@ button {
 			}
 
 			&.primary {
-				color: @colorPrimary;
+				color: var(--fc-primary-ink);
 			}
 
 			&.accent {
-				color: @colorAccent;
+				color: var(--fc-accent-ink);
 			}
 
 			&.alert,
 			&.danger {
-				color: @btnColorDanger;
+				color: var(--fc-danger-ink);
 			}
 
 			.extraButtons(@allButtons) when (@allButtons = true) {
 				&.secondary {
-					color: @btnColorSecondaryBg;
+					color: var(--fc-secondary-ink);
 				}
 				&.success {
-					color: @alertColorSuccessBg;
+					color: var(--fc-success-ink);
 				}
 				&.warning {
-					color: @alertColorWarningBg;
+					color: var(--fc-warning-ink);
 				}
 				&.info {
-					color: @alertColorInfoBg;
+					color: var(--fc-info-ink);
 				}
 			}
 			.extraButtons(@btnAdditional);
@@ -403,66 +354,47 @@ button {
 
 		// Outline buttons
 		&@{btnOutline} {
-			border: 1px solid @btnColorDefaultText;
+			border: 1px solid var(--fc-btn-fg);
 
 			&:hover {
-				color: @white;
-				background-color: @btnColorDefaultText;
+				color: var(--fc-bg);
+				background-color: var(--fc-btn-fg);
+			}
+
+			.fc-btn-outline(@name) {
+				border-color: ~"var(--fc-@{name}-ink)";
+
+				&:hover {
+					color: ~"var(--fc-on-@{name})";
+					background-color: ~"var(--fc-@{name})";
+				}
 			}
 
 			&@{btnOutlinePrefix}primary {
-				border-color: @colorPrimary;
-
-				&:hover {
-					background-color: @colorPrimary;
-				}
+				.fc-btn-outline(primary);
 			}
 
 			&@{btnOutlinePrefix}accent {
-				border-color: @colorAccent;
-
-				&:hover {
-					background-color: @colorAccent;
-				}
+				.fc-btn-outline(accent);
 			}
 
 			&@{btnOutlinePrefix}alert, &@{btnOutlinePrefix}danger {
-				border-color: @btnColorDanger;
-
-				&:hover {
-					background-color: @btnColorDanger;
-				}
+				.fc-btn-outline(danger);
 			}
 
 			.extraButtons(@allButtons) when (@allButtons = true) {
 
 				&@{btnOutlinePrefix}secondary {
-					border-color: @btnColorSecondaryBg;
-
-					&:hover {
-						background-color: @btnColorSecondaryBg;
-					}
+					.fc-btn-outline(secondary);
 				}
 				&@{btnOutlinePrefix}success {
-					border-color: @alertColorSuccessBg;
-
-					&:hover {
-						background-color: @alertColorSuccessBg;
-					}
+					.fc-btn-outline(success);
 				}
 				&@{btnOutlinePrefix}warning {
-					border-color: @alertColorWarningBg;
-
-					&:hover {
-						background-color: @alertColorWarningBg;
-					}
+					.fc-btn-outline(warning);
 				}
 				&@{btnOutlinePrefix}info {
-					border-color: @alertColorInfoBg;
-
-					&:hover {
-						background-color: @alertColorInfoBg;
-					}
+					.fc-btn-outline(info);
 				}
 			}
 			.extraButtons(@btnAdditional);
@@ -550,14 +482,14 @@ button {
 	}
 }
 .card {
-	color: @colorText;
-	background-color: @white;
+	color: var(--fc-fg);
+	background-color: var(--fc-surface);
 	margin-bottom: 1rem;
 	.z-depth1();
 
 	.header {
 		padding: .5rem 1rem;
-		border-bottom: 1px solid @colorDivider;
+		border-bottom: 1px solid var(--fc-border);
 	}
 
 	.content {
@@ -566,7 +498,7 @@ button {
 
 	.footer {
 		padding: .5rem 1rem;
-		border-top: 1px solid @colorDivider;
+		border-top: 1px solid var(--fc-border);
 	}
 }
 .chips, .chipContainer {
@@ -577,7 +509,8 @@ button {
 
 .chips li,
 .chip {
-	background-color: @grey-300;
+	color: var(--fc-chip-fg);
+	background-color: var(--fc-chip-bg);
 	display: inline-block;
 	border-radius: 2rem;
 	line-height: 2rem;
@@ -593,8 +526,8 @@ button {
 
 	i {
 		border-radius: 100%;
-		color: @grey-300;
-		background-color: @grey-500;
+		color: var(--fc-chip-icon-fg);
+		background-color: var(--fc-chip-icon-bg);
 		width: 1.4rem;
 		height: 1.4rem;
 		line-height: 1.4rem;
@@ -607,7 +540,7 @@ button {
 		cursor: pointer;
 
 		&:hover {
-			background-color: @grey-400;
+			background-color: var(--fc-chip-icon-hover);
 		}
 	}
 
@@ -633,13 +566,13 @@ button {
 	}
 
 	.primary {
-		color: @colorPrimaryText;
-		background-color: @colorPrimary;
+		color: var(--fc-on-primary);
+		background-color: var(--fc-primary);
 	}
 
 	.accent {
-		color: @colorAccentText;
-		background-color: @colorAccent;
+		color: var(--fc-on-accent);
+		background-color: var(--fc-accent);
 	}
 }
 // Material Design Colors from http://www.google.co.uk/design/spec/style/color.html
@@ -925,9 +858,12 @@ button {
 @black-alpha-54: rgba(0, 0, 0, .54);
 @black-alpha-87: rgba(0, 0, 0, .87);
 @white: #ffffff;
+@white-alpha-5: rgba(255, 255, 255, .05);
 @white-alpha-12: rgba(255, 255, 255, .12);
 @white-alpha-30: rgba(255, 255, 255, .30);
+@white-alpha-54: rgba(255, 255, 255, .54);
 @white-alpha-70: rgba(255, 255, 255, .70);
+@white-alpha-87: rgba(255, 255, 255, .87);
 
 .fam {
 	position: relative;
@@ -1247,7 +1183,7 @@ form {
 	}
 
 	fieldset {
-		border: 1px solid @colorDivider;
+		border: 1px solid var(--fc-border);
 		margin: 1rem 0;
 		padding: 1rem;
 		border-radius: @radius;
@@ -1256,7 +1192,7 @@ form {
 
 	legend {
 		padding: 0 .5rem;
-		border: 1px solid @colorDivider;
+		border: 1px solid var(--fc-border);
 		border-radius: @radius;
 	}
 
@@ -1266,14 +1202,14 @@ form {
 		position: relative;
 		font-weight: 500;
 		font-size: 1rem;
-		color: @formTextDesc;
+		color: var(--fc-label);
 		top: 0;
 		.transition();
 
 		em {
 			font-size: .85rem;
 			font-style: normal;
-			color: fadeout(@formValidatorReq, 13%);
+			color: var(--fc-required);
 		}
 
 		&.validationError span:first-child {
@@ -1281,7 +1217,7 @@ form {
 		}
 
 		&.focused {
-			color: @colorPrimary;
+			color: var(--fc-primary-ink);
 		}
 	}
 
@@ -1289,11 +1225,11 @@ form {
 		clear: both;
 		padding: .25rem 0 0 0;
 		font-size: .85rem;
-		color: @formTextDesc;
+		color: var(--fc-label);
 	}
 
 	.validation {
-		color: @formValidatorFailed;
+		color: var(--fc-invalid);
 		display: none;
 
 		strong {
@@ -1323,24 +1259,33 @@ form {
 	input[type="search"],
 	select,
 	textarea {
-		outline: none;
 		font-family: inherit;
 		font-size: 1rem;
 		width: 100%;
 		padding: .5rem .25rem;
-		border: 1px solid @colorDivider;
-		color: @colorText;
-		background-color: transparent;
+		border: 1px solid var(--fc-input-border);
+		color: var(--fc-input-fg);
+		background-color: var(--fc-input-bg);
 		.transition();
 		-webkit-appearance: none;
 		border-radius: 0;
 
+		&::placeholder {
+			color: var(--fc-fg-muted);
+			opacity: 1;
+		}
+
 		&:focus {
-			border: 1px solid @colorPrimary;
+			border: 1px solid var(--fc-focus);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--fc-focus);
+			outline-offset: 0;
 		}
 
 		&.validationError {
-			border-color: @formValidatorFailed;
+			border-color: var(--fc-invalid);
 		}
 	}
 
@@ -1349,7 +1294,8 @@ form {
 	}
 
 	option {
-		color: @colorText;
+		color: var(--fc-input-fg);
+		background-color: var(--fc-surface);
 	}
 
 	dt {
@@ -1377,7 +1323,7 @@ form {
 		}
 
 		label {
-			color: @colorText;
+			color: var(--fc-fg);
 			font-size: 1rem;
 		}
 	}
@@ -1388,7 +1334,7 @@ form {
 		margin: 0;
 		list-style: none;
 		overflow: auto;
-		border: 1px solid @colorDivider;
+		border: 1px solid var(--fc-border);
 		border-radius: @radius;
 
 		li {
@@ -1398,30 +1344,30 @@ form {
 			.transition();
 
 			&.default {
-				background-color: @checklistDefaultBg;
+				background-color: var(--fc-checklist-default);
 			}
 
 			&.selected {
-				background-color: @checklistSelectedBg;
+				background-color: var(--fc-checklist-selected);
 			}
 
 			&.default.selected {
-				background-color: @checklistSelDefaultBg;
+				background-color: var(--fc-checklist-default-selected);
 			}
 
 			&:hover {
-				background-color: @checklistHoverBg;
+				background-color: var(--fc-checklist-hover);
 
 				&.default,
 				&.default.selected {
-					background-color: @checkListSelDefHoverBg;
+					background-color: var(--fc-checklist-default-hover);
 				}
 			}
 
 			label {
 				display: block;
 				font-weight: normal;
-				color: @colorText;
+				color: var(--fc-fg);
 				font-size: 1rem;
 				cursor: pointer;
 			}
@@ -1458,7 +1404,7 @@ form {
 			height: 0;
 			border-style: solid;
 			border-width: .5rem .5rem 0 .5rem;
-			border-color: @colorPrimary transparent transparent transparent;
+			border-color: var(--fc-primary-ink) transparent transparent transparent;
 			position: absolute;
 			top: 50%;
 			right: 1rem;
@@ -1481,16 +1427,16 @@ form {
 		textarea {
 			padding: .5rem 0;
 			border: none;
-			border-bottom: 2px solid @colorDivider;
+			border-bottom: 2px solid var(--fc-input-border);
 
 			&:focus {
 				border: none;
-				border-bottom: 2px solid @colorPrimary;
+				border-bottom: 2px solid var(--fc-focus);
 			}
 
 			&.validationError {
 				border: none;
-				border-bottom: 2px solid @formValidatorFailed;
+				border-bottom: 2px solid var(--fc-invalid);
 			}
 		}
 	}
@@ -1501,26 +1447,26 @@ form {
 		.user-select();
 
 		&.floatUp {
-			color: @formTextDesc;
+			color: var(--fc-label);
 			position: absolute;
 			top: .25rem;
 			left: .25rem;
 			font-size: .75rem;
 
 			&.focused {
-				color: @colorPrimary;
+				color: var(--fc-primary-ink);
 			}
 		}
 
 		&.floatDown {
-			color: @formFloatLabel;
+			color: var(--fc-float-label);
 			position: absolute;
 			top: 1rem;
 			left: .25rem;
 			cursor: text;
 
 			&.focused {
-				color: @colorPrimary;
+				color: var(--fc-primary-ink);
 			}
 		}
 	}
@@ -1545,15 +1491,14 @@ form {
 			select {
 				padding: 1.5rem 2.5rem .5rem .25rem;
 				margin: 0;
-				outline: none;
 				border-radius: 0;
 				-webkit-appearance: none;
 				-moz-appearance: none;
 
-				// Hide focus on Firefox
+				// Hide the dotted inner focus ring on Firefox
 				&:-moz-focusring {
 					color: transparent;
-					text-shadow: 0 0 0 #000;
+					text-shadow: 0 0 0 var(--fc-input-fg);
 				}
 
 				&:disabled {
@@ -1629,7 +1574,7 @@ form.hform {
 		label {
 			text-align: right;
 			padding: .4rem 0 .5rem 0;
-			color: @colorText;
+			color: var(--fc-fg);
 		}
 	}
 	dd {
@@ -1701,7 +1646,7 @@ form {
 		dt label {
 			text-align: left;
 			font-size: .85rem;
-			color: @formTextDesc;
+			color: var(--fc-label);
 		}
 
 		.validation {
@@ -1910,7 +1855,7 @@ form {
 
 // Horizontal navigation
 .hnav, .vnav {
-	background-color: @mnuColorBg;
+	background-color: var(--fc-nav-bg);
 	list-style: none;
 	margin: 0;
 	.user-select();
@@ -1922,24 +1867,29 @@ form {
 		a {
 			padding: .5rem 1rem;
 			display: block;
-			color: @mnuColorText;
+			color: var(--fc-nav-fg);
 			text-decoration: none;
 
 			&:hover {
-				background-color: lighten(@mnuColorBg, 5%);
+				background-color: var(--fc-nav-hover);
+			}
+
+			&:focus-visible {
+				outline-color: var(--fc-nav-fg);
+				outline-offset: -3px;
 			}
 		}
 	}
 
 	.active a {
-		background-color: lighten(@mnuColorBg, 5%);
+		background-color: var(--fc-nav-hover);
 	}
 
 	&.pill {
 		background-color: transparent;
 		a {
 			border-radius: @radius;
-			background-color: @mnuColorBg;
+			background-color: var(--fc-nav-bg);
 		}
 		li {
 			margin-right: .5rem;
@@ -1973,17 +1923,17 @@ form {
 			display: inline-block;
 			text-decoration: none;
 			padding: .2rem .75rem;
-			color: @paginColorText;
+			color: var(--fc-pagination-fg);
 			border-radius: @radius;
 		}
 
 		span {
-			color: @paginColorActiveText;
-			background-color: @paginColorActiveBg;
+			color: var(--fc-pagination-active-fg);
+			background-color: var(--fc-pagination-active-bg);
 		}
 
 		a:hover {
-			background-color: @paginColorHoverBg;
+			background-color: var(--fc-pagination-hover);
 		}
 	}
 }
@@ -2044,19 +1994,19 @@ form {
 	box-shadow: none;
 }
 .z-depth1 {
-	box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+	box-shadow: var(--fc-shadow-1);
 }
 .z-depth2 {
-	box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+	box-shadow: var(--fc-shadow-2);
 }
 .z-depth3 {
-	box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+	box-shadow: var(--fc-shadow-3);
 }
 .z-depth4 {
-	box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+	box-shadow: var(--fc-shadow-4);
 }
 .z-depth5 {
-	box-shadow: 0 19px 38px rgba(0,0,0,0.30), 0 15px 12px rgba(0,0,0,0.22);
+	box-shadow: var(--fc-shadow-5);
 }
 
 #slideInMenuOverlay {
@@ -2066,7 +2016,7 @@ form {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background-color: @black-alpha-26;
+	background-color: var(--fc-overlay);
 	cursor: pointer;
 	z-index: 9010;
 
@@ -2083,7 +2033,8 @@ form {
 	max-width: 16rem;
 	height: 100%;
 	overflow-y: auto;
-	background-color: @slideInBg;
+	color: var(--fc-slidein-fg);
+	background-color: var(--fc-slidein-bg);
 	z-index: 9020;
 	display: block;
 	.transition();
@@ -2093,11 +2044,11 @@ form {
 	&.slideInMenuShow {
 		opacity: 1;
 		width: 80%;
-		box-shadow: 3px 0 6px rgba(0,0,0,0.16), 3px 0 6px rgba(0,0,0,0.23);
+		box-shadow: var(--fc-shadow-slidein);
 	}
 
 	a {
-		color: @slideInLink;
+		color: var(--fc-slidein-fg);
 		padding: .75rem 1rem;
 		display: block;
 		white-space: nowrap;
@@ -2106,7 +2057,11 @@ form {
 		text-decoration: none;
 
 		&:hover {
-			background-color: @slideInLinkHoverBg;
+			background-color: var(--fc-slidein-hover);
+		}
+
+		&:focus-visible {
+			outline-offset: -2px;
 		}
 	}
 
@@ -2118,7 +2073,7 @@ form {
 		& + ul {
 			margin-top: .5rem;
 			padding-top: .5rem;
-			border-top: 1px solid @colorDivider;
+			border-top: 1px solid var(--fc-border);
 		}
 	}
 
@@ -2143,9 +2098,9 @@ table {
 	border-collapse: collapse;
 
 	th {
-		color: @tableHeaderColorText;
+		color: var(--fc-table-head-fg);
 		font-weight: @tableHeaderFontWeight;
-		border-bottom: 2px solid @tableBorderColor;
+		border-bottom: 2px solid var(--fc-table-border);
 	}
 	td, th {
 		text-align: left;
@@ -2157,11 +2112,11 @@ table {
 	&.striped {
 		tr {
 			td {
-				background-color: @tableOddColor;
+				background-color: var(--fc-table-stripe);
 			}
 
 			&:nth-child(even) td {
-				background-color: @tableEvenColor;
+				background-color: var(--fc-table-stripe-even);
 			}
 		}
 	}
@@ -2174,7 +2129,7 @@ table {
 			}
 
 			&:hover td {
-				background-color: @tableHoverColor;
+				background-color: var(--fc-table-hover);
 			}
 		}
 	}
@@ -2182,7 +2137,7 @@ table {
 	// Bordered
 	&.bordered {
 		td {
-			border-bottom: 1px solid @tableBorderColor;
+			border-bottom: 1px solid var(--fc-table-border);
 		}
 	}
 
@@ -2239,21 +2194,20 @@ div.responsiveTableWrapperInner {
 		float: left;
 		display: block;
 		cursor: pointer;
-		outline: none;
 		padding: .5rem 1rem;
 		margin: 0 0 -.5rem 0;
 		border-bottom: 2px solid transparent;
 		.transition(all, 250ms);
 
 		&:hover {
-			border-bottom-color: @tabsHoverColor;
+			border-bottom-color: var(--fc-tab-hover);
 		}
 		&.active {
-			border-bottom-color: @tabsActiveColor;
+			border-bottom-color: var(--fc-tab-active);
 		}
 
 		a {
-			color: @tabsTextColor;
+			color: var(--fc-tab-fg);
 		}
 
 		&.tabsMenu {
@@ -2266,7 +2220,7 @@ div.responsiveTableWrapperInner {
 				height: 0;
 				border-style: solid;
 				border-width: .5rem .5rem 0 .5rem;
-				border-color: @colorPrimary transparent transparent transparent;
+				border-color: var(--fc-primary-ink) transparent transparent transparent;
 				position: absolute;
 				top: 50%;
 				left: 50%;
@@ -2278,7 +2232,8 @@ div.responsiveTableWrapperInner {
 				right: 0;
 				padding: 0;
 				min-width: 10rem;
-				background-color: @white;
+				color: var(--fc-fg);
+				background-color: var(--fc-surface);
 				list-style: none;
 				margin-left: 0;
 				z-index: 2;
@@ -2289,7 +2244,7 @@ div.responsiveTableWrapperInner {
 					padding: .5rem 1rem;
 
 					&:hover {
-						background-color: @black-alpha-12;
+						background-color: var(--fc-surface-hover);
 					}
 				}
 			}
@@ -2300,7 +2255,7 @@ div.responsiveTableWrapperInner {
 .tabpanels {
 	list-style: none;
 	margin-left: 0;
-	border-top: 1px solid @colorDivider;
+	border-top: 1px solid var(--fc-border);
 	padding-top: 1rem;
 
 	> li {
@@ -2342,10 +2297,10 @@ div.responsiveTableWrapperInner {
 				border-bottom: none;
 
 				&:hover {
-					border-right-color: @tabsHoverColor;
+					border-right-color: var(--fc-tab-hover);
 				}
 				&.active {
-					border-right-color: @tabsActiveColor;
+					border-right-color: var(--fc-tab-active);
 				}
 			}
 		}
@@ -2354,7 +2309,7 @@ div.responsiveTableWrapperInner {
 			position: relative;
 			left: 20%;
 			width: 80%;
-			border-left: 1px solid @colorDivider;
+			border-left: 1px solid var(--fc-border);
 			border-top: none;
 			padding-top: 0;
 		}
@@ -2362,10 +2317,16 @@ div.responsiveTableWrapperInner {
 }
 
 .tagInputWidget {
-	border: 1px solid @colorDivider;
+	border: 1px solid var(--fc-input-border);
 	padding: .5rem .5rem 0 .5rem;
 	width: 100%;
 	overflow-y: auto;
+
+	&:focus-within {
+		border-color: var(--fc-focus);
+		outline: 2px solid var(--fc-focus);
+		outline-offset: 0;
+	}
 
 	input.tagInput {
 		display: inline-block;
@@ -2378,19 +2339,20 @@ div.responsiveTableWrapperInner {
 		border-radius: 2rem;
 		outline: none;
 		width: 10rem;
+		color: var(--fc-input-fg);
 		background-color: transparent;
 
 		&.invalidTag {
-			background-color: @red-100;
-			color: @red-900;
+			background-color: var(--fc-tag-invalid-bg);
+			color: var(--fc-tag-invalid-fg);
 		}
 	}
 }
 
 // Toast popup
 #toast {
-	color: @toastFgColor;
-	background-color: @toastBgColor;
+	color: var(--fc-toast-fg);
+	background-color: var(--fc-toast-bg);
 	position: fixed;
 	z-index: 9008;
 	bottom:  -100px;
@@ -2407,11 +2369,15 @@ div.responsiveTableWrapperInner {
 		float: right;
 		display: inline-block;
 		margin-left: 1.5rem;
-		color: @toastFgColor;
+		color: inherit;
 		text-transform: uppercase;
 
 		&:hover {
 			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline-color: currentColor;
 		}
 	}
 
@@ -2426,30 +2392,541 @@ div.responsiveTableWrapperInner {
 	}
 
 	&.success {
-		color: @alertColorSuccessFg;
-		background-color: @alertColorSuccessBg;
+		color: var(--fc-on-success);
+		background-color: var(--fc-success);
 	}
 
 	&.error {
-		color: @alertColorErrorFg;
-		background-color: @alertColorErrorBg;
+		color: var(--fc-on-error);
+		background-color: var(--fc-error);
 	}
 
 	&.warning {
-		color: @alertColorWarningFg;
-		background-color: @alertColorWarningBg;
+		color: var(--fc-on-warning);
+		background-color: var(--fc-warning);
 	}
 
 	&.primary {
-		color: @colorPrimaryText;
-		background-color: @colorPrimary;
+		color: var(--fc-on-primary);
+		background-color: var(--fc-primary);
 	}
 
 	&.accent {
-		color: @colorAccentText;
-		background-color: @colorAccent;
+		color: var(--fc-on-accent);
+		background-color: var(--fc-accent);
 	}
 }
+//////////////////////////////////////////////////////////////////////
+//
+// Colour tokens and colour modes.
+//
+// Every colour the components use is read from a CSS custom property
+// (--fc-*). This file writes those properties from the LESS variables,
+// once for light mode and once for dark mode, and picks the mode:
+//
+//   :root, [data-theme="light"]          light values
+//   @media (prefers-color-scheme: dark)  dark values unless the page
+//                                        sets data-theme="light"
+//   [data-theme="dark"]                  dark values
+//
+// With @fcEnforceContrast the values are checked against the surfaces
+// they sit on and nudged until they meet WCAG 2.2 AA.
+//
+//////////////////////////////////////////////////////////////////////
+
+// Composite a translucent colour over an opaque one.
+.fc-flat(@c; @over) when (alpha(@c) < 1) {
+	@r: mix(fade(@c, 100%), @over, alpha(@c) * 100%);
+}
+.fc-flat(@c; @over) when (default()) {
+	@r: @c;
+}
+
+// WCAG contrast ratio of two colours. A translucent colour is composited
+// over the other one first.
+.fc-ratio(@a; @b) {
+	@fb: .fc-flat(@b; #808080)[@r];
+	@fa: .fc-flat(@a; @fb)[@r];
+	@fb2: .fc-flat(@b; @fa)[@r];
+	@la: unit(luma(@fa)) + 5;
+	@lb: unit(luma(@fb2)) + 5;
+	@r: if((@la > @lb), (@la / @lb), (@lb / @la));
+}
+
+// Move @c away from @against, 1% lightness at a time, until the ratio
+// reaches @min.
+.fc-step(@c; @against; @min; @i) when (@i < 60) and (.fc-ratio(@c; @against)[@r] < @min) {
+	@away: .fc-flat(@against; @c)[@r];
+	@n: if((luma(@away) > luma(@c)), darken(@c, 1%), lighten(@c, 1%));
+	@n2: if((luma(@away) = luma(@c)), if((luma(@away) > 18%), darken(@c, 1%), lighten(@c, 1%)), @n);
+	@r: .fc-step(@n2; @against; @min; @i + 1)[@r];
+}
+.fc-step(@c; @against; @min; @i) when (default()) {
+	@r: @c;
+}
+
+// Return @c, adjusted if needed so it reaches @min against @against.
+.fc-ensure(@c; @against; @min) when (@fcEnforceContrast = true) and (iscolor(@c)) and (.fc-ratio(@c; @against)[@r] < @min) {
+	@flat: .fc-flat(@c; .fc-flat(@against; #808080)[@r])[@r];
+	@r: .fc-step(@flat; @against; @min; 0)[@r];
+}
+.fc-ensure(@c; @against; @min) when (default()) {
+	@r: @c;
+}
+
+// Text or UI colour that must work on up to three backgrounds.
+.fc-on(@c; @min; @b1) {
+	@r: .fc-ensure(@c; @b1; @min)[@r];
+}
+.fc-on(@c; @min; @b1; @b2) {
+	@t1: .fc-ensure(@c; @b1; @min)[@r];
+	@r: .fc-ensure(@t1; @b2; @min)[@r];
+}
+.fc-on(@c; @min; @b1; @b2; @b3) {
+	@t1: .fc-ensure(@c; @b1; @min)[@r];
+	@t2: .fc-ensure(@t1; @b2; @min)[@r];
+	@r: .fc-ensure(@t2; @b3; @min)[@r];
+}
+
+// Hover state of a fill: move it further from its text colour, then make
+// sure the text still reads.
+.fc-hover(@fill; @text) {
+	@t: .fc-flat(@text; @fill)[@r];
+	@h: if((luma(@t) > luma(@fill)), darken(@fill, @btnHoverLighten), lighten(@fill, @btnHoverLighten));
+	@r: .fc-ensure(@h; @text; @fcTextContrast)[@r];
+}
+
+//////////////////////////////////////////////////////////////////////
+// The two palettes. Keys are token names without the --fc- prefix.
+//////////////////////////////////////////////////////////////////////
+
+@fc-light: {
+	mode: light;
+	bg: @colorBg;
+	fg: @colorText;
+	fg-muted: @colorTextMuted;
+	border: @colorDivider;
+	border-control: @colorBorderControl;
+	surface: @colorSurface;
+	surface-hover: @colorSurfaceHover;
+	overlay: @colorOverlay;
+	link: @colorLink;
+	link-hover: @colorLinkHover;
+	focus: @colorFocus;
+
+	primary: @colorPrimary;
+	on-primary: @colorPrimaryText;
+	primary-ink: @colorPrimaryInk;
+	primary-light: @colorPrimaryLight;
+	primary-dark: @colorPrimaryDark;
+	accent: @colorAccent;
+	on-accent: @colorAccentText;
+	accent-ink: @colorAccentInk;
+	danger: @btnColorDanger;
+	on-danger: @btnColorDangerText;
+	danger-ink: @btnColorDangerInk;
+	secondary: @btnColorSecondaryBg;
+	on-secondary: @btnColorSecondaryFg;
+	success: @alertColorSuccessBg;
+	on-success: @alertColorSuccessFg;
+	success-ink: @btnColorSuccessInk;
+	warning: @alertColorWarningBg;
+	on-warning: @alertColorWarningFg;
+	warning-ink: @btnColorWarningInk;
+	info: @alertColorInfoBg;
+	on-info: @alertColorInfoFg;
+	info-ink: @btnColorInfoInk;
+	error: @alertColorErrorBg;
+	on-error: @alertColorErrorFg;
+
+	btn-bg: @btnColorDefault;
+	btn-fg: @btnColorDefaultText;
+	btn-flat-hover: @btnColorFlatBg;
+	input-bg: @formInputBg;
+	input-border: @formInputBorder;
+	label: @formTextDesc;
+	float-label: @formFloatLabel;
+	required: @formValidatorReq;
+	invalid: @formValidatorFailed;
+	checklist-hover: @checklistHoverBg;
+	checklist-selected: @checklistSelectedBg;
+	checklist-default: @checklistDefaultBg;
+	checklist-default-selected: @checklistSelDefaultBg;
+	checklist-default-hover: @checkListSelDefHoverBg;
+	tag-invalid-bg: @tagInvalidBg;
+	tag-invalid-fg: @tagInvalidFg;
+
+	appbar-bg: @appbarColorBg;
+	appbar-fg: @appbarColorText;
+	nav-bg: @mnuColorBg;
+	nav-fg: @mnuColorText;
+	toast-bg: @toastBgColor;
+	toast-fg: @toastFgColor;
+	table-head-fg: @tableHeaderColorText;
+	table-border: @tableBorderColor;
+	table-stripe: @tableOddColor;
+	table-stripe-even: @tableEvenColor;
+	table-hover: @tableHoverColor;
+	breadcrumb-fg: @bcTextColor;
+	breadcrumb-hover-border: @bcHoverColor;
+	breadcrumb-flat-bg: @bcFlatBgColor;
+	breadcrumb-flat-fg: @bcFlatText;
+	breadcrumb-flat-accent: @bcFlatAccent;
+	breadcrumb-flat-on-accent: @bcFlatAccentText;
+	slidein-bg: @slideInBg;
+	slidein-fg: @slideInLink;
+	slidein-hover: @slideInLinkHoverBg;
+	tab-fg: @tabsTextColor;
+	tab-active: @tabsActiveColor;
+	tab-hover: @tabsHoverColor;
+	pagination-fg: @paginColorText;
+	pagination-active-bg: @paginColorActiveBg;
+	pagination-active-fg: @paginColorActiveText;
+	pagination-hover: @paginColorHoverBg;
+	chip-bg: @chipColorBg;
+	chip-fg: @chipColorText;
+	chip-icon-bg: @chipIconBg;
+	chip-icon-fg: @chipIconText;
+	chip-icon-hover: @chipIconHoverBg;
+	blockquote-border: @colorBlockquote;
+	blockquote-cite: @colorBlockquoteCite;
+
+	shadow-1: @shadow1;
+	shadow-2: @shadow2;
+	shadow-3: @shadow3;
+	shadow-4: @shadow4;
+	shadow-5: @shadow5;
+	shadow-slidein: @shadowSlideIn;
+}
+
+@fc-dark: {
+	mode: dark;
+	bg: @darkColorBg;
+	fg: @darkColorText;
+	fg-muted: @darkColorTextMuted;
+	border: @darkColorDivider;
+	border-control: @darkColorBorderControl;
+	surface: @darkColorSurface;
+	surface-hover: @darkColorSurfaceHover;
+	overlay: @darkColorOverlay;
+	link: @darkColorLink;
+	link-hover: @darkColorLinkHover;
+	focus: @darkColorFocus;
+
+	primary: @darkColorPrimary;
+	on-primary: @darkColorPrimaryText;
+	primary-ink: @darkColorPrimaryInk;
+	primary-light: @darkColorPrimaryLight;
+	primary-dark: @darkColorPrimaryDark;
+	accent: @darkColorAccent;
+	on-accent: @darkColorAccentText;
+	accent-ink: @darkColorAccentInk;
+	danger: @darkBtnColorDanger;
+	on-danger: @darkBtnColorDangerText;
+	danger-ink: @darkBtnColorDangerInk;
+	secondary: @darkBtnColorSecondaryBg;
+	on-secondary: @darkBtnColorSecondaryFg;
+	success: @darkAlertColorSuccessBg;
+	on-success: @darkAlertColorSuccessFg;
+	success-ink: @darkBtnColorSuccessInk;
+	warning: @darkAlertColorWarningBg;
+	on-warning: @darkAlertColorWarningFg;
+	warning-ink: @darkBtnColorWarningInk;
+	info: @darkAlertColorInfoBg;
+	on-info: @darkAlertColorInfoFg;
+	info-ink: @darkBtnColorInfoInk;
+	error: @darkAlertColorErrorBg;
+	on-error: @darkAlertColorErrorFg;
+
+	btn-bg: @darkBtnColorDefault;
+	btn-fg: @darkBtnColorDefaultText;
+	btn-flat-hover: @darkBtnColorFlatBg;
+	input-bg: @darkFormInputBg;
+	input-border: @darkFormInputBorder;
+	label: @darkFormTextDesc;
+	float-label: @darkFormFloatLabel;
+	required: @darkFormValidatorReq;
+	invalid: @darkFormValidatorFailed;
+	checklist-hover: @darkChecklistHoverBg;
+	checklist-selected: @darkChecklistSelectedBg;
+	checklist-default: @darkChecklistDefaultBg;
+	checklist-default-selected: @darkChecklistSelDefaultBg;
+	checklist-default-hover: @darkCheckListSelDefHoverBg;
+	tag-invalid-bg: @darkTagInvalidBg;
+	tag-invalid-fg: @darkTagInvalidFg;
+
+	appbar-bg: @darkAppbarColorBg;
+	appbar-fg: @darkAppbarColorText;
+	nav-bg: @darkMnuColorBg;
+	nav-fg: @darkMnuColorText;
+	toast-bg: @darkToastBgColor;
+	toast-fg: @darkToastFgColor;
+	table-head-fg: @darkTableHeaderColorText;
+	table-border: @darkTableBorderColor;
+	table-stripe: @darkTableOddColor;
+	table-stripe-even: @darkTableEvenColor;
+	table-hover: @darkTableHoverColor;
+	breadcrumb-fg: @darkBcTextColor;
+	breadcrumb-hover-border: @darkBcHoverColor;
+	breadcrumb-flat-bg: @darkBcFlatBgColor;
+	breadcrumb-flat-fg: @darkBcFlatText;
+	breadcrumb-flat-accent: @darkBcFlatAccent;
+	breadcrumb-flat-on-accent: @darkBcFlatAccentText;
+	slidein-bg: @darkSlideInBg;
+	slidein-fg: @darkSlideInLink;
+	slidein-hover: @darkSlideInLinkHoverBg;
+	tab-fg: @darkTabsTextColor;
+	tab-active: @darkTabsActiveColor;
+	tab-hover: @darkTabsHoverColor;
+	pagination-fg: @darkPaginColorText;
+	pagination-active-bg: @darkPaginColorActiveBg;
+	pagination-active-fg: @darkPaginColorActiveText;
+	pagination-hover: @darkPaginColorHoverBg;
+	chip-bg: @darkChipColorBg;
+	chip-fg: @darkChipColorText;
+	chip-icon-bg: @darkChipIconBg;
+	chip-icon-fg: @darkChipIconText;
+	chip-icon-hover: @darkChipIconHoverBg;
+	blockquote-border: @darkColorBlockquote;
+	blockquote-cite: @darkColorBlockquoteCite;
+
+	shadow-1: @darkShadow1;
+	shadow-2: @darkShadow2;
+	shadow-3: @darkShadow3;
+	shadow-4: @darkShadow4;
+	shadow-5: @darkShadow5;
+	shadow-slidein: @darkShadowSlideIn;
+}
+
+//////////////////////////////////////////////////////////////////////
+// Write one palette as custom properties.
+//////////////////////////////////////////////////////////////////////
+
+.fc-tokens(@t) {
+	@txt: @fcTextContrast;
+	@ui: @fcUiContrast;
+
+	@bg: @t[bg];
+	@surface: @t[surface];
+	@hover: @t[surface-hover];
+
+	@fg: .fc-on(@t[fg]; @txt; @bg; @surface; @hover)[@r];
+
+	@onPrimary: @t[on-primary];
+	@primary: .fc-ensure(@t[primary]; @onPrimary; @txt)[@r];
+	@onAccent: @t[on-accent];
+	@accent: .fc-ensure(@t[accent]; @onAccent; @txt)[@r];
+	@onDanger: @t[on-danger];
+	@danger: .fc-ensure(@t[danger]; @onDanger; @txt)[@r];
+	@onSecondary: @t[on-secondary];
+	@secondary: .fc-ensure(@t[secondary]; @onSecondary; @txt)[@r];
+	@onSuccess: @t[on-success];
+	@success: .fc-ensure(@t[success]; @onSuccess; @txt)[@r];
+	@onWarning: @t[on-warning];
+	@warning: .fc-ensure(@t[warning]; @onWarning; @txt)[@r];
+	@onInfo: @t[on-info];
+	@info: .fc-ensure(@t[info]; @onInfo; @txt)[@r];
+	@onError: @t[on-error];
+	@error: .fc-ensure(@t[error]; @onError; @txt)[@r];
+
+	@flatHover: @t[btn-flat-hover];
+	@focus: .fc-on(@t[focus]; @ui; @bg; @surface)[@r];
+
+	@appbarFg: @t[appbar-fg];
+	@navFg: @t[nav-fg];
+	@navBg: .fc-ensure(@t[nav-bg]; @navFg; @txt)[@r];
+	@toastFg: @t[toast-fg];
+	@chipFg: .fc-on(@t[chip-fg]; @txt; @t[chip-bg])[@r];
+	@chipIconFg: @t[chip-icon-fg];
+	@paginActiveFg: @t[pagination-active-fg];
+	@bcFlatBg: @t[breadcrumb-flat-bg];
+	@bcFlatOnAccent: @t[breadcrumb-flat-on-accent];
+	@slideBg: @t[slidein-bg];
+	@slideHover: @t[slidein-hover];
+
+	--fc-mode: @t[mode];
+
+	// Page, text and surfaces
+	--fc-bg: @bg;
+	--fc-fg: @fg;
+	--fc-fg-muted: .fc-on(@t[fg-muted]; @txt; @bg; @surface)[@r];
+	--fc-border: @t[border];
+	--fc-border-control: .fc-on(@t[border-control]; @ui; @bg; @surface)[@r];
+	--fc-surface: @surface;
+	--fc-surface-hover: @hover;
+	--fc-overlay: @t[overlay];
+	--fc-link: .fc-on(@t[link]; @txt; @bg; @surface)[@r];
+	--fc-link-hover: .fc-on(@t[link-hover]; @txt; @bg; @surface)[@r];
+	--fc-focus: @focus;
+
+	// Brand and status colours: fill, text on the fill, hover fill, and
+	// the "ink" variant for text and icons on the page.
+	--fc-primary: @primary;
+	--fc-on-primary: @onPrimary;
+	--fc-primary-hover: .fc-hover(@primary; @onPrimary)[@r];
+	--fc-primary-ink: .fc-on(@t[primary-ink]; @txt; @bg; @surface; @flatHover)[@r];
+	--fc-primary-light: @t[primary-light];
+	--fc-primary-dark: .fc-on(@t[primary-dark]; @txt; @bg)[@r];
+
+	--fc-accent: @accent;
+	--fc-on-accent: @onAccent;
+	--fc-accent-hover: .fc-hover(@accent; @onAccent)[@r];
+	--fc-accent-ink: .fc-on(@t[accent-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-danger: @danger;
+	--fc-on-danger: @onDanger;
+	--fc-danger-hover: .fc-hover(@danger; @onDanger)[@r];
+	--fc-danger-ink: .fc-on(@t[danger-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-secondary: @secondary;
+	--fc-on-secondary: @onSecondary;
+	--fc-secondary-hover: .fc-hover(@secondary; @onSecondary)[@r];
+	--fc-secondary-ink: .fc-on(@t[secondary]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-success: @success;
+	--fc-on-success: @onSuccess;
+	--fc-success-hover: .fc-hover(@success; @onSuccess)[@r];
+	--fc-success-ink: .fc-on(@t[success-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-warning: @warning;
+	--fc-on-warning: @onWarning;
+	--fc-warning-hover: .fc-hover(@warning; @onWarning)[@r];
+	--fc-warning-ink: .fc-on(@t[warning-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-info: @info;
+	--fc-on-info: @onInfo;
+	--fc-info-hover: .fc-hover(@info; @onInfo)[@r];
+	--fc-info-ink: .fc-on(@t[info-ink]; @txt; @bg; @surface; @flatHover)[@r];
+
+	--fc-error: @error;
+	--fc-on-error: @onError;
+
+	// Buttons
+	--fc-btn-bg: @t[btn-bg];
+	--fc-btn-fg: .fc-on(@t[btn-fg]; @txt; @bg; @surface; @flatHover)[@r];
+	--fc-btn-flat-hover: @flatHover;
+
+	// Forms
+	--fc-input-bg: @t[input-bg];
+	--fc-input-fg: @fg;
+	--fc-input-border: .fc-on(@t[input-border]; @ui; @bg; @surface)[@r];
+	--fc-label: .fc-on(@t[label]; @txt; @bg; @surface)[@r];
+	--fc-float-label: .fc-on(@t[float-label]; @txt; @bg; @surface)[@r];
+	--fc-required: .fc-on(@t[required]; @txt; @bg; @surface)[@r];
+	--fc-invalid: .fc-on(@t[invalid]; @txt; @bg; @surface)[@r];
+	--fc-checklist-hover: .fc-ensure(@t[checklist-hover]; @fg; @txt)[@r];
+	--fc-checklist-selected: .fc-ensure(@t[checklist-selected]; @fg; @txt)[@r];
+	--fc-checklist-default: .fc-ensure(@t[checklist-default]; @fg; @txt)[@r];
+	--fc-checklist-default-selected: .fc-ensure(@t[checklist-default-selected]; @fg; @txt)[@r];
+	--fc-checklist-default-hover: .fc-ensure(@t[checklist-default-hover]; @fg; @txt)[@r];
+	--fc-tag-invalid-bg: @t[tag-invalid-bg];
+	--fc-tag-invalid-fg: .fc-on(@t[tag-invalid-fg]; @txt; @t[tag-invalid-bg])[@r];
+
+	// App bar and navigation
+	--fc-appbar-bg: .fc-ensure(@t[appbar-bg]; @appbarFg; @txt)[@r];
+	--fc-appbar-fg: @appbarFg;
+	--fc-nav-bg: @navBg;
+	--fc-nav-fg: @navFg;
+	--fc-nav-hover: .fc-hover(@navBg; @navFg)[@r];
+
+	// Toast
+	--fc-toast-bg: .fc-ensure(@t[toast-bg]; @toastFg; @txt)[@r];
+	--fc-toast-fg: @toastFg;
+
+	// Tables
+	--fc-table-head-fg: .fc-on(@t[table-head-fg]; @txt; @bg; @surface)[@r];
+	--fc-table-border: @t[table-border];
+	--fc-table-stripe: @t[table-stripe];
+	--fc-table-stripe-even: @t[table-stripe-even];
+	--fc-table-hover: .fc-ensure(@t[table-hover]; @fg; @txt)[@r];
+
+	// Breadcrumb
+	--fc-breadcrumb-fg: .fc-on(@t[breadcrumb-fg]; @txt; @bg; @surface)[@r];
+	--fc-breadcrumb-hover-border: @t[breadcrumb-hover-border];
+	--fc-breadcrumb-flat-bg: @bcFlatBg;
+	--fc-breadcrumb-flat-fg: .fc-on(@t[breadcrumb-flat-fg]; @txt; @bcFlatBg)[@r];
+	--fc-breadcrumb-flat-accent: .fc-ensure(@t[breadcrumb-flat-accent]; @bcFlatOnAccent; @txt)[@r];
+	--fc-breadcrumb-flat-on-accent: @bcFlatOnAccent;
+
+	// Slide-in menu
+	--fc-slidein-bg: @slideBg;
+	--fc-slidein-fg: .fc-on(@t[slidein-fg]; @txt; @slideBg; @slideHover)[@r];
+	--fc-slidein-hover: @slideHover;
+
+	// Tabs
+	--fc-tab-fg: .fc-on(@t[tab-fg]; @txt; @bg; @surface)[@r];
+	--fc-tab-active: .fc-on(@t[tab-active]; @ui; @bg; @surface)[@r];
+	--fc-tab-hover: @t[tab-hover];
+
+	// Pagination
+	--fc-pagination-fg: .fc-on(@t[pagination-fg]; @txt; @bg; @t[pagination-hover])[@r];
+	--fc-pagination-active-bg: .fc-ensure(@t[pagination-active-bg]; @paginActiveFg; @txt)[@r];
+	--fc-pagination-active-fg: @paginActiveFg;
+	--fc-pagination-hover: @t[pagination-hover];
+
+	// Chips
+	--fc-chip-bg: @t[chip-bg];
+	--fc-chip-fg: @chipFg;
+	--fc-chip-icon-bg: .fc-ensure(@t[chip-icon-bg]; @chipIconFg; @txt)[@r];
+	--fc-chip-icon-fg: @chipIconFg;
+	--fc-chip-icon-hover: .fc-ensure(@t[chip-icon-hover]; @chipIconFg; @txt)[@r];
+
+	// Blockquote
+	--fc-blockquote-border: .fc-on(@t[blockquote-border]; @ui; @bg; @surface)[@r];
+	--fc-blockquote-cite: .fc-on(@t[blockquote-cite]; @txt; @bg; @surface)[@r];
+
+	// Shadows
+	--fc-shadow-1: @t[shadow-1];
+	--fc-shadow-2: @t[shadow-2];
+	--fc-shadow-3: @t[shadow-3];
+	--fc-shadow-4: @t[shadow-4];
+	--fc-shadow-5: @t[shadow-5];
+	--fc-shadow-slidein: @t[shadow-slidein];
+}
+
+//////////////////////////////////////////////////////////////////////
+// Choose the mode
+//////////////////////////////////////////////////////////////////////
+
+:root,
+[data-theme="light"] {
+	.fc-tokens(@fc-light);
+}
+
+:root {
+	color-scheme: if((@fcColorModes = auto), light dark, light);
+}
+
+.fc-color-modes() when (@fcColorModes = auto) {
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) {
+			.fc-tokens(@fc-dark);
+		}
+	}
+}
+
+.fc-color-modes() when (@fcColorModes = auto), (@fcColorModes = manual) {
+	[data-theme="dark"] {
+		.fc-tokens(@fc-dark);
+	}
+}
+
+.fc-color-modes();
+
+[data-theme="light"] {
+	color-scheme: light;
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+// A themed section inside the page (not <html>) paints its own colours.
+[data-theme]:not(html) {
+	color: var(--fc-fg);
+	background-color: var(--fc-bg);
+}
+
 // Reset
 * {
 	margin: 0;
@@ -2462,8 +2939,28 @@ html, body {
 }
 
 body {
+	color: var(--fc-fg);
+	background-color: var(--fc-bg);
+	accent-color: var(--fc-primary-ink);
 	line-height: 1.5;
 	font-size: 1rem;
+}
+
+// Links. :where() keeps these at zero specificity so any component or
+// button class that sets a colour wins.
+:where(a) {
+	color: var(--fc-link);
+}
+:where(a:hover) {
+	color: var(--fc-link-hover);
+}
+
+// Keyboard focus, visible in both colour modes. Components on a coloured
+// fill (app bar, navigation, alerts, toast) switch the ring to their own
+// text colour.
+:focus-visible {
+	outline: 2px solid var(--fc-focus);
+	outline-offset: 2px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -2503,7 +3000,7 @@ pre {
 
 hr {
 	border: none;
-	border-top: 1px solid @black-alpha-26;
+	border-top: 1px solid var(--fc-border);
 	margin: 1rem 0;
 }
 
@@ -2573,7 +3070,7 @@ dd { margin-bottom: 1rem; }
 
 // Blockquote
 blockquote {
-	border-left: 6px solid @colorBlockquote;
+	border-left: 6px solid var(--fc-blockquote-border);
 	padding: .25rem 0 .25rem 1rem;
 	margin: 1rem 0;
 
@@ -2585,12 +3082,12 @@ blockquote {
 		font-size: .85rem;
 		content: '\2014';
 		margin-right: .5rem;
-		color: @colorBlockquoteCite;
+		color: var(--fc-blockquote-cite);
 	}
 	cite {
 		display: block;
 		font-size: .85rem;
-		color: @colorBlockquoteCite;
+		color: var(--fc-blockquote-cite);
 	}
 }
 
@@ -2648,31 +3145,31 @@ img {
 
 // Expose colours
 .text-color {
-	color: @colorText;
+	color: var(--fc-fg);
 }
 .primary {
-	color: @colorPrimary;
+	color: var(--fc-primary-ink);
 }
 .primary-light {
-	color: @colorPrimaryLight;
+	color: var(--fc-primary-light);
 }
 .primary-dark {
-	color: @colorPrimaryDark;
+	color: var(--fc-primary-dark);
 }
 .primary-bg {
-	background-color: @colorPrimary;
+	background-color: var(--fc-primary);
 }
 .primary-bg-light {
-	background-color: @colorPrimaryLight;
+	background-color: var(--fc-primary-light);
 }
 .primary-bg-dark {
-	background-color: @colorPrimaryDark;
+	background-color: var(--fc-primary-dark);
 }
 .accent {
-	color: @colorAccent;
+	color: var(--fc-accent-ink);
 }
 .accent-bg {
-	background-color: @colorAccent;
+	background-color: var(--fc-accent);
 }
 
 // Horizontally center a block element
