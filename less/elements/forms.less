@@ -91,13 +91,13 @@ form {
 		font-family: inherit;
 		font-size: 1rem;
 		width: 100%;
-		padding: .5rem .25rem;
+		padding: .5rem @control-pad-x;
 		border: 1px solid var(--fc-input-border);
 		color: var(--fc-input-fg);
 		background-color: var(--fc-input-bg);
 		.transition();
 		-webkit-appearance: none;
-		border-radius: 0;
+		border-radius: @radius-control;
 
 		&::placeholder {
 			color: var(--fc-fg-muted);
@@ -279,7 +279,7 @@ form {
 			color: var(--fc-label);
 			position: absolute;
 			top: .25rem;
-			left: .25rem;
+			left: @control-pad-x;
 			font-size: .75rem;
 
 			&.focused {
@@ -291,7 +291,7 @@ form {
 			color: var(--fc-float-label);
 			position: absolute;
 			top: 1rem;
-			left: .25rem;
+			left: @control-pad-x;
 			cursor: text;
 
 			&.focused {
@@ -308,19 +308,19 @@ form {
 		input[type="url"],
 		input[type="password"],
 		input[type="search"] {
-			padding: 1.5rem .25rem .5rem .25rem;
+			padding: 1.5rem @control-pad-x .5rem @control-pad-x;
 		}
 
 		textarea.hasFloatingLabel {
 			margin-top: .5rem;
-			padding: .5rem .25rem .5rem .25rem;
+			padding: .5rem @control-pad-x .5rem @control-pad-x;
 		}
 
 		.selectControl {
 			select {
-				padding: 1.5rem 2.5rem .5rem .25rem;
+				padding: 1.5rem 2.5rem .5rem @control-pad-x;
 				margin: 0;
-				border-radius: 0;
+				border-radius: @radius-control;
 				-webkit-appearance: none;
 				-moz-appearance: none;
 
@@ -423,7 +423,7 @@ form.hform {
 	input[type="password"],
 	input[type="search"],
 	.selectControl select {
-		padding: .5rem .25rem !important;
+		padding: .5rem @control-pad-x !important;
 	}
 
 	.selectControl select {

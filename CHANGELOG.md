@@ -6,6 +6,8 @@ fusionCSS 4 is about colour. The grid, class names and component markup are unch
 
 ### Added
 
+- Rounder form controls and buttons: `@radius-control` (default `.5rem`) for text inputs, selects and buttons, and `@control-pad-x` (default `.75rem`) for the side padding inside inputs and selects. `@radius`, used by panels, fieldsets, pagination and breadcrumbs, is now 6px.
+
 - Light and dark colour modes. Every colour the components use is a CSS custom property (`--fc-*`); see the Colour Modes page in the docs for the full list.
 - Dark mode follows `prefers-color-scheme`. `data-theme="light"` or `data-theme="dark"` on `<html>` forces a mode, and the attribute also works on an element to theme one section. `color-scheme` is set to match.
 - `@fcColorModes` (`auto`, `manual`, `light`) to limit which modes a build supports.
