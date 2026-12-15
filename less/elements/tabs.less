@@ -30,44 +30,101 @@
 			color: var(--fc-tab-fg);
 		}
 
-		&.tabsMenu {
-			position: relative;
+		&:focus-visible {
+			outline-offset: -2px;
+		}
+	}
+}
 
-			&:after {
-				content: ' ';
-				display: block;
-				width: 0;
-				height: 0;
-				border-style: solid;
-				border-width: .5rem .5rem 0 .5rem;
-				border-color: var(--fc-primary-ink) transparent transparent transparent;
-				position: absolute;
-				top: 50%;
-				left: 50%;
-				transform: translateX(-50%) translateY(-50%);
-			}
+// Tabs that don't fit (data-tabs-hide-wrap): a button at the end of the row
+.tabwidget.tabsHasMenu {
+	position: relative;
+}
 
-			ul {
-				position: absolute;
-				right: 0;
-				padding: 0;
-				min-width: 10rem;
-				color: var(--fc-fg);
-				background-color: var(--fc-surface);
-				list-style: none;
-				margin-left: 0;
-				z-index: 2;
-				.z-depth3();
+.tabsMenu {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 2;
+}
 
-				li {
-					white-space: nowrap;
-					padding: .5rem 1rem;
+button.tabsMenuButton {
+	position: relative;
+	width: 3rem;
+	height: 2.5rem;
+	margin: 0;
+	padding: 0;
+	color: var(--fc-primary-ink);
+	background-color: transparent;
 
-					&:hover {
-						background-color: var(--fc-surface-hover);
-					}
-				}
-			}
+	&:hover {
+		background-color: var(--fc-surface-hover);
+		.z-depth0();
+	}
+
+	&:after {
+		content: ' ';
+		display: block;
+		width: 0;
+		height: 0;
+		border-style: solid;
+		border-width: .5rem .5rem 0 .5rem;
+		border-color: currentColor transparent transparent transparent;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translateX(-50%) translateY(-50%);
+	}
+
+	&[aria-expanded="true"]:after {
+		transform: translateX(-50%) translateY(-50%) rotate(180deg);
+	}
+}
+
+.tabsMenuList {
+	position: absolute;
+	right: 0;
+	top: 100%;
+	margin: 0;
+	padding: .25rem 0;
+	min-width: 10rem;
+	color: var(--fc-fg);
+	background-color: var(--fc-surface);
+	list-style: none;
+	border-radius: @radius;
+	.z-depth3();
+
+	&[hidden] {
+		display: none;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	button {
+		display: block;
+		width: 100%;
+		margin: 0;
+		padding: .5rem 1rem;
+		white-space: nowrap;
+		text-align: left;
+		text-transform: none;
+		border-radius: 0;
+		color: var(--fc-fg);
+		background-color: transparent;
+
+		&:hover {
+			background-color: var(--fc-surface-hover);
+			.z-depth0();
+		}
+
+		&:focus-visible {
+			outline-offset: -2px;
+		}
+
+		&[aria-current="true"] {
+			box-shadow: inset 3px 0 0 var(--fc-tab-active);
 		}
 	}
 }
@@ -78,7 +135,8 @@
 	border-top: 1px solid var(--fc-border);
 	padding-top: 1rem;
 
-	> li {
+	// Panels are usually <div>s; <li>s (the old markup) still work
+	> * {
 		margin: 0 1rem;
 		visibility: hidden;
 		overflow: hidden;

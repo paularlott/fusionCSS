@@ -1,0 +1,163 @@
+// Sortable lists, grids and trees (js/fusionCSSSortable.js)
+
+// The grip and the move buttons: small, quiet icon buttons
+button.sort-handle,
+button.sort-move {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2rem;
+	min-height: 2rem;
+	margin: 0;
+	padding: .25rem;
+	line-height: 1;
+	text-transform: none;
+	color: var(--fc-fg-muted);
+	background-color: transparent;
+	border-radius: @radius-control;
+
+	&:hover {
+		color: var(--fc-fg);
+		background-color: var(--fc-surface-hover);
+		.z-depth0();
+	}
+
+	&:disabled,
+	&.disabled {
+		background-color: transparent;
+	}
+}
+
+[data-sort-handle] {
+	cursor: grab;
+	touch-action: none;
+}
+
+// The item while it is dragged: a gap that shows where it will land
+.sort-placeholder {
+	outline: 2px dashed var(--fc-primary-ink);
+	outline-offset: -2px;
+	border-radius: @radius;
+
+	> * {
+		visibility: hidden;
+	}
+}
+
+// The copy that follows the pointer
+.sort-ghost {
+	cursor: grabbing;
+	border-radius: @radius;
+	box-shadow: var(--fc-shadow-3);
+	outline: 2px solid var(--fc-primary-ink);
+	outline-offset: -2px;
+	background-color: var(--fc-surface);
+	color: var(--fc-fg);
+}
+
+.is-sorting,
+.is-sorting * {
+	cursor: grabbing !important;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+// Picked up from the keyboard
+.sort-grabbed {
+	position: relative;
+	z-index: 1;
+	outline: 2px dashed var(--fc-focus);
+	outline-offset: 2px;
+	box-shadow: var(--fc-shadow-2);
+}
+
+// Trees: the row being moved, the branch it would go into, and the line
+// that shows where it would go before or after another item
+.sort-source,
+.sort-into {
+	outline: 2px dashed var(--fc-primary-ink);
+	outline-offset: -2px;
+	background-color: var(--fc-primary-light);
+	border-radius: @radius;
+}
+
+.sort-line {
+	position: fixed;
+	z-index: 1001;
+	height: 2px;
+	pointer-events: none;
+	border-radius: 1px;
+	background-color: var(--fc-primary-ink);
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: -3px;
+		left: -4px;
+		width: 8px;
+		height: 8px;
+		box-sizing: border-box;
+		border-radius: 50%;
+		border: 2px solid var(--fc-primary-ink);
+		background-color: var(--fc-bg);
+	}
+}
+
+// Ready-made layouts. Optional: the script works with any markup.
+.sort-list,
+.sort-tree {
+	list-style: none;
+	margin: 0 0 1rem 0;
+	padding: 0;
+
+	li {
+		margin: 0;
+	}
+}
+
+.sort-list > li,
+.sort-tree .sort-row {
+	display: flex;
+	align-items: center;
+	gap: .25rem;
+	padding: .25rem .5rem;
+	background-color: var(--fc-surface);
+	border-bottom: 1px solid var(--fc-border);
+}
+
+.sort-list > li > .sort-label,
+.sort-tree .sort-row > .sort-label {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0 .25rem;
+}
+
+.sort-tree ul,
+.sort-tree ol {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0 1.5rem;
+}
+
+.sort-grid {
+	list-style: none;
+	margin: 0 0 1rem 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+	gap: .5rem;
+
+	> li {
+		margin: 0;
+		padding: .5rem;
+		background-color: var(--fc-surface);
+		border: 1px solid var(--fc-border);
+		border-radius: @radius;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sort-ghost {
+		transition: none !important;
+	}
+}

@@ -1,3 +1,4 @@
+import {} from "./core/fusionCSS.a11y.js";
 import {} from "./core/fusionCSS.theme.js";
 import {} from "./core/fusionCSS.fam.js";
 import {} from "./core/fusionCSS.floatingLabels.js";

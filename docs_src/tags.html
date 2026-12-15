@@ -1,6 +1,11 @@
+---
+title: Tag Input
+---
 <h1>Tag Input</h1>
 
-<p>To use tag input functionality the fusionCSS.js and fusionCSSTagInput.js libraries needs to be included.</p>
+<p>To use tag input functionality the fusionCSS.js and fusionCSSTagInput.js libraries need to be included.</p>
+
+<p>Give the input a <code>&lt;label for&gt;</code>: it labels the box people type in. Each tag has a remove button (a <code>.tagDelete</code> in a custom <code>tagHTML</code> is made into one), Backspace in the empty box removes the last tag, and adding, removing and duplicates are announced to screen readers. <code>setTags('a,b')</code> replaces the tags. Pass <code>messages</code> to translate the announcements.</p>
 
 <section class="card accent">
 	<div class="content">
@@ -10,15 +15,15 @@
 			$(document).ready(function() {
 				$('#tagsInput1').enableTagInput();
 				$('#tagsInput2').enableTagInput({
-					tagHTML: '<div class="chip tag"><b class="primary">T</b><span class="tagValue">{value}</span><i class="tagDelete">x</i></div>'
+					tagHTML: '<div class="chip tag"><b class="primary">T</b><span class="tagValue">{value}</span><button type="button" class="tagDelete" aria-label="Remove {value}">&times;</button></div>'
 				});
 			});
 		</script>
 		<form>
-			<p><label>Tag Input with Defaults:</label>
+			<p><label for="tagsInput1">Tag Input with Defaults:</label>
 				<input id="tagsInput1" data-delimiter="," data-placeholder="Add Tags" type="text" value="foo,bar" /></p>
 
-			<p><label>Tag Input with Custom Chip:</label>
+			<p><label for="tagsInput2">Tag Input with Custom Chip:</label>
 				<input id="tagsInput2" data-delimiter="." data-placeholder="Add More Tags" type="text" value="" /></p>
 		</form>
 
@@ -27,7 +32,7 @@
 
 		<pre><code class="language-javascript">$('#tagsInput1').enableTagInput();
 $('#tagsInput2').enableTagInput({
-	tagHTML: '&lt;div class="chip tag">&lt;b class="primary">T&lt;/b>&lt;span class="tagValue">{value}&lt;/span>&lt;i class="tagDelete">x&lt;/i>&lt;/div>'
+	tagHTML: '&lt;div class="chip tag">&lt;b class="primary">T&lt;/b>&lt;span class="tagValue">{value}&lt;/span>&lt;button type="button" class="tagDelete" aria-label="Remove {value}">&amp;times;&lt;/button>&lt;/div>'
 });</code></pre>
 
 	</div>

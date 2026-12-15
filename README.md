@@ -10,7 +10,7 @@ fusionCSS V4.0.0
 You can use fusionCSS to rapidly prototype and build responsive web pages and apps that work across a wide range of devices. The key features of fusionCSS are:
 
 * Nestable fluid grid system
-* Light and dark colour modes from CSS custom properties, meeting WCAG 2.2 AA contrast
+* Light and dark colour modes from CSS custom properties, with contrast checked in the build (4.5:1 text, 3:1 controls)
 * Works on virtually anything
 * Built with [LESS](http://lesscss.org/)
 * Minimal, fusionCSS doesn't try to do design for you

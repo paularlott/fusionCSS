@@ -81,7 +81,22 @@ pre[class*="language-"] {
 	line-height: 2rem;
 	text-align: center;
 }
-#viewSlideInMenu:hover { background-color: rgba(0, 0, 0, .15); }
+#viewSlideInMenu:hover { background-color: rgba(0, 0, 0, .15); box-shadow: none; }
+.appbar #viewSlideInMenu,
+.appbar .styleSel {
+	color: inherit;
+	background-color: transparent;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	font-size: 1.3rem;
+	text-transform: none;
+	vertical-align: top;
+}
+.appbar .styleSel { font-size: 1rem; line-height: 2rem; padding-right: 1.5rem; border-radius: 0; }
+.appbar .styleSel:hover { background-color: transparent; box-shadow: none; }
+#scrollToTop { margin: 0; text-transform: none; font: inherit; }
+#scrollToTop:hover { box-shadow: none; }
 
 .appbar .themeToggle {
 	color: inherit;

@@ -1,4 +1,10 @@
 
+// A fixed app bar would cover whatever is scrolled to or focused under it
+// (WCAG 2.4.11), so the page keeps that much space clear at the top
+html:has(> body .appbar:not(.unfix)) {
+	scroll-padding-top: @appbarScrollPadding;
+}
+
 .appbar {
 	color: var(--fc-appbar-fg);
 	background-color: var(--fc-appbar-bg);

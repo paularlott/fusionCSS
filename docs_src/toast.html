@@ -1,19 +1,24 @@
+---
+title: Toast
+---
 <h1>Toast</h1>
 
 <p>To use the toast popup functionality the fusionCSS.js library needs to be included.</p>
 
+<p>The message is read by screen readers: errors and warnings straight away, others when the reader is free. A toast that closes itself stays for at least 5 seconds (longer for long messages, and <code>$.toastDelay</code> sets the minimum) and waits while the pointer is over it or focus is in it. Escape closes it from inside. The action is a button. The message is HTML, so escape anything a visitor typed before showing it.</p>
+
 <section class="card accent">
 	<div class="content">
-		<div class="button primary" id="testToast">Toast With Timeout</div>
-		<div class="button accent" id="testToast2">Toast With Click to Hide</div>
-		<div class="button accent" id="testToast3">Toast With Click &amp; Timeout</div>
+		<button type="button" class="button primary" id="testToast">Toast With Timeout</button>
+		<button type="button" class="button accent" id="testToast2">Toast With Click to Hide</button>
+		<button type="button" class="button accent" id="testToast3">Toast With Click &amp; Timeout</button>
 
-		<pre><code class="language-markup">&lt;div class="button primary" id="testToast">Toast With Timeout&lt;/div>
-&lt;div class="button accent" id="testToast2">Toast With Click to Hide&lt;/div>
-&lt;div class="button accent" id="testToast3">Toast With Click &amp; Timeout&lt;/div></code></pre>
+		<pre><code class="language-markup">&lt;button type="button" class="button primary" id="testToast">Toast With Timeout&lt;/button>
+&lt;button type="button" class="button accent" id="testToast2">Toast With Click to Hide&lt;/button>
+&lt;button type="button" class="button accent" id="testToast3">Toast With Click &amp; Timeout&lt;/button></code></pre>
 
 		<pre><code class="language-javascript">$('#testToast').bind('click', function (e) {
-	$.toastShow('', 'This massage will be dismissed automatically<br>' + (new Date()));
+	$.toastShow('', 'This message will be dismissed automatically<br>' + (new Date()));
 	e.preventDefault();
 });
 
@@ -42,18 +47,18 @@ $('#testToast3').bind('click', function (e) {
 
 <section class="card accent">
 	<div class="content">
-		<div class="button primary toastTest" data-type="success">Success</div>
-		<div class="button primary toastTest" data-type="error">Error</div>
-		<div class="button primary toastTest" data-type="warning">Warning</div>
-		<div class="button primary toastTest" data-type="primary">Primary</div>
-		<div class="button primary toastTest" data-type="accent">Accent</div>
-		<div class="button primary toastTest" data-type="">Default</div>
+		<button type="button" class="button primary toastTest" data-type="success">Success</button>
+		<button type="button" class="button primary toastTest" data-type="error">Error</button>
+		<button type="button" class="button primary toastTest" data-type="warning">Warning</button>
+		<button type="button" class="button primary toastTest" data-type="primary">Primary</button>
+		<button type="button" class="button primary toastTest" data-type="accent">Accent</button>
+		<button type="button" class="button primary toastTest" data-type="">Default</button>
 	</div>
 </section>
 
 <script type="text/javascript">
 	$('#testToast').bind('click', function (e) {
-		$.toastShow('', 'This massage will be dismissed automatically<br>' + (new Date()));
+		$.toastShow('', 'This message will be dismissed automatically<br>' + (new Date()));
 		e.preventDefault();
 	});
 	$('#testToast2').bind('click', function (e) {

@@ -206,29 +206,31 @@ button {
 
 	// Floating
 	&.floating {
-		display: inline-block;
+		// Flex centring: an icon font or inline SVG sits in the middle both ways,
+		// where line-height centring leaves an SVG low on the text baseline
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		vertical-align: middle;
 		border-radius: 50%;
 		width: 3.5rem;
 		height: 3.5rem;
 		font-size: 1.6rem;
-		line-height: 3.5rem;
+		line-height: 1;
 		text-align: center;
 		padding: 0;
 		.z-depth2();
 
-		i {
-			line-height: 3.5rem;
+		i,
+		svg {
+			display: block;
+			line-height: 1;
 		}
 
 		&.mini {
 			font-size: 1rem;
 			width: 2.5rem;
 			height: 2.5rem;
-			line-height: 2.5rem;
-
-			i {
-				line-height: 2.5rem;
-			}
 		}
 	}
 }
@@ -250,6 +252,12 @@ button {
 	position: relative;
 	overflow: hidden;
 	display: inline-block;
+
+	// The file input inside is invisible, so the button shows its focus
+	&:focus-within {
+		outline: 2px solid var(--fc-focus);
+		outline-offset: 2px;
+	}
 
 	input[type="file"] {
 		position: absolute;

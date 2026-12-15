@@ -21,13 +21,16 @@
 		margin-right: 0;
 	}
 
-	i {
+	i,
+	button.tagDelete,
+	button.chipClose {
 		border-radius: 100%;
 		color: var(--fc-chip-icon-fg);
 		background-color: var(--fc-chip-icon-bg);
-		width: 1.4rem;
-		height: 1.4rem;
-		line-height: 1.4rem;
+		// At least 24px: the smallest target WCAG 2.2 allows (2.5.8)
+		width: max(1.5rem, 24px);
+		height: max(1.5rem, 24px);
+		line-height: max(1.5rem, 24px);
 		display: inline-block;
 		text-align: center;
 		font-style: normal;
@@ -38,6 +41,21 @@
 
 		&:hover {
 			background-color: var(--fc-chip-icon-hover);
+		}
+	}
+
+	// A real button for removing the chip: reachable by keyboard
+	button.tagDelete,
+	button.chipClose {
+		margin-bottom: 0;
+		padding: 0;
+		border: 0;
+		font-size: 1rem;
+		text-transform: none;
+		vertical-align: middle;
+
+		&:hover {
+			.z-depth0();
 		}
 	}
 

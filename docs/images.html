@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title>Images - fusionCSS</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<script>
 	(function () {
@@ -26,13 +27,13 @@
 
 <div class="page-wrapper">
 
-<nav class="appbar fixed">
+<nav class="appbar fixed" aria-label="Site">
 	<ul class="pull-left">
 		<li>
-			<div id="viewSlideInMenu"><i class="fa fa-bars"></i><span class="sr-only">MENU</span></div>
+			<button type="button" id="viewSlideInMenu" aria-label="Menu"><i class="fa fa-bars" aria-hidden="true"></i></button>
 		</li>
 		<li id="style-select">
-			<div class="styleSel">Style</div>
+			<button type="button" class="styleSel" aria-expanded="false" aria-controls="cssoption">Style</button>
 			<ul class="hide" id="cssoption"></ul>
 		</li>
 	</ul>
@@ -45,7 +46,7 @@
 
 <div class="container">
 
-	<div class="row">
+	<main class="row" id="main">
 		<div class="span-t12">
 
 
@@ -69,21 +70,21 @@
 			<div class="span-s1">1</div>
 		</div>
 		<div class="row example">
-			<div class="span-s4"><img src="large.jpg" /></div>
-			<div class="span-s4"><img src="small.jpg" /></div>
+			<div class="span-s4"><img src="large.jpg" alt="Example photo"/></div>
+			<div class="span-s4"><img src="small.jpg" alt="Example photo"/></div>
 			<div class="span-s4">4</div>
 		</div>
 		<div class="row example span-s-equal-height">
-			<div class="span-s4"><img src="large.jpg" /></div>
-			<div class="span-s4"><img src="small.jpg" /></div>
+			<div class="span-s4"><img src="large.jpg" alt="Example photo"/></div>
+			<div class="span-s4"><img src="small.jpg" alt="Example photo"/></div>
 			<div class="span-s4">4</div>
 		</div>
 		<div class="row example">
-			<div class="span-s6"><img src="large.jpg" /></div>
-			<div class="span-s6"><img src="small.jpg" /></div>
+			<div class="span-s6"><img src="large.jpg" alt="Example photo"/></div>
+			<div class="span-s6"><img src="small.jpg" alt="Example photo"/></div>
 		</div>
 		<div class="row example">
-			<div class="span-s12"><img src="large.jpg" /></div>
+			<div class="span-s12"><img src="large.jpg" alt="Example photo"/></div>
 		</div>
 		<div class="row example d-none d-s-flex">
 			<div class="span-s1">1</div>
@@ -105,7 +106,7 @@
 
 
 		</div>
-	</div>
+	</main>
 
 	<footer class="row">
 		<div class="span-s12 text-center">
@@ -117,7 +118,7 @@
 
 </div>
 
-<nav id="slideInMenu">
+<nav id="slideInMenu" aria-label="Docs">
 	<ul>
 		<li class="logo">
 			<a href="http://fusioncss.com/"><img src="logo.png" alt="fusionCSS" /></a>
@@ -127,15 +128,14 @@
 		<li ><a href="colors.html">Colors</a></li>
 		<li ><a href="colour-modes.html">Colour Modes</a></li>
 		<li ><a href="custom-colours.html">Custom Colours</a></li>
-		<li ><a href="flex-grid.html">Flex Grid</a></li>
-		<li ><a href="grid.html">Grid</a></li>
+		<li ><a href="flex-grid.html">Grid</a></li>
 		<li ><a href="display.html">Display</a></li>
 		<li ><a href="visibility.html">Visibility</a></li>
 		<li ><a href="navigation.html">Navigation</a></li>
 		<li ><a href="tables.html">Tables</a></li>
 		<li ><a href="alerts.html">Alerts</a></li>
 		<li ><a href="forms.html">Forms</a></li>
-		<li  class="active"><a href="images.html">Images</a></li>
+		<li  class="active"><a aria-current="page" href="images.html">Images</a></li>
 		<li ><a href="buttons.html">Buttons</a></li>
 		<li ><a href="shadows.html">Shadows</a></li>
 		<li ><a href="chips.html">Chips</a></li>
@@ -149,11 +149,12 @@
 		<li ><a href="tabs.html">Tabs</a></li>
 		<li ><a href="toast.html">Toast</a></li>
 		<li ><a href="tags.html">Tag Input</a></li>
+		<li ><a href="sortable.html">Sortable</a></li>
 		<li ><a href="sticky-scroll.html">Stick On Scroll</a></li>
 	</ul>
 </nav>
 
-<div id="scrollToTop" class="hide">Top</div>
+<button type="button" id="scrollToTop" class="hide">Top</button>
 
 </body>
 </html>

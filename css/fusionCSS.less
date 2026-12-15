@@ -54,6 +54,12 @@
 }
 
 
+// A fixed app bar would cover whatever is scrolled to or focused under it
+// (WCAG 2.4.11), so the page keeps that much space clear at the top
+html:has(> body .appbar:not(.unfix)) {
+	scroll-padding-top: @appbarScrollPadding;
+}
+
 .appbar {
 	color: var(--fc-appbar-fg);
 	background-color: var(--fc-appbar-bg);
@@ -106,18 +112,22 @@
 
 	li {
 		display: inline-block;
-		margin-right: .25rem;
 		color: var(--fc-breadcrumb-fg);
-
-		&:last-child {
-			font-weight: 600;
-		}
+	}
+	// The current page, marked by aria-current on the <li> or on an element in it
+	[aria-current="page"] {
+		font-weight: 600;
+	}
+	// Even spacing: every item has .25rem padding and every separator .25rem
+	// either side
+	a,
+	li > span {
+		padding: .25rem;
+		border: 1px solid transparent;
 	}
 	a {
 		text-decoration: none;
 		color: var(--fc-breadcrumb-fg);
-		border: 1px solid transparent;
-		padding: .25rem;
 
 		&:hover {
 			color: var(--fc-breadcrumb-fg);
@@ -126,15 +136,22 @@
 		}
 	}
 	li + li:before {
-		content: " >";
+		content: ">";
+		content: ">" / "";  // the separator is not read out
 		font-weight: bold;
-		margin-right: .25rem;
+		margin: 0 .25rem;
+	}
+	// Bare text in the current <li> has no padding or border of its own
+	li[aria-current="page"]:before {
+		margin-right: calc(.5rem + 1px);
 	}
 	&.path li + li:before {
-		content: " /";
+		content: "/";
+		content: "/" / "";  // the separator is not read out
 	}
 	&.section li + li:before {
-		content: " |";
+		content: "|";
+		content: "|" / "";  // the separator is not read out
 	}
 
 	&.flat {
@@ -178,6 +195,7 @@
 
 			span {
 				padding: 0 1rem 0 2rem;
+				border: none;
 			}
 
 			a {
@@ -425,29 +443,31 @@ button {
 
 	// Floating
 	&.floating {
-		display: inline-block;
+		// Flex centring: an icon font or inline SVG sits in the middle both ways,
+		// where line-height centring leaves an SVG low on the text baseline
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		vertical-align: middle;
 		border-radius: 50%;
 		width: 3.5rem;
 		height: 3.5rem;
 		font-size: 1.6rem;
-		line-height: 3.5rem;
+		line-height: 1;
 		text-align: center;
 		padding: 0;
 		.z-depth2();
 
-		i {
-			line-height: 3.5rem;
+		i,
+		svg {
+			display: block;
+			line-height: 1;
 		}
 
 		&.mini {
 			font-size: 1rem;
 			width: 2.5rem;
 			height: 2.5rem;
-			line-height: 2.5rem;
-
-			i {
-				line-height: 2.5rem;
-			}
 		}
 	}
 }
@@ -469,6 +489,12 @@ button {
 	position: relative;
 	overflow: hidden;
 	display: inline-block;
+
+	// The file input inside is invisible, so the button shows its focus
+	&:focus-within {
+		outline: 2px solid var(--fc-focus);
+		outline-offset: 2px;
+	}
 
 	input[type="file"] {
 		position: absolute;
@@ -524,13 +550,16 @@ button {
 		margin-right: 0;
 	}
 
-	i {
+	i,
+	button.tagDelete,
+	button.chipClose {
 		border-radius: 100%;
 		color: var(--fc-chip-icon-fg);
 		background-color: var(--fc-chip-icon-bg);
-		width: 1.4rem;
-		height: 1.4rem;
-		line-height: 1.4rem;
+		// At least 24px: the smallest target WCAG 2.2 allows (2.5.8)
+		width: max(1.5rem, 24px);
+		height: max(1.5rem, 24px);
+		line-height: max(1.5rem, 24px);
 		display: inline-block;
 		text-align: center;
 		font-style: normal;
@@ -541,6 +570,21 @@ button {
 
 		&:hover {
 			background-color: var(--fc-chip-icon-hover);
+		}
+	}
+
+	// A real button for removing the chip: reachable by keyboard
+	button.tagDelete,
+	button.chipClose {
+		margin-bottom: 0;
+		padding: 0;
+		border: 0;
+		font-size: 1rem;
+		text-transform: none;
+		vertical-align: middle;
+
+		&:hover {
+			.z-depth0();
 		}
 	}
 
@@ -879,7 +923,10 @@ button {
 		list-style: none;
 		margin-left: 0;
 		margin-bottom: 0;
-		width: 23.5rem;
+		// As wide as its items, wrapping rather than running off a narrow
+		// screen (WCAG 1.4.10 Reflow)
+		width: max-content;
+		max-width: calc(100vw - 6rem);
 		opacity: 0;
 		visibility: hidden;
 		.transition(all, 250ms);
@@ -1154,20 +1201,7 @@ button {
   }
 }
 
-.makeFlexGrid(@withFlexGrid, @flexRowName);
-
-// If using float grid then we need to allow flex rows in rows or rows in flex rows
-.nestFlexInFloat(@flexGridEnabled, @floatGridEnabled, @rowName)
-  when
-  (@flexGridEnabled = true)
-  and
-  (@floatGridEnabled = true) {
-  .row .@{rowName},
-  .@{rowName} .row {
-    &:extend(.row .row);
-  }
-}
-.nestFlexInFloat(@withFlexGrid, @withFloatGrid, @flexRowName);
+.makeFlexGrid(@withFlexGrid, row);
 
 
 // Limit resize in firefox, options are none, vertical, horizontal or both
@@ -1657,150 +1691,6 @@ form {
 	}
 }
 
-.makeFloatGrid(@floatGridEnabled, @rowName) when (@floatGridEnabled = true) {
-	.@{rowName} {
-		clear: both;
-
-		&:after {
-			&:extend(.clear);
-		}
-
-		.@{rowName} {
-			margin-left: -@colGutter / 2;
-			margin-right: -@colGutter / 2;
-		}
-
-		.makeGrid(@gridEnabled, @colName, @offsetName, @pushName, @pullName, @tinyName, @smallName, @mediumName, @largeName, @extraLargeName) when (@gridEnabled = true) {
-
-			[class*="@{colName}"] {
-				display: block;
-				min-height: 1px;
-				padding-left: @colGutter / 2;
-				padding-right: @colGutter / 2;
-
-				&.no-left-gutter {
-					padding-left: 0;
-				}
-
-				&.no-right-gutter {
-					padding-right: 0;
-				}
-
-				&.no-gutter {
-					padding-left: 0;
-					padding-right: 0;
-				}
-			}
-
-			// Build a row of columns
-			.makeRow(@spanName) {
-				// Trim trailing - from span names
-				@spanNameClean: replace(@spanName, "-$", "");
-				@colWidth: percentage(((100 / @numColumns) / 100));
-
-				[class*="@{colName}@{spanName}"] {
-					float: left;
-					position: relative;
-				}
-
-				[class*="@{colName}"] {
-					&.left-gutter-@{spanNameClean} {
-						padding-left: @colGutter / 2;
-					}
-
-					&.no-left-gutter-@{spanNameClean} {
-						padding-left: 0;
-					}
-
-					&.right-gutter-@{spanNameClean} {
-						padding-right: @colGutter / 2;
-					}
-
-					&.no-right-gutter-@{spanNameClean} {
-						padding-right: 0;
-					}
-
-					&.gutter-@{spanNameClean} {
-						padding-left: @colGutter / 2;
-						padding-right: @colGutter / 2;
-					}
-
-					&.no-gutter-@{spanNameClean} {
-						padding-left: 0;
-						padding-right: 0;
-					}
-				}
-
-				.makeCols(@name, @span) when (@span > 0) {
-					.@{colName}@{name}@{span} {
-						width: @colWidth + (@colWidth * (@span - 1));
-					}
-
-					// If in bootstrap compatible mode
-					.makeOffset(@colName) when (@colName = col-) {
-						.@{colName}@{name}@{offsetName}@{span} {
-							margin-left: @colWidth * @span;
-						}
-					}
-					// Else in fusionCSS
-					.makeOffset(@colName) when not (@colName = col-) {
-						.@{offsetName}@{name}@{span} {
-							margin-left: @colWidth * @span;
-						}
-					}
-					.makeOffset(@colName);
-
-					.@{colName}@{name}@{pushName}@{span} {
-						left: @colWidth + (@colWidth * (@span - 1));
-					}
-					.@{colName}@{name}@{pullName}@{span} {
-						right: @colWidth + (@colWidth * (@span - 1));
-					}
-					.makeCols(@name, @span - 1);
-				}
-
-				@_pushName: ~"@{colName}@{spanName}@{pushName}0";
-				@_pullName: ~"@{colName}@{spanName}@{pullName}0";
-
-				.@{_pushName} {
-					left: inherit;
-				}
-				.@{_pullName} {
-					right: inherit;
-				}
-
-				.makeCols(@spanName, @numColumns);
-			}
-
-			.makeRow(@tinyName);
-
-			@media (min-width: @breakpoint-s) {
-				.makeRow(@smallName);
-			}
-
-			@media (min-width: @breakpoint-m) {
-				.makeRow(@mediumName);
-			}
-
-			@media (min-width: @breakpoint-l) {
-				.makeRow(@largeName);
-			}
-
-			@media (min-width: @breakpoint-x) {
-				.makeRow(@extraLargeName);
-			}
-		}
-
-		// Build the grid for fusionCSS
-		.makeGrid(@fusionCSSStyle, span-, offset-, -push, -pull, t, s, m, l, x);
-
-		// Build the grid for Bootstap 3
-		.makeGrid(@bootstrap3Style, col-, offset-, push-, pull-, xs-, sm-, md-, lg-, xl-);
-	}
-}
-
-.makeFloatGrid(@withFloatGrid, row);
-
 // fusionCSS Mixins
 
 .transition(@prop: all, @time: 150ms, @ease: ease) {
@@ -1881,8 +1771,12 @@ form {
 		}
 	}
 
-	.active a {
+	// The current page: a bar as well as the colour, so it isn't shown by
+	// colour alone (WCAG 1.4.1). aria-current="page" works as well as .active.
+	.active a,
+	a[aria-current="page"] {
 		background-color: var(--fc-nav-hover);
+		box-shadow: inset 0 -3px 0 currentColor;
 	}
 
 	&.pill {
@@ -1900,6 +1794,13 @@ form {
 .hnav {
 	li {
 		float: left;
+	}
+}
+
+.vnav {
+	.active a,
+	a[aria-current="page"] {
+		box-shadow: inset 3px 0 0 currentColor;
 	}
 }
 
@@ -2065,6 +1966,13 @@ form {
 		}
 	}
 
+	// The current page: a bar beside it, not just a colour (WCAG 1.4.1)
+	.active > a,
+	a[aria-current="page"] {
+		box-shadow: inset 4px 0 0 var(--fc-primary-ink);
+		font-weight: 500;
+	}
+
 	ul {
 		margin: 0;
 		padding: 1rem 0 0 0;
@@ -2090,6 +1998,170 @@ body.disableScroll {
 	height: 100%;
 	overflow: hidden;
 }
+// Sortable lists, grids and trees (js/fusionCSSSortable.js)
+
+// The grip and the move buttons: small, quiet icon buttons
+button.sort-handle,
+button.sort-move {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2rem;
+	min-height: 2rem;
+	margin: 0;
+	padding: .25rem;
+	line-height: 1;
+	text-transform: none;
+	color: var(--fc-fg-muted);
+	background-color: transparent;
+	border-radius: @radius-control;
+
+	&:hover {
+		color: var(--fc-fg);
+		background-color: var(--fc-surface-hover);
+		.z-depth0();
+	}
+
+	&:disabled,
+	&.disabled {
+		background-color: transparent;
+	}
+}
+
+[data-sort-handle] {
+	cursor: grab;
+	touch-action: none;
+}
+
+// The item while it is dragged: a gap that shows where it will land
+.sort-placeholder {
+	outline: 2px dashed var(--fc-primary-ink);
+	outline-offset: -2px;
+	border-radius: @radius;
+
+	> * {
+		visibility: hidden;
+	}
+}
+
+// The copy that follows the pointer
+.sort-ghost {
+	cursor: grabbing;
+	border-radius: @radius;
+	box-shadow: var(--fc-shadow-3);
+	outline: 2px solid var(--fc-primary-ink);
+	outline-offset: -2px;
+	background-color: var(--fc-surface);
+	color: var(--fc-fg);
+}
+
+.is-sorting,
+.is-sorting * {
+	cursor: grabbing !important;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+// Picked up from the keyboard
+.sort-grabbed {
+	position: relative;
+	z-index: 1;
+	outline: 2px dashed var(--fc-focus);
+	outline-offset: 2px;
+	box-shadow: var(--fc-shadow-2);
+}
+
+// Trees: the row being moved, the branch it would go into, and the line
+// that shows where it would go before or after another item
+.sort-source,
+.sort-into {
+	outline: 2px dashed var(--fc-primary-ink);
+	outline-offset: -2px;
+	background-color: var(--fc-primary-light);
+	border-radius: @radius;
+}
+
+.sort-line {
+	position: fixed;
+	z-index: 1001;
+	height: 2px;
+	pointer-events: none;
+	border-radius: 1px;
+	background-color: var(--fc-primary-ink);
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: -3px;
+		left: -4px;
+		width: 8px;
+		height: 8px;
+		box-sizing: border-box;
+		border-radius: 50%;
+		border: 2px solid var(--fc-primary-ink);
+		background-color: var(--fc-bg);
+	}
+}
+
+// Ready-made layouts. Optional: the script works with any markup.
+.sort-list,
+.sort-tree {
+	list-style: none;
+	margin: 0 0 1rem 0;
+	padding: 0;
+
+	li {
+		margin: 0;
+	}
+}
+
+.sort-list > li,
+.sort-tree .sort-row {
+	display: flex;
+	align-items: center;
+	gap: .25rem;
+	padding: .25rem .5rem;
+	background-color: var(--fc-surface);
+	border-bottom: 1px solid var(--fc-border);
+}
+
+.sort-list > li > .sort-label,
+.sort-tree .sort-row > .sort-label {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0 .25rem;
+}
+
+.sort-tree ul,
+.sort-tree ol {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0 1.5rem;
+}
+
+.sort-grid {
+	list-style: none;
+	margin: 0 0 1rem 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+	gap: .5rem;
+
+	> li {
+		margin: 0;
+		padding: .5rem;
+		background-color: var(--fc-surface);
+		border: 1px solid var(--fc-border);
+		border-radius: @radius;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sort-ghost {
+		transition: none !important;
+	}
+}
+
 // Basic table styles
 table {
 	margin: 1rem 0;
@@ -2210,44 +2282,101 @@ div.responsiveTableWrapperInner {
 			color: var(--fc-tab-fg);
 		}
 
-		&.tabsMenu {
-			position: relative;
+		&:focus-visible {
+			outline-offset: -2px;
+		}
+	}
+}
 
-			&:after {
-				content: ' ';
-				display: block;
-				width: 0;
-				height: 0;
-				border-style: solid;
-				border-width: .5rem .5rem 0 .5rem;
-				border-color: var(--fc-primary-ink) transparent transparent transparent;
-				position: absolute;
-				top: 50%;
-				left: 50%;
-				transform: translateX(-50%) translateY(-50%);
-			}
+// Tabs that don't fit (data-tabs-hide-wrap): a button at the end of the row
+.tabwidget.tabsHasMenu {
+	position: relative;
+}
 
-			ul {
-				position: absolute;
-				right: 0;
-				padding: 0;
-				min-width: 10rem;
-				color: var(--fc-fg);
-				background-color: var(--fc-surface);
-				list-style: none;
-				margin-left: 0;
-				z-index: 2;
-				.z-depth3();
+.tabsMenu {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 2;
+}
 
-				li {
-					white-space: nowrap;
-					padding: .5rem 1rem;
+button.tabsMenuButton {
+	position: relative;
+	width: 3rem;
+	height: 2.5rem;
+	margin: 0;
+	padding: 0;
+	color: var(--fc-primary-ink);
+	background-color: transparent;
 
-					&:hover {
-						background-color: var(--fc-surface-hover);
-					}
-				}
-			}
+	&:hover {
+		background-color: var(--fc-surface-hover);
+		.z-depth0();
+	}
+
+	&:after {
+		content: ' ';
+		display: block;
+		width: 0;
+		height: 0;
+		border-style: solid;
+		border-width: .5rem .5rem 0 .5rem;
+		border-color: currentColor transparent transparent transparent;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translateX(-50%) translateY(-50%);
+	}
+
+	&[aria-expanded="true"]:after {
+		transform: translateX(-50%) translateY(-50%) rotate(180deg);
+	}
+}
+
+.tabsMenuList {
+	position: absolute;
+	right: 0;
+	top: 100%;
+	margin: 0;
+	padding: .25rem 0;
+	min-width: 10rem;
+	color: var(--fc-fg);
+	background-color: var(--fc-surface);
+	list-style: none;
+	border-radius: @radius;
+	.z-depth3();
+
+	&[hidden] {
+		display: none;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	button {
+		display: block;
+		width: 100%;
+		margin: 0;
+		padding: .5rem 1rem;
+		white-space: nowrap;
+		text-align: left;
+		text-transform: none;
+		border-radius: 0;
+		color: var(--fc-fg);
+		background-color: transparent;
+
+		&:hover {
+			background-color: var(--fc-surface-hover);
+			.z-depth0();
+		}
+
+		&:focus-visible {
+			outline-offset: -2px;
+		}
+
+		&[aria-current="true"] {
+			box-shadow: inset 3px 0 0 var(--fc-tab-active);
 		}
 	}
 }
@@ -2258,7 +2387,8 @@ div.responsiveTableWrapperInner {
 	border-top: 1px solid var(--fc-border);
 	padding-top: 1rem;
 
-	> li {
+	// Panels are usually <div>s; <li>s (the old markup) still work
+	> * {
 		margin: 0 1rem;
 		visibility: hidden;
 		overflow: hidden;
@@ -2345,6 +2475,9 @@ div.responsiveTableWrapperInner {
 		&.invalidTag {
 			background-color: var(--fc-tag-invalid-bg);
 			color: var(--fc-tag-invalid-fg);
+			// Not by colour alone
+			text-decoration: underline wavy;
+			text-underline-offset: .2em;
 		}
 	}
 }
@@ -2364,8 +2497,11 @@ div.responsiveTableWrapperInner {
 	.z-depth2();
 	.transition(all, 300ms);
 	opacity: 0;
+	// Hidden, its action can't be reached by Tab
+	visibility: hidden;
 
-	a {
+	a,
+	button.toastAction {
 		float: right;
 		display: inline-block;
 		margin-left: 1.5rem;
@@ -2381,8 +2517,21 @@ div.responsiveTableWrapperInner {
 		}
 	}
 
+	button.toastAction {
+		margin-bottom: 0;
+		padding: 0;
+		font: inherit;
+		background-color: transparent;
+
+		&:hover {
+			background-color: transparent;
+			.z-depth0();
+		}
+	}
+
 	&.exposed {
 		opacity: 1;
+		visibility: visible;
 		bottom: 1rem;
 	}
 
@@ -3099,7 +3248,10 @@ blockquote {
 	height: 1px;
 	overflow: hidden;
 	padding: 0;
-	margin: -1;
+	margin: -1px;
+	border: 0;
+	white-space: nowrap;
+	clip-path: inset(50%);
 }
 
 // Clear floats

@@ -54,6 +54,13 @@
 		}
 	}
 
+	// The current page: a bar beside it, not just a colour (WCAG 1.4.1)
+	.active > a,
+	a[aria-current="page"] {
+		box-shadow: inset 4px 0 0 var(--fc-primary-ink);
+		font-weight: 500;
+	}
+
 	ul {
 		margin: 0;
 		padding: 1rem 0 0 0;

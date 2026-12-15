@@ -1,14 +1,23 @@
 /**
  * JavaScript implement tag based input field using jQuery or fusionLib.
  *
+ *   $('#tags').enableTagInput({ tagHTML, widgetHTML, messages });
+ *   $('#tags').setTags('one,two');
+ *
+ * The page's <label for="tags"> labels the text box people type in. Each tag
+ * has a remove button; Backspace in an empty box removes the last tag. Adding,
+ * removing and duplicates are announced to screen readers.
+ *
  * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR IMPLIED
  * WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF
  * MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
  *
  * @package fusionCSS
- * @copyright Copyright (c) 2019 fusionCSS. All rights reserved.
+ * @copyright Copyright (c) 2019 - 2026 fusionCSS. All rights reserved.
  * @link http://fusionCSS.com
  */
+
+import {} from "./core/fusionCSS.a11y.js";
 
 (function() {
 
@@ -19,19 +28,47 @@
 	 */
 	var copyElement = null;
 
+	var DEFAULTS = {
+		tagHTML: '<div class="chip tag"><span class="tagValue">{value}</span><button type="button" class="tagDelete" aria-label="{remove}">&times;</button></div>',
+		widgetHTML: '<div id="{id}_tagInputWidget" class="tagInputWidget">' +
+			'<input id="{id}_tagInput" class="tagInput" value="" placeholder="{placeholder}" />' +
+			'</div>',
+		messages: {
+			instructions: 'Press Enter or type {delimiter} to add a tag. Backspace in the empty box removes the last tag.',
+			remove: 'Remove {value}',
+			added: '{value} added.',
+			removed: '{value} removed.',
+			exists: '{value} is already in the list.'
+		}
+	};
+
 	/**
-	 * Encode HTML entities.
-	 * @param {string} string to escape.
-	 * @return {string}
+	 * HTML encode a string.
+	 *
+	 * @param {string} string
+	 * @returns {string}
 	 */
 	function htmlEntities(string) {
 		return String(string).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 	}
 
+	function fmt(s, v) {
+		return String(s).replace(/\{(\w+)\}/g, function (m, k) {
+			return v[k] !== undefined ? v[k] : m;
+		});
+	}
+
+	function say(text, urgent) {
+		if (window.fusionCSSA11y) {
+			window.fusionCSSA11y.announce(text, urgent);
+		}
+	}
+
 	/**
-	 * Test if the tag is already present.
-	 * @param {array} input The input element to test against.
-	 * @param {string} tag The tag to test for.
+	 * Test if a tag exists.
+	 *
+	 * @param {object} input
+	 * @param {string} tag
 	 * @returns {boolean}
 	 */
 	function tagExists(input, tag) {
@@ -40,221 +77,230 @@
 	}
 
 	/**
-	 * Load a string of tags into the input.
-	 * @param {object} settings The settings.
-	 * @param {array} input The input element to add tags to.
-	 * @param {string} tagString The comma separated list of tags.
-	 * @return {array} The input element.
+	 * Load the tags from a string.
+	 *
+	 * @param {object} settings
+	 * @param {object} input
+	 * @param {string} tagString
 	 */
 	function loadTags(settings, input, tagString) {
-
-		// Remove old value and tags
 		input.val('');
 		$('#' + input.attr('id') + '_tagInputWidget .tag').remove();
 
-		// Create tags from the string
 		var tagList = tagString.split(input.attr('data-delimiter'));
-		for(var i=0; i<tagList.length; i++)
-			addTag(settings, input, tagList[i], false);
+		for (var i = 0; i < tagList.length; i++)
+			addTag(settings, input, tagList[i], false, true);
 
 		return input;
 	}
 
 	/**
-	 * Add a new tag to the input.
-	 * @param {object} settings The settings.
-	 * @param {array} input The input element to add to.
-	 * @param {string} value The tag to add.
-	 * @param {boolean} focus true if to focus.
+	 * Make the remove control of a tag a named button, whatever tagHTML used.
 	 */
-	function addTag(settings, input, value, focus) {
+	function enhanceTag(settings, tag, value) {
+		tag.find('.tagDelete').each(function () {
+			if (window.fusionCSSA11y) {
+				window.fusionCSSA11y.asButton(this);
+			}
+			if (!this.getAttribute('aria-label')) {
+				this.setAttribute('aria-label', fmt(settings.messages.remove, { value: value }));
+			}
+		});
+	}
 
-		// Remove white space and check we have data
+	/**
+	 * Add a tag.
+	 *
+	 * @param {object} settings
+	 * @param {object} input
+	 * @param {string} value
+	 * @param {bool} focus
+	 * @param {bool} quiet Don't announce it (loading)
+	 */
+	function addTag(settings, input, value, focus, quiet) {
 		value = value.trim();
-		if(value.length) {
 
-			// Split the input in case it's a paste of many tags
+		if(value.length) {
 			var sourceTags = value.split(input.attr('data-delimiter')),
 				tagList = input.val().split(input.attr('data-delimiter')),
-				tagInput = $('#' + input.attr('id') + '_tagInput');
+				tagInput = $('#' + input.attr('id') + '_tagInput'),
+				added = [];
 
 			if (tagList[0] == '')
 				tagList = new Array();
 
-			// Process all tags in the input
 			for(var i=0;i<sourceTags.length;i++) {
-				value = sourceTags[i];
+				value = sourceTags[i].trim();
+				if (!value.length)
+					continue;
 
-				// If tag exists then flag it
 				if (tagExists(input, value)) {
-
-					// Only flag error for a single tag
-					if (sourceTags.length === 0)
-						tagInput.addClass('invalidTag');
+					tagInput.addClass('invalidTag').attr('aria-invalid', 'true');
+					if (!quiet)
+						say(fmt(settings.messages.exists, { value: value }), true);
 				}
-				// Process the new tag
 				else {
 					tagInput
 						.removeClass('invalidTag')
+						.removeAttr('aria-invalid')
 						.val('');
 
-					// Add the tag HTML
-					$(settings.tagHTML.replace(/\{value\}/g, htmlEntities(value)))
-						.insertBefore(tagInput);
+					var tag = $(fmt(settings.tagHTML, {
+						value: htmlEntities(value),
+						remove: htmlEntities(fmt(settings.messages.remove, { value: value }))
+					}));
+					enhanceTag(settings, tag, value);
+					tag.insertBefore(tagInput);
 
-					if (focus)
-						tagInput.focus();
-					else
-						tagInput.blur();
-
-					// Update the field value with the new tag
 					tagList.push(value);
+					added.push(value);
 					input.val(tagList.join(input.attr('data-delimiter')));
 				}
 			}
+
+			if (focus)
+				tagInput.focus();
+
+			if (added.length && !quiet)
+				say(fmt(settings.messages.added, { value: added.join(', ') }));
 		}
 	}
 
 	/**
-	 * Remove tag.
-	 * @param {object} settings The settings.
-	 * @param {array} input The input element to remote from.
-	 * @param {string} value The tag to remove.
+	 * Remove a tag.
+	 *
+	 * @param {object} settings
+	 * @param {object} input
+	 * @param {string} value
 	 */
 	function removeTag(settings, input, value) {
 		var delimiter = input.attr('data-delimiter'),
 			old = input.val().split(delimiter),
 			idx = old.indexOf(value);
 
-		// If tag found then remove it
 		if(idx > -1) {
 			old.splice(idx, 1);
 			loadTags(settings, input, old.join(delimiter));
+			say(fmt(settings.messages.removed, { value: value }));
 		}
 	}
 
 	$.fn.extend({
-
 		/**
-		 * Set tag values on the input element.
-		 * @param {string} tagString The string of tags.
-		 * @return {Array} The input element.
+		 * Set the tags on a tag input.
+		 *
+		 * @param {string} tagString
 		 */
 		setTags: function(tagString) {
-			return loadTags(this, tagString);
+			return this.each(function () {
+				var $el = $(this);
+				loadTags($el.data('fcTagSettings') || DEFAULTS, $el, tagString);
+			});
 		},
 
 		/**
-		 * Enable tag input widget.
-		 * @param {object} options The options.
-		 * @returns {*}
+		 * Enable tag input
+		 *
+		 * @param {object} options
 		 */
 		enableTagInput: function(options) {
-			var settings = $.extend(
-				{
-					tagHTML: '<div class="chip tag"><span class="tagValue">{value}</span><i class="tagDelete">x</i></div>',
-					widgetHTML: '<div id="{id}_tagInputWidget" class="tagInputWidget">' +
-						'<input id="{id}_tagInput" class="tagInput" value="" placeholder="{placeholder}" />' +
-						'</div>'
-				},
-				options
-			);
+			var settings = $.extend({}, DEFAULTS, options);
+			settings.messages = $.extend({}, DEFAULTS.messages, options && options.messages);
 
 			return this.each(function () {
 				var $el = $(this),
 					id = $el.attr('id'),
 					delimiter = $el.attr('data-delimiter');
 
-				// Don't init multiple times
 				if($el.attr('data-init-done'))
 					return;
 
-				// Flag initialised and hide input
 				$el
 					.attr('data-init-done', '1')
+					.data('fcTagSettings', settings)
 					.hide();
 
-				// Add the widget to the page
-				$(settings.widgetHTML.replace(/\{id\}/g, id).replace(/\{placeholder\}/g, $el.attr('data-placeholder')))
+				$(settings.widgetHTML.replace(/\{id\}/g, id).replace(/\{placeholder\}/g, htmlEntities($el.attr('data-placeholder') || '')))
 					.insertAfter($el);
 
-				// Load load tags from the text
+				var tagInput = $('#' + id + '_tagInput'),
+					helpId = id + '_tagInputHelp';
+
+				// The page's label now names the box people type in
+				var label = $('label[for="' + id + '"]');
+				if (label.length) {
+					label.attr('for', id + '_tagInput');
+				}
+				else if ($el.attr('aria-label')) {
+					tagInput.attr('aria-label', $el.attr('aria-label'));
+				}
+				else if ($el.attr('aria-labelledby')) {
+					tagInput.attr('aria-labelledby', $el.attr('aria-labelledby'));
+				}
+
+				$('<span class="sr-only"></span>')
+					.attr('id', helpId)
+					.text(fmt(settings.messages.instructions, { delimiter: delimiter }))
+					.insertAfter(tagInput);
+				tagInput.attr('aria-describedby', ($.trim(($el.attr('aria-describedby') || '') + ' ' + helpId)));
+
 				loadTags(settings, $el, $el.val());
 
-				// Focus the input field on click or remove tags if remove clicked
 				$('#' + id + '_tagInputWidget').on('click', function (event) {
-
-					// Remove clicked
 					if ($(event.target).closest('.tagDelete').length) {
 						event.preventDefault();
-
 						removeTag(
 							settings,
 							$el,
 							$(event.target).closest('.tag').find('.tagValue').text()
 						);
+						// The button went with its tag
+						tagInput.focus();
 					}
-					// Not remove so focus
-					else {
-						$('#' + id + '_tagInput').focus();
+					else if (!$(event.target).closest('a, button, input').length) {
+						tagInput.focus();
 					}
-
 				});
 
-				// If leaving the filed then convert any remaining text to a tag
-				$('#' + id + '_tagInput').on('blur', function (event) {
-					addTag(settings, $el, $('#' + id + '_tagInput').val(), true);
+				tagInput.on('blur', function (event) {
+					addTag(settings, $el, tagInput.val(), false);
 				})
-					// Handle key events
 					.on('keydown', function (event) {
 						var $this = $(this);
+						$this.removeClass('invalidTag').removeAttr('aria-invalid');
 
-						// Remove not valid
-						$this.removeClass('invalidTag');
-
-						// If enter or delimiter pressed
 						if (event.key === 'Enter' || event.key === delimiter) {
 							event.preventDefault();
-
 							addTag(settings, $el, $this.val(), true);
 						}
-						// If backspace clicked
 						else if (event.key === 'Backspace' && $this.val() === '') {
-							event.preventDefault();
-
-							removeTag(
-								settings,
-								$el,
-								$this.closest('.tagInputWidget').find('.tag').last().find('.tagValue').text()
-							);
-							$this.focus();
+							var last = $this.closest('.tagInputWidget').find('.tag').last().find('.tagValue').text();
+							if (last) {
+								event.preventDefault();
+								removeTag(settings, $el, last);
+								$this.focus();
+							}
 						}
-						// Else if copy
 						else if((event.ctrlKey || event.metaKey) && event.key === 'c') {
-
-							// If input field empty then we copy the tags
 							if($this.val().length === 0) {
 								event.preventDefault();
 
-								// Create the element to perform the copy if not already created
 								if(!copyElement) {
-									copyElement = $('<textarea style="position:absolute; left:-9999px; top:0">');
+									copyElement = $('<textarea style="position:absolute; left:-9999px; top:0" aria-hidden="true" tabindex="-1">');
 									$('body').append(copyElement);
 								}
 
-								// Copy the tags back to the input & select it
 								copyElement
 									.val($el.val())
 									.focus()
 									[0].setSelectionRange(0, copyElement.val().length);
 
-								// Copy
 								try {
 									document.execCommand('copy');
 								} catch (e) {
+									// Copy is not supported, nothing to do.
 								}
 
-								// Focus the input field again
 								$this.focus();
 							}
 						}
@@ -262,5 +308,4 @@
 			});
 		}
 	});
-
 })();

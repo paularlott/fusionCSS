@@ -6,18 +6,22 @@
 
 	li {
 		display: inline-block;
-		margin-right: .25rem;
 		color: var(--fc-breadcrumb-fg);
-
-		&:last-child {
-			font-weight: 600;
-		}
+	}
+	// The current page, marked by aria-current on the <li> or on an element in it
+	[aria-current="page"] {
+		font-weight: 600;
+	}
+	// Even spacing: every item has .25rem padding and every separator .25rem
+	// either side
+	a,
+	li > span {
+		padding: .25rem;
+		border: 1px solid transparent;
 	}
 	a {
 		text-decoration: none;
 		color: var(--fc-breadcrumb-fg);
-		border: 1px solid transparent;
-		padding: .25rem;
 
 		&:hover {
 			color: var(--fc-breadcrumb-fg);
@@ -26,15 +30,22 @@
 		}
 	}
 	li + li:before {
-		content: " >";
+		content: ">";
+		content: ">" / "";  // the separator is not read out
 		font-weight: bold;
-		margin-right: .25rem;
+		margin: 0 .25rem;
+	}
+	// Bare text in the current <li> has no padding or border of its own
+	li[aria-current="page"]:before {
+		margin-right: calc(.5rem + 1px);
 	}
 	&.path li + li:before {
-		content: " /";
+		content: "/";
+		content: "/" / "";  // the separator is not read out
 	}
 	&.section li + li:before {
-		content: " |";
+		content: "|";
+		content: "|" / "";  // the separator is not read out
 	}
 
 	&.flat {
@@ -78,6 +89,7 @@
 
 			span {
 				padding: 0 1rem 0 2rem;
+				border: none;
 			}
 
 			a {

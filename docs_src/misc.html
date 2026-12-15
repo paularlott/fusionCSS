@@ -1,3 +1,6 @@
+---
+title: Miscellaneous
+---
 
 <h1>Miscellaneous</h1>
 
@@ -15,13 +18,13 @@
 </div>
 
 <h2>Scroll To Top</h2>
-<p>Adding an element with the ID of scrollToTop makes the element clickable, once clicked the page is scrolled to the top.</p>
+<p>Adding a button with the ID of scrollToTop makes it scroll the page to the top and move keyboard focus there (to <code>&lt;main&gt;</code> or the first <code>&lt;h1&gt;</code>). The scroll isn't animated when the visitor asks for reduced motion.</p>
 <p>The default is to make the element visible once the window is scrolled past 600 pixels, this can by changed by adding data-showat attribute to the element with the number of pixels of scroll after which to show the element.</p>
 
 <div class="card">
 	<div class="content">
 
-		<pre><code class="language-markup">&lt;div id="scrollToTop" class="hide" data-showat="800">Top&lt;/div></code></pre>
+		<pre><code class="language-markup">&lt;button type="button" id="scrollToTop" class="hide" data-showat="800">Top&lt;/button></code></pre>
 
 	</div>
 </div>

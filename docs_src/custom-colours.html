@@ -1,3 +1,6 @@
+---
+title: Custom Colours
+---
 
 <h1>Custom Colours</h1>
 
@@ -57,7 +60,7 @@
 
 <h3>Main variables</h3>
 
-<table class="bordered">
+<table class="bordered responsive">
 	<thead>
 		<tr><th>Variable</th><th>Used for</th></tr>
 	</thead>
@@ -92,7 +95,7 @@
 
 <h3>Contrast in the build</h3>
 
-<p>With <code>@fcEnforceContrast: true</code> (the default) the build checks each colour against what it sits on and, if it falls short of WCAG 2.2 AA, darkens or lightens it in small steps until it passes. So a primary that is too light for white text still comes out readable. Set it to <code>false</code> to keep your values exactly, and use <code>npm run check-contrast</code> to see the ratios:</p>
+<p>With <code>@fcEnforceContrast: true</code> (the default) the build checks each colour against what it sits on and, if it falls short of 4.5:1 for text or 3:1 for control borders, focus rings and icons, darkens or lightens it in small steps until it passes. So a primary that is too light for white text still comes out readable. Set it to <code>false</code> to keep your values exactly, and use <code>npm run check-contrast</code> to see the ratios:</p>
 
 <pre><code class="language-bash">npm run check-contrast            # failures only
 npm run check-contrast -- --raw   # your palette as written, before adjustments</code></pre>

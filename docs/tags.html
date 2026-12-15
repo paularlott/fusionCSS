@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title>Tag Input - fusionCSS</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<script>
 	(function () {
@@ -26,13 +27,13 @@
 
 <div class="page-wrapper">
 
-<nav class="appbar fixed">
+<nav class="appbar fixed" aria-label="Site">
 	<ul class="pull-left">
 		<li>
-			<div id="viewSlideInMenu"><i class="fa fa-bars"></i><span class="sr-only">MENU</span></div>
+			<button type="button" id="viewSlideInMenu" aria-label="Menu"><i class="fa fa-bars" aria-hidden="true"></i></button>
 		</li>
 		<li id="style-select">
-			<div class="styleSel">Style</div>
+			<button type="button" class="styleSel" aria-expanded="false" aria-controls="cssoption">Style</button>
 			<ul class="hide" id="cssoption"></ul>
 		</li>
 	</ul>
@@ -45,12 +46,14 @@
 
 <div class="container">
 
-	<div class="row">
+	<main class="row" id="main">
 		<div class="span-t12">
 
 <h1>Tag Input</h1>
 
-<p>To use tag input functionality the fusionCSS.js and fusionCSSTagInput.js libraries needs to be included.</p>
+<p>To use tag input functionality the fusionCSS.js and fusionCSSTagInput.js libraries need to be included.</p>
+
+<p>Give the input a <code>&lt;label for&gt;</code>: it labels the box people type in. Each tag has a remove button (a <code>.tagDelete</code> in a custom <code>tagHTML</code> is made into one), Backspace in the empty box removes the last tag, and adding, removing and duplicates are announced to screen readers. <code>setTags('a,b')</code> replaces the tags. Pass <code>messages</code> to translate the announcements.</p>
 
 <section class="card accent">
 	<div class="content">
@@ -60,15 +63,15 @@
 			$(document).ready(function() {
 				$('#tagsInput1').enableTagInput();
 				$('#tagsInput2').enableTagInput({
-					tagHTML: '<div class="chip tag"><b class="primary">T</b><span class="tagValue">{value}</span><i class="tagDelete">x</i></div>'
+					tagHTML: '<div class="chip tag"><b class="primary">T</b><span class="tagValue">{value}</span><button type="button" class="tagDelete" aria-label="Remove {value}">&times;</button></div>'
 				});
 			});
 		</script>
 		<form>
-			<p><label>Tag Input with Defaults:</label>
+			<p><label for="tagsInput1">Tag Input with Defaults:</label>
 				<input id="tagsInput1" data-delimiter="," data-placeholder="Add Tags" type="text" value="foo,bar" /></p>
 
-			<p><label>Tag Input with Custom Chip:</label>
+			<p><label for="tagsInput2">Tag Input with Custom Chip:</label>
 				<input id="tagsInput2" data-delimiter="." data-placeholder="Add More Tags" type="text" value="" /></p>
 		</form>
 
@@ -77,7 +80,7 @@
 
 		<pre><code class="language-javascript">$('#tagsInput1').enableTagInput();
 $('#tagsInput2').enableTagInput({
-	tagHTML: '&lt;div class="chip tag">&lt;b class="primary">T&lt;/b>&lt;span class="tagValue">{value}&lt;/span>&lt;i class="tagDelete">x&lt;/i>&lt;/div>'
+	tagHTML: '&lt;div class="chip tag">&lt;b class="primary">T&lt;/b>&lt;span class="tagValue">{value}&lt;/span>&lt;button type="button" class="tagDelete" aria-label="Remove {value}">&amp;times;&lt;/button>&lt;/div>'
 });</code></pre>
 
 	</div>
@@ -85,7 +88,7 @@ $('#tagsInput2').enableTagInput({
 
 
 		</div>
-	</div>
+	</main>
 
 	<footer class="row">
 		<div class="span-s12 text-center">
@@ -97,7 +100,7 @@ $('#tagsInput2').enableTagInput({
 
 </div>
 
-<nav id="slideInMenu">
+<nav id="slideInMenu" aria-label="Docs">
 	<ul>
 		<li class="logo">
 			<a href="http://fusioncss.com/"><img src="logo.png" alt="fusionCSS" /></a>
@@ -107,8 +110,7 @@ $('#tagsInput2').enableTagInput({
 		<li ><a href="colors.html">Colors</a></li>
 		<li ><a href="colour-modes.html">Colour Modes</a></li>
 		<li ><a href="custom-colours.html">Custom Colours</a></li>
-		<li ><a href="flex-grid.html">Flex Grid</a></li>
-		<li ><a href="grid.html">Grid</a></li>
+		<li ><a href="flex-grid.html">Grid</a></li>
 		<li ><a href="display.html">Display</a></li>
 		<li ><a href="visibility.html">Visibility</a></li>
 		<li ><a href="navigation.html">Navigation</a></li>
@@ -128,12 +130,13 @@ $('#tagsInput2').enableTagInput({
 		<li ><a href="fam.html">Floating Action Menu</a></li>
 		<li ><a href="tabs.html">Tabs</a></li>
 		<li ><a href="toast.html">Toast</a></li>
-		<li  class="active"><a href="tags.html">Tag Input</a></li>
+		<li  class="active"><a aria-current="page" href="tags.html">Tag Input</a></li>
+		<li ><a href="sortable.html">Sortable</a></li>
 		<li ><a href="sticky-scroll.html">Stick On Scroll</a></li>
 	</ul>
 </nav>
 
-<div id="scrollToTop" class="hide">Top</div>
+<button type="button" id="scrollToTop" class="hide">Top</button>
 
 </body>
 </html>

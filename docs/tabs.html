@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<title>Tabs - fusionCSS</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<script>
 	(function () {
@@ -26,13 +27,13 @@
 
 <div class="page-wrapper">
 
-<nav class="appbar fixed">
+<nav class="appbar fixed" aria-label="Site">
 	<ul class="pull-left">
 		<li>
-			<div id="viewSlideInMenu"><i class="fa fa-bars"></i><span class="sr-only">MENU</span></div>
+			<button type="button" id="viewSlideInMenu" aria-label="Menu"><i class="fa fa-bars" aria-hidden="true"></i></button>
 		</li>
 		<li id="style-select">
-			<div class="styleSel">Style</div>
+			<button type="button" class="styleSel" aria-expanded="false" aria-controls="cssoption">Style</button>
 			<ul class="hide" id="cssoption"></ul>
 		</li>
 	</ul>
@@ -45,56 +46,58 @@
 
 <div class="container">
 
-	<div class="row">
+	<main class="row" id="main">
 		<div class="span-t12">
 
 <h1>Tabs</h1>
 
 <p>To use the tabs functionality the fusionCSS.js library needs to be included.</p>
 
+<p>Tabs follow the ARIA tabs pattern. The tab list is a single stop for the Tab key; the arrow keys, Home and End move between tabs and show their panel, and Tab then moves into the panel. Each tab is linked to its panel (<code>aria-controls</code>, <code>aria-labelledby</code>) and says whether it is selected. Put <code>role="tablist"</code> on the <code>.tabs</code> list, <code>role="tab"</code> on each tab and <code>role="tabpanel"</code> on each panel, but not on the <code>.tabwidget</code> around them.</p>
+
 <h2>Vertical Tabs</h2>
 
 <div class="card">
 	<div class="content">
 
-		<div id="tabs1" class="tabwidget vtabs" role="tabpanel" data-tabs-active="tabs-2">
+		<div id="tabs1" class="tabwidget vtabs" data-tabs-active="tabs-2">
 			<ul class="tabs" role="tablist">
 				<li role="tab" data-tabpanel="tabs-1">Tab 1</li>
 				<li role="tab" data-tabpanel="tabs-2">Tab 2</li>
 				<li role="tab" data-tabpanel="tabs-3">Tab 3</li>
 			</ul>
-			<ul class="tabpanels">
-				<li id="tabs-1" role="tabpanel">
-					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></li>
-				<li id="tabs-2" role="tabpanel">
+			<div class="tabpanels">
+				<div id="tabs-1" role="tabpanel">
+					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></div>
+				<div id="tabs-2" role="tabpanel">
 					<h3>For tab 2</h3>
-					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></li>
-				<li id="tabs-3" role="tabpanel">
+					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></div>
+				<div id="tabs-3" role="tabpanel">
 					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
 					<ul>
 						<li>asaf saf sfa sfas f</li>
 						<li>asaf saf sfa sfas f</li>
 						<li>asaf saf sfa sfas f</li>
 					</ul>
-					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></li>
-			</ul>
+					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></div>
+			</div>
 		</div>
 
-		<pre><code class="language-markup">&lt;div id="tabs1" class="tabwidget vtabs" role="tabpanel" data-tabs-active="tabs-2">
+		<pre><code class="language-markup">&lt;div id="tabs1" class="tabwidget vtabs" data-tabs-active="tabs-2">
 	&lt;ul class="tabs" role="tablist">
 		&lt;li role="tab" data-tabpanel="tabs-1">Tab 1&lt;/li>
 		&lt;li role="tab" data-tabpanel="tabs-2">Tab 2&lt;/li>
 		&lt;li role="tab" data-tabpanel="tabs-3">Tab 3&lt;/li>
 	&lt;/ul>
-	&lt;ul class="tabpanels">
-		&lt;li id="tabs-1" role="tabpanel">
+	&lt;div class="tabpanels">
+		&lt;div id="tabs-1" role="tabpanel">
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
-		&lt;/li>
-		&lt;li id="tabs-2" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs-2" role="tabpanel">
 			&lt;h3>For tab 2&lt;/h3>
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
-		&lt;/li>
-		&lt;li id="tabs-3" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs-3" role="tabpanel">
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
 			&lt;ul>
 				&lt;li>asaf saf sfa sfas f&lt;/li>
@@ -102,8 +105,8 @@
 				&lt;li>asaf saf sfa sfas f&lt;/li>
 			&lt;/ul>
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
-		&lt;/li>
-	&lt;/ul>
+		&lt;/div>
+	&lt;/div>
 &lt;/div></code></pre>
 
 	</div>
@@ -114,44 +117,44 @@
 <div class="card">
 	<div class="content">
 
-		<div id="tabs2" class="tabwidget" role="tabpanel">
+		<div id="tabs2" class="tabwidget">
 			<ul class="tabs" role="tablist">
 				<li role="tab" data-tabpanel="tabs2-1">Tab 1</li>
 				<li role="tab" data-tabpanel="tabs2-2">Tab 2</li>
 				<li role="tab" data-tabpanel="tabs2-3">Tab 3</li>
 			</ul>
-			<ul class="tabpanels">
-				<li id="tabs2-1" role="tabpanel">
-					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></li>
-				<li id="tabs2-2" role="tabpanel">
+			<div class="tabpanels">
+				<div id="tabs2-1" role="tabpanel">
+					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></div>
+				<div id="tabs2-2" role="tabpanel">
 					<h3>For tab 2</h3>
-					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></li>
-				<li id="tabs2-3" role="tabpanel">
+					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></div>
+				<div id="tabs2-3" role="tabpanel">
 					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
 					<ul>
 						<li>asaf saf sfa sfas f</li>
 						<li>asaf saf sfa sfas f</li>
 						<li>asaf saf sfa sfas f</li>
 					</ul>
-					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></li>
-			</ul>
+					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></div>
+			</div>
 		</div>
 
-		<pre><code class="language-markup">&lt;div id="tabs2" class="tabwidget" role="tabpanel">
+		<pre><code class="language-markup">&lt;div id="tabs2" class="tabwidget">
 	&lt;ul class="tabs" role="tablist">
 		&lt;li role="tab" data-tabpanel="tabs2-1">Tab 1&lt;/li>
 		&lt;li role="tab" data-tabpanel="tabs2-2">Tab 2&lt;/li>
 		&lt;li role="tab" data-tabpanel="tabs2-3">Tab 3&lt;/li>
 	&lt;/ul>
-	&lt;ul class="tabpanels">
-		&lt;li id="tabs2-1" role="tabpanel">
+	&lt;div class="tabpanels">
+		&lt;div id="tabs2-1" role="tabpanel">
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
-		&lt;/li>
-		&lt;li id="tabs2-2" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2-2" role="tabpanel">
 			&lt;h3>For tab 2&lt;/h3>
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
-		&lt;/li>
-		&lt;li id="tabs2-3" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2-3" role="tabpanel">
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
 			&lt;ul>
 				&lt;li>asaf saf sfa sfas f&lt;/li>
@@ -159,19 +162,19 @@
 				&lt;li>asaf saf sfa sfas f&lt;/li>
 			&lt;/ul>
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
-		&lt;/li>
-	&lt;/ul>
+		&lt;/div>
+	&lt;/div>
 &lt;/div></code></pre>
 
 	</div>
 </div>
 
 <h2>Horizontal Tabs with Hide on Wrap</h2>
-<p>If the tabs do not fit within their container then the right most tabs are move to a drop down menu.</p>
+<p>If the tabs do not fit within their container then the right most tabs are moved to a "More tabs" button at the end of the row. Choosing a tab from it shows its panel and moves focus there. <code>data-tabs-more-label</code> changes the button's name.</p>
 <div class="card">
 	<div class="content">
 
-		<div id="tabs2b" class="tabwidget" role="tabpanel" data-tabs-hide-wrap="1">
+		<div id="tabs2b" class="tabwidget" data-tabs-hide-wrap="1">
 			<ul class="tabs" role="tablist">
 				<li role="tab" data-tabpanel="tabs2b-1">Tab 1</li>
 				<li role="tab" data-tabpanel="tabs2b-2">Tab 2</li>
@@ -185,14 +188,14 @@
 				<li role="tab" data-tabpanel="tabs2b-10">Tab 10</li>
 				<li role="tab" data-tabpanel="tabs2b-11">Tab 11</li>
 			</ul>
-			<ul class="tabpanels">
-				<li id="tabs2b-1" role="tabpanel">
+			<div class="tabpanels">
+				<div id="tabs2b-1" role="tabpanel">
 					<h3>For tab 1</h3>
-					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></li>
-				<li id="tabs2b-2" role="tabpanel">
+					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></div>
+				<div id="tabs2b-2" role="tabpanel">
 					<h3>For tab 2</h3>
-					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></li>
-				<li id="tabs2b-3" role="tabpanel">
+					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p></div>
+				<div id="tabs2b-3" role="tabpanel">
 					<h3>For tab 3</h3>
 					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
 					<ul>
@@ -201,19 +204,19 @@
 						<li>asaf saf sfa sfas f</li>
 					</ul>
 					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
-				</li>
-				<li id="tabs2b-4" role="tabpanel"><h3>For tab 4</h3></li>
-				<li id="tabs2b-5" role="tabpanel"><h3>For tab 5</h3></li>
-				<li id="tabs2b-6" role="tabpanel"><h3>For tab 6</h3></li>
-				<li id="tabs2b-7" role="tabpanel"><h3>For tab 7</h3></li>
-				<li id="tabs2b-8" role="tabpanel"><h3>For tab 8</h3></li>
-				<li id="tabs2b-9" role="tabpanel"><h3>For tab 9</h3></li>
-				<li id="tabs2b-10" role="tabpanel"><h3>For tab 10</h3></li>
-				<li id="tabs2b-11" role="tabpanel"><h3>For tab 11</h3></li>
-			</ul>
+				</div>
+				<div id="tabs2b-4" role="tabpanel"><h3>For tab 4</h3></div>
+				<div id="tabs2b-5" role="tabpanel"><h3>For tab 5</h3></div>
+				<div id="tabs2b-6" role="tabpanel"><h3>For tab 6</h3></div>
+				<div id="tabs2b-7" role="tabpanel"><h3>For tab 7</h3></div>
+				<div id="tabs2b-8" role="tabpanel"><h3>For tab 8</h3></div>
+				<div id="tabs2b-9" role="tabpanel"><h3>For tab 9</h3></div>
+				<div id="tabs2b-10" role="tabpanel"><h3>For tab 10</h3></div>
+				<div id="tabs2b-11" role="tabpanel"><h3>For tab 11</h3></div>
+			</div>
 		</div>
 
-		<pre><code class="language-markup">&lt;div id="tabs2b" class="tabwidget" role="tabpanel" data-tabs-hide-wrap="1">
+		<pre><code class="language-markup">&lt;div id="tabs2b" class="tabwidget" data-tabs-hide-wrap="1">
 	&lt;ul class="tabs" role="tablist">
 		&lt;li role="tab" data-tabpanel="tabs2b-1">Tab 1&lt;/li>
 		&lt;li role="tab" data-tabpanel="tabs2b-2">Tab 2&lt;/li>
@@ -227,16 +230,16 @@
 		&lt;li role="tab" data-tabpanel="tabs2b-10">Tab 10&lt;/li>
 		&lt;li role="tab" data-tabpanel="tabs2b-11">Tab 11&lt;/li>
 	&lt;/ul>
-	&lt;ul class="tabpanels">
-		&lt;li id="tabs2b-1" role="tabpanel">
+	&lt;div class="tabpanels">
+		&lt;div id="tabs2b-1" role="tabpanel">
 			&lt;h3>For tab 1&lt;/h3>
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
-		&lt;/li>
-		&lt;li id="tabs2b-2" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-2" role="tabpanel">
 			&lt;h3>For tab 2&lt;/h3>
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
-		&lt;/li>
-		&lt;li id="tabs2b-3" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-3" role="tabpanel">
 			&lt;h3>For tab 3&lt;/h3>
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
 			&lt;ul>
@@ -245,32 +248,32 @@
 				&lt;li>asaf saf sfa sfas f&lt;/li>
 			&lt;/ul>
 			&lt;p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.&lt;/p>
-		&lt;/li>
-		&lt;li id="tabs2b-4" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-4" role="tabpanel">
 			&lt;h3>For tab 4&lt;/h3>
-		&lt;/li>
-		&lt;li id="tabs2b-5" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-5" role="tabpanel">
 			&lt;h3>For tab 5&lt;/h3>
-		&lt;/li>
-		&lt;li id="tabs2b-6" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-6" role="tabpanel">
 			&lt;h3>For tab 6&lt;/h3>
-		&lt;/li>
-		&lt;li id="tabs2b-7" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-7" role="tabpanel">
 			&lt;h3>For tab 7&lt;/h3>
-		&lt;/li>
-		&lt;li id="tabs2b-8" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-8" role="tabpanel">
 			&lt;h3>For tab 8&lt;/h3>
-		&lt;/li>
-		&lt;li id="tabs2b-9" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-9" role="tabpanel">
 			&lt;h3>For tab 9&lt;/h3>
-		&lt;/li>
-		&lt;li id="tabs2b-10" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-10" role="tabpanel">
 			&lt;h3>For tab 10&lt;/h3>
-		&lt;/li>
-		&lt;li id="tabs2b-11" role="tabpanel">
+		&lt;/div>
+		&lt;div id="tabs2b-11" role="tabpanel">
 			&lt;h3>For tab 11&lt;/h3>
-		&lt;/li>
-	&lt;/ul>
+		&lt;/div>
+	&lt;/div>
 &lt;/div></code></pre>
 
 	</div>
@@ -280,34 +283,34 @@
 <div class="card">
 	<div class="content">
 
-		<div id="tabso3" class="tabwidget vtabs" role="tabpanel">
+		<div id="tabso3" class="tabwidget vtabs">
 			<ul class="tabs" role="tablist">
 				<li role="tab"><a href="#tabso3-1">Tab 1</a></li>
 				<li role="tab"><a href="#tabso3-2">Tab 2</a></li>
 			</ul>
-			<ul class="tabpanels">
-				<li id="tabso3-1" role="tabpanel">
+			<div class="tabpanels">
+				<div id="tabso3-1" role="tabpanel">
 					<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
-				</li>
-				<li id="tabso3-2" role="tabpanel">
+				</div>
+				<div id="tabso3-2" role="tabpanel">
 
-					<div id="tabso4" class="tabwidget" role="tabpanel" data-tabs-active="tabso4-2">
+					<div id="tabso4" class="tabwidget" data-tabs-active="tabso4-2">
 						<ul class="tabs" role="tablist">
 							<li role="tab"><a href="#tabso4-1">Tab A</a></li>
 							<li role="tab"><a href="#tabso4-2">Tab B</a></li>
 						</ul>
-						<ul class="tabpanels">
-							<li id="tabso4-1" role="tabpanel">
+						<div class="tabpanels">
+							<div id="tabso4-1" role="tabpanel">
 								<p>A - Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
-							</li>
-							<li id="tabso4-2" role="tabpanel">
+							</div>
+							<div id="tabso4-2" role="tabpanel">
 								<p>B - Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.</p>
-							</li>
-						</ul>
+							</div>
+						</div>
 					</div>
 
-				</li>
-			</ul>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>
@@ -326,8 +329,8 @@
 					<li role="tab"><a href="#tabso-d">Shipping</a></li>
 				</ul>
 
-				<ul class="tabpanels">
-					<li id="tabso-a" role="tabpanel">
+				<div class="tabpanels">
+					<div id="tabso-a" role="tabpanel">
 						<dl id="details-list">
 							<dt><label id="code-label" for="code" aria-atomic="true" aria-live="polite">Coupon Code <em>(Required)</em> <span class="validation hide" id="code-validation"><strong>&nbsp;</strong></span></label></dt>
 							<dd id="code-container"><input type="text" id="code" name="code" value="111-222-333-444" aria-labelledby="code-label" aria-required="true">
@@ -349,8 +352,8 @@
 								<div class="description" id="discount-desc">A percentage for Percentage Discounts or a monetary value for Fixed Amount Discounts and Gift Certificates.</div>
 							</dd>
 						</dl>
-					</li>
-					<li id="tabso-b" role="tabpanel">
+					</div>
+					<div id="tabso-b" role="tabpanel">
 						<dl id="genrestrictions-list">
 							<dt><label id="min-label" for="min" aria-atomic="true" aria-live="polite">Minimum Order Cost <span class="validation " id="min-validation"><strong>&nbsp;</strong></span></label></dt>
 							<dd id="min-container"><input type="number" id="min" name="min" value="" min="0" aria-labelledby="min-label" aria-describedby="min-desc">
@@ -384,8 +387,8 @@
 							</div>
 							</dd>
 						</dl>
-					</li>
-					<li id="tabso-c" role="tabpanel">
+					</div>
+					<div id="tabso-c" role="tabpanel">
 						<dl id="skurestrict-list">
 							<dt><label id="sku-label" for="sku" aria-atomic="true" aria-live="polite">Restrict to SKU <span class="validation failed" id="sku-validation"><strong>Email Address must be a valid working email address.</strong></span></label></dt>
 							<dd id="sku-container"><input type="text" id="sku" name="sku" value="" aria-labelledby="sku-label" aria-describedby="sku-desc">
@@ -414,8 +417,8 @@
 							</div>
 							</dd>
 						</dl>
-					</li>
-					<li id="tabso-d" role="tabpanel">
+					</div>
+					<div id="tabso-d" role="tabpanel">
 						<dl id="freship-list">
 							<dt><label id="shipping-label" for="shipping" aria-atomic="true" aria-live="polite">Free Shipping On <span class="validation " id="shipping-validation"><strong>&nbsp;</strong></span></label></dt>
 							<dd id="shipping-container"><ol id="shipping" class="checklist" title="Free Shipping On">
@@ -429,8 +432,8 @@
 							</div>
 							</dd>
 						</dl>
-					</li>
-				</ul>
+					</div>
+				</div>
 			</div>
 			<dl id="submit-list">
 				<dt></dt>
@@ -449,7 +452,7 @@
 
 
 		</div>
-	</div>
+	</main>
 
 	<footer class="row">
 		<div class="span-s12 text-center">
@@ -461,7 +464,7 @@
 
 </div>
 
-<nav id="slideInMenu">
+<nav id="slideInMenu" aria-label="Docs">
 	<ul>
 		<li class="logo">
 			<a href="http://fusioncss.com/"><img src="logo.png" alt="fusionCSS" /></a>
@@ -471,8 +474,7 @@
 		<li ><a href="colors.html">Colors</a></li>
 		<li ><a href="colour-modes.html">Colour Modes</a></li>
 		<li ><a href="custom-colours.html">Custom Colours</a></li>
-		<li ><a href="flex-grid.html">Flex Grid</a></li>
-		<li ><a href="grid.html">Grid</a></li>
+		<li ><a href="flex-grid.html">Grid</a></li>
 		<li ><a href="display.html">Display</a></li>
 		<li ><a href="visibility.html">Visibility</a></li>
 		<li ><a href="navigation.html">Navigation</a></li>
@@ -490,14 +492,15 @@
 
 	<ul>
 		<li ><a href="fam.html">Floating Action Menu</a></li>
-		<li  class="active"><a href="tabs.html">Tabs</a></li>
+		<li  class="active"><a aria-current="page" href="tabs.html">Tabs</a></li>
 		<li ><a href="toast.html">Toast</a></li>
 		<li ><a href="tags.html">Tag Input</a></li>
+		<li ><a href="sortable.html">Sortable</a></li>
 		<li ><a href="sticky-scroll.html">Stick On Scroll</a></li>
 	</ul>
 </nav>
 
-<div id="scrollToTop" class="hide">Top</div>
+<button type="button" id="scrollToTop" class="hide">Top</button>
 
 </body>
 </html>

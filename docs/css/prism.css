@@ -1,4 +1,5 @@
 /* http://prismjs.com/download.html?themes=prism&languages=markup+css+clike+javascript+php */
+/* Token colours darkened to meet WCAG 2.2 AA (4.5:1) on the #f5f2f0 background */
 /**
  * prism.js default theme for JavaScript, CSS and HTML
  * Based on dabblet (http://dabblet.com)
@@ -70,11 +71,11 @@ pre[class*="language-"] {
 .token.prolog,
 .token.doctype,
 .token.cdata {
-	color: slategray;
+	color: #5e6b78;
 }
 
 .token.punctuation {
-	color: #999;
+	color: #666;
 }
 
 .namespace {
@@ -97,7 +98,7 @@ pre[class*="language-"] {
 .token.char,
 .token.builtin,
 .token.inserted {
-	color: #690;
+	color: #467000;
 }
 
 .token.operator,
@@ -105,24 +106,24 @@ pre[class*="language-"] {
 .token.url,
 .language-css .token.string,
 .style .token.string {
-	color: #a67f59;
+	color: #85602f;
 	background: hsla(0, 0%, 100%, .5);
 }
 
 .token.atrule,
 .token.attr-value,
 .token.keyword {
-	color: #07a;
+	color: #00668f;
 }
 
 .token.function {
-	color: #DD4A68;
+	color: #b8304d;
 }
 
 .token.regex,
 .token.important,
 .token.variable {
-	color: #e90;
+	color: #a35c00;
 }
 
 .token.important,

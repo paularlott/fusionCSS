@@ -1,3 +1,6 @@
+---
+title: Navigation
+---
 
 <h1>Navigation</h1>
 <p>fusionCSS makes use of JavaScript to convert horizontal or vertical navigation marked with the slideInMenu class into a menu that slides into view on demand. This functionality requires fusionCSS.js to be included.</p>
@@ -70,24 +73,28 @@
 </div>
 
 <h2>Breadcrumb</h2>
-<p>Converts an unordered list item into a breadcrumb.</p>
+<p>Converts an unordered list item into a breadcrumb. Put it in a <code>&lt;nav aria-label="Breadcrumb"></code> and mark the current page with <code>aria-current="page"</code>, which makes it bold; the separators are not read out.</p>
 
 <div class="card">
 	<div class="content">
 
-		<ul class="breadcrumbwidget">
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li>Link</li>
-		</ul>
+		<nav aria-label="Breadcrumb example">
+			<ul class="breadcrumbwidget">
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li aria-current="page">Link</li>
+			</ul>
+		</nav>
 
-		<pre><code class="language-markup">&lt;ul class="breadcrumbwidget">
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>Link&lt;/li>
-&lt;/ul></code></pre>
+		<pre><code class="language-markup">&lt;nav aria-label="Breadcrumb">
+	&lt;ul class="breadcrumbwidget">
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li aria-current="page">Link&lt;/li>
+	&lt;/ul>
+&lt;/nav></code></pre>
 
 	</div>
 </div>
@@ -98,19 +105,23 @@
 <div class="card">
 	<div class="content">
 
-		<ul class="breadcrumbwidget path">
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li>Link</li>
-		</ul>
+		<nav aria-label="Path breadcrumb example">
+			<ul class="breadcrumbwidget path">
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li aria-current="page">Link</li>
+			</ul>
+		</nav>
 
-		<pre><code class="language-markup">&lt;ul class="breadcrumbwidget path">
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>Link&lt;/li>
-&lt;/ul></code></pre>
+		<pre><code class="language-markup">&lt;nav aria-label="Breadcrumb">
+	&lt;ul class="breadcrumbwidget path">
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li aria-current="page">Link&lt;/li>
+	&lt;/ul>
+&lt;/nav></code></pre>
 
 	</div>
 </div>
@@ -121,19 +132,23 @@
 <div class="card">
 	<div class="content">
 
-		<ul class="breadcrumbwidget section">
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li>Link</li>
-		</ul>
+		<nav aria-label="Section breadcrumb example">
+			<ul class="breadcrumbwidget section">
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li aria-current="page">Link</li>
+			</ul>
+		</nav>
 
-		<pre><code class="language-markup">&lt;ul class="breadcrumbwidget section">
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>Link&lt;/li>
-&lt;/ul></code></pre>
+		<pre><code class="language-markup">&lt;nav aria-label="Breadcrumb">
+	&lt;ul class="breadcrumbwidget section">
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li aria-current="page">Link&lt;/li>
+	&lt;/ul>
+&lt;/nav></code></pre>
 
 	</div>
 </div>
@@ -144,66 +159,78 @@
 <div class="card">
 	<div class="content">
 
-		<ul class="breadcrumbwidget flat">
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li><span>Current</span></li>
-		</ul>
+		<nav aria-label="Flat breadcrumb example">
+			<ul class="breadcrumbwidget flat">
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li><span aria-current="page">Current</span></li>
+			</ul>
+		</nav>
 
-		<pre><code class="language-markup">&lt;ul class="breadcrumbwidget flat">
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>Current&lt;/li>
-&lt;/ul></code></pre>
+		<pre><code class="language-markup">&lt;nav aria-label="Breadcrumb">
+	&lt;ul class="breadcrumbwidget flat">
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li aria-current="page">Current&lt;/li>
+	&lt;/ul>
+&lt;/nav></code></pre>
 
-		<ul class="breadcrumbwidget flat">
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Link</a></li>
-			<li><a href="#stay">Current</a></li>
-		</ul>
+		<nav aria-label="Flat breadcrumb example 2">
+			<ul class="breadcrumbwidget flat">
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li><a href="#stay">Link</a></li>
+				<li><a aria-current="page" href="#stay">Current</a></li>
+			</ul>
+		</nav>
 
-		<pre><code class="language-markup">&lt;ul class="breadcrumbwidget flat">
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">Current&lt;/a>&lt;/li>
-&lt;/ul></code></pre>
+		<pre><code class="language-markup">&lt;nav aria-label="Breadcrumb">
+	&lt;ul class="breadcrumbwidget flat">
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
+		&lt;li>&lt;a aria-current="page" href="#stay">Current&lt;/a>&lt;/li>
+	&lt;/ul>
+&lt;/nav></code></pre>
 
 	</div>
 </div>
 
 <h2>Pagination</h2>
-<p>Converts an unordered list item into a pagination widget, it is designed to style the pagination widget within fusionLib.</p>
+<p>Converts an unordered list item into a pagination widget, it is designed to style the pagination widget within fusionLib. Put it in a <code>&lt;nav aria-label="Pagination"></code>, mark the current page with <code>aria-current="page"</code> and give symbol-only links an <code>aria-label</code>.</p>
 
 <div class="card">
 	<div class="content">
 
-		<ul class="paginationwidget example">
-			<li><span class="">1</span></li>
-			<li><a href="#stay">2</a></li>
-			<li><a href="#stay">3</a></li>
-			<li><a href="#stay">4</a></li>
-			<li><a href="#stay">5</a></li>
-			<li><a href="#stay">></a></li>
-			<li><a href="#stay">»</a></li>
-		</ul>
+		<nav aria-label="Pagination">
+			<ul class="paginationwidget example">
+				<li><span aria-current="page">1</span></li>
+				<li><a href="#stay">2</a></li>
+				<li><a href="#stay">3</a></li>
+				<li><a href="#stay">4</a></li>
+				<li><a href="#stay">5</a></li>
+				<li><a href="#stay" aria-label="Next page">&gt;</a></li>
+				<li><a href="#stay" aria-label="Last page">»</a></li>
+			</ul>
+		</nav>
 
-		<pre><code class="language-markup">&lt;ul class="paginationwidget">
-	&lt;li>&lt;span>1&lt;/span>&lt;/li>
-	&lt;li>&lt;a href="#stay">2&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">3&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">4&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">5&lt;/a>&lt;/li>
-	&lt;li>&lt;a href="#stay">>&lt;/a>&lt;/li>
-	&lt;li>&lt;&lt;a href="#stay">»&lt;/a>&lt;/li>
-&lt;/ul></code></pre>
+		<pre><code class="language-markup">&lt;nav aria-label="Pagination">
+	&lt;ul class="paginationwidget">
+		&lt;li>&lt;span aria-current="page">1&lt;/span>&lt;/li>
+		&lt;li>&lt;a href="#stay">2&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">3&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">4&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay">5&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay" aria-label="Next page">&amp;gt;&lt;/a>&lt;/li>
+		&lt;li>&lt;a href="#stay" aria-label="Last page">»&lt;/a>&lt;/li>
+	&lt;/ul>
+&lt;/nav></code></pre>
 
 	</div>
 </div>
@@ -211,7 +238,7 @@
 <h2>Mobile Navigation</h2>
 <p>fusionCSS can convert an unordered list into a slide out navigation menu.</p>
 <p>Adding the class slideInMenu generates a slide out menu from the list.</p>
-<p>For a slide in menu an element with an id of viewSlideInMenu is required, when the user clicks this element the slide in menu is displayed.</p>
+<p>For a slide in menu a button with an id of viewSlideInMenu is required; when it is pressed the slide in menu is displayed. Opening the menu moves focus into it and makes the rest of the page inert. Escape, clicking outside it or a button with the id closeSlideInMenu closes it and returns focus to the button. The button's <code>aria-expanded</code> says whether the menu is open.</p>
 
 <div class="card">
 	<div class="content">
@@ -228,7 +255,7 @@
 	&lt;li>&lt;a href="#stay">Menu Item 3&lt;/a>&lt;/li>
 &lt;/ul>
 
-&lt;div id="viewSlideInMenu">MENU&lt;/div></code></pre>
+&lt;button type="button" id="viewSlideInMenu">Menu&lt;/button></code></pre>
 
 	</div>
 </div>

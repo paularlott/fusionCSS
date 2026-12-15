@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Sortable - fusionCSS</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<script>
+	(function () {
+		try {
+			var t = localStorage.getItem('fusionCSS.theme');
+			if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+		} catch (e) {}
+	})();
+	</script>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	<link href="css/prism.css" rel="stylesheet" />
+	<link id="pagestyle" href="../css/fusioncss.blue.pink.css" rel="stylesheet">
+	<link href="css/docs.css" rel="stylesheet">
+	<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+	<script type="text/javascript" src="../js/fusionCSS.js"></script>
+	<script type="text/javascript" src="js/docs.js"></script>
+	<script src="js/prism.js"></script>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+<nav class="appbar fixed" aria-label="Site">
+	<ul class="pull-left">
+		<li>
+			<button type="button" id="viewSlideInMenu" aria-label="Menu"><i class="fa fa-bars" aria-hidden="true"></i></button>
+		</li>
+		<li id="style-select">
+			<button type="button" class="styleSel" aria-expanded="false" aria-controls="cssoption">Style</button>
+			<ul class="hide" id="cssoption"></ul>
+		</li>
+	</ul>
+	<ul class="pull-right">
+		<li><button type="button" class="themeToggle" data-theme-toggle aria-pressed="false"><i class="fa fa-moon-o" aria-hidden="true"></i><span class="sr-only">Dark mode</span></button></li>
+		<li><a href="https://github.com/paularlott/fusionCSS"><i class="fa fa-github"></i><span class="sr-only">GitHub</span></a></li>
+		<li><a href="http://fusioncss.com/"><i class="fa fa-home"></i><span class="sr-only">fusioncss.com</span></a></li>
+	</ul>
+</nav>
+
+<div class="container">
+
+	<main class="row" id="main">
+		<div class="span-t12">
+
+
+<h1>Sortable</h1>
+
+<p>fusionCSSSortable lets people reorder a list, a grid or a tree with a mouse, pen, finger or the keyboard. Include <code>js/fusionCSSSortable.js</code>; it has no dependencies and doesn't need jQuery.</p>
+
+<p>Give each item a handle and move buttons:</p>
+
+<ul>
+	<li>The <strong>handle</strong> is a button. Drag it with a pointer, or press Space or Enter to pick the item up, move it with the arrow keys, and press Space or Enter again to drop it. Escape puts it back.</li>
+	<li>The <strong>move buttons</strong> change the order with a single click or tap, so nobody has to drag.</li>
+	<li>Every move is <strong>announced</strong> to screen readers, for example "Dropped Cherry at position 2 of 5".</li>
+</ul>
+
+<script type="text/javascript" src="../js/fusionCSSSortable.js"></script>
+
+<h2>List</h2>
+
+<section class="card">
+	<div class="content">
+		<ul class="sort-list" id="demoList">
+			<li data-id="1"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">Apple</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button></li>
+			<li data-id="2"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">Banana</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button></li>
+			<li data-id="3"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">Cherry</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button></li>
+			<li data-id="4"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">Damson</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button></li>
+			<li data-id="5"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">Elderberry</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button></li>
+		</ul>
+		<p>Order: <output id="demoListOrder">1, 2, 3, 4, 5</output></p>
+	</div>
+</section>
+
+<pre><code class="language-markup">&lt;ul class="sort-list" id="fruit">
+	&lt;li data-id="1">
+		&lt;button class="sort-handle" data-sort-handle>&lt;i class="fa fa-bars" aria-hidden="true">&lt;/i>&lt;/button>
+		&lt;span class="sort-label">Apple&lt;/span>
+		&lt;button class="sort-move" data-sort-move="up" aria-label="Move up">&lt;i class="fa fa-arrow-up" aria-hidden="true">&lt;/i>&lt;/button>
+		&lt;button class="sort-move" data-sort-move="down" aria-label="Move down">&lt;i class="fa fa-arrow-down" aria-hidden="true">&lt;/i>&lt;/button>
+	&lt;/li>
+	...
+&lt;/ul></code></pre>
+
+<pre><code class="language-javascript">fusionCSSSortable(document.getElementById('fruit'), {
+	onChange: function (item, detail) {
+		console.log(detail.ids);	// ['3', '1', '2', ...] from data-id
+	}
+});</code></pre>
+
+<p>Or skip the script and add <code>data-sortable</code> to the list, then listen for the <code>fusioncss:sortchange</code> event.</p>
+
+<p>The handle above is an icon, so the script names it "Move Apple" from the item's text. Give the item <code>data-sort-label</code> when its text is long or not a good name.</p>
+
+<h2>Grid</h2>
+
+<p>With <code>axis: 'grid'</code> (or <code>data-sortable="grid"</code>) up and down move by a whole row.</p>
+
+<section class="card">
+	<div class="content">
+		<ul class="sort-grid" data-sortable="grid">
+			<li data-id="a" data-sort-label="Red"><span style="display:block;height:3rem;border-radius:4px;background:#c62828"></span><button class="sort-handle" data-sort-handle><i class="fa fa-arrows" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="up" aria-label="Move earlier"><i class="fa fa-arrow-left" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move later"><i class="fa fa-arrow-right" aria-hidden="true"></i></button> Red</li>
+			<li data-id="b" data-sort-label="Orange"><span style="display:block;height:3rem;border-radius:4px;background:#ef6c00"></span><button class="sort-handle" data-sort-handle><i class="fa fa-arrows" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="up" aria-label="Move earlier"><i class="fa fa-arrow-left" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move later"><i class="fa fa-arrow-right" aria-hidden="true"></i></button> Orange</li>
+			<li data-id="c" data-sort-label="Yellow"><span style="display:block;height:3rem;border-radius:4px;background:#f9a825"></span><button class="sort-handle" data-sort-handle><i class="fa fa-arrows" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="up" aria-label="Move earlier"><i class="fa fa-arrow-left" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move later"><i class="fa fa-arrow-right" aria-hidden="true"></i></button> Yellow</li>
+			<li data-id="d" data-sort-label="Green"><span style="display:block;height:3rem;border-radius:4px;background:#2e7d32"></span><button class="sort-handle" data-sort-handle><i class="fa fa-arrows" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="up" aria-label="Move earlier"><i class="fa fa-arrow-left" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move later"><i class="fa fa-arrow-right" aria-hidden="true"></i></button> Green</li>
+			<li data-id="e" data-sort-label="Blue"><span style="display:block;height:3rem;border-radius:4px;background:#1565c0"></span><button class="sort-handle" data-sort-handle><i class="fa fa-arrows" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="up" aria-label="Move earlier"><i class="fa fa-arrow-left" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move later"><i class="fa fa-arrow-right" aria-hidden="true"></i></button> Blue</li>
+			<li data-id="f" data-sort-label="Indigo"><span style="display:block;height:3rem;border-radius:4px;background:#283593"></span><button class="sort-handle" data-sort-handle><i class="fa fa-arrows" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="up" aria-label="Move earlier"><i class="fa fa-arrow-left" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move later"><i class="fa fa-arrow-right" aria-hidden="true"></i></button> Indigo</li>
+			<li data-id="g" data-sort-label="Violet"><span style="display:block;height:3rem;border-radius:4px;background:#6a1b9a"></span><button class="sort-handle" data-sort-handle><i class="fa fa-arrows" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="up" aria-label="Move earlier"><i class="fa fa-arrow-left" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move later"><i class="fa fa-arrow-right" aria-hidden="true"></i></button> Violet</li>
+		</ul>
+	</div>
+</section>
+
+<h2>Tree</h2>
+
+<p><code>fusionCSSSortable.tree()</code> (or <code>data-sortable-tree</code>) works on nested lists. An item can go before or after another, or inside it. While dragging, a line shows where it will go and a highlighted row means inside. From the keyboard, Right moves the item into the one above it and Left moves it out of its parent; the <code>in</code> and <code>out</code> buttons do the same.</p>
+
+<section class="card">
+	<div class="content">
+		<ul class="sort-tree" id="demoTree">
+			<li data-id="home"><div class="sort-row"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">Home</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="out" aria-label="Move out"><i class="fa fa-outdent" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="in" aria-label="Move in"><i class="fa fa-indent" aria-hidden="true"></i></button></div></li>
+			<li data-id="about"><div class="sort-row"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">About</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="out" aria-label="Move out"><i class="fa fa-outdent" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="in" aria-label="Move in"><i class="fa fa-indent" aria-hidden="true"></i></button></div>
+				<ul>
+					<li data-id="team"><div class="sort-row"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">Team</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="out" aria-label="Move out"><i class="fa fa-outdent" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="in" aria-label="Move in"><i class="fa fa-indent" aria-hidden="true"></i></button></div></li>
+					<li data-id="history"><div class="sort-row"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">History</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="out" aria-label="Move out"><i class="fa fa-outdent" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="in" aria-label="Move in"><i class="fa fa-indent" aria-hidden="true"></i></button></div></li>
+				</ul>
+			</li>
+			<li data-id="blog"><div class="sort-row"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">Blog</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="out" aria-label="Move out"><i class="fa fa-outdent" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="in" aria-label="Move in"><i class="fa fa-indent" aria-hidden="true"></i></button></div></li>
+			<li data-id="contact"><div class="sort-row"><button class="sort-handle" data-sort-handle><i class="fa fa-bars" aria-hidden="true"></i></button><span class="sort-label">Contact</span><button class="sort-move" data-sort-move="up" aria-label="Move up"><i class="fa fa-arrow-up" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="down" aria-label="Move down"><i class="fa fa-arrow-down" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="out" aria-label="Move out"><i class="fa fa-outdent" aria-hidden="true"></i></button><button class="sort-move" data-sort-move="in" aria-label="Move in"><i class="fa fa-indent" aria-hidden="true"></i></button></div></li>
+		</ul>
+	</div>
+</section>
+
+<pre><code class="language-markup">&lt;ul class="sort-tree" id="pages">
+	&lt;li data-id="about">
+		&lt;div class="sort-row">
+			&lt;button class="sort-handle" data-sort-handle>...&lt;/button>
+			&lt;span class="sort-label">About&lt;/span>
+			&lt;button class="sort-move" data-sort-move="up" aria-label="Move up">...&lt;/button>
+			&lt;button class="sort-move" data-sort-move="down" aria-label="Move down">...&lt;/button>
+			&lt;button class="sort-move" data-sort-move="out" aria-label="Move out">...&lt;/button>
+			&lt;button class="sort-move" data-sort-move="in" aria-label="Move in">...&lt;/button>
+		&lt;/div>
+		&lt;ul>
+			&lt;li data-id="team">...&lt;/li>
+		&lt;/ul>
+	&lt;/li>
+&lt;/ul></code></pre>
+
+<pre><code class="language-javascript">fusionCSSSortable.tree(document.getElementById('pages'), {
+	// Two levels at most
+	canMove: function (item, parent) {
+		return !parent || !parent.closest('li li');
+	},
+	onChange: function (item, detail) {
+		console.log(item.dataset.id, 'is now in', detail.parent ? detail.parent.dataset.id : 'the top level');
+	}
+});</code></pre>
+
+<p>The tree makes a child list when an item first goes inside another, and removes it again when it empties.</p>
+
+<h2>Keyboard</h2>
+
+<table class="bordered responsive">
+	<thead>
+		<tr><th>Key (on the handle)</th><th>List and grid</th><th>Tree</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Space or Enter</td><td colspan="2">Pick up, and drop</td></tr>
+		<tr><td>Up, Down</td><td>Earlier, later (a whole row in a grid)</td><td>Earlier, later among its siblings</td></tr>
+		<tr><td>Left, Right</td><td>Earlier, later</td><td>Out of its parent, into the item above</td></tr>
+		<tr><td>Home, End</td><td colspan="2">First, last</td></tr>
+		<tr><td>Escape</td><td colspan="2">Put it back where it was picked up</td></tr>
+		<tr><td>Tab</td><td colspan="2">Drop it where it is and move on</td></tr>
+	</tbody>
+</table>
+
+<p>Left and Right swap in right-to-left pages. The handle's description tells screen reader users these keys.</p>
+
+<h2>Options</h2>
+
+<table class="bordered responsive">
+	<thead>
+		<tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>items</code></td><td>The root's children (<code>li</code> in a tree)</td><td>A selector for what can be moved. In a list an item moves within its own parent.</td></tr>
+		<tr><td><code>handle</code></td><td><code>[data-sort-handle]</code></td><td>What picks an item up. Use a <code>&lt;button&gt;</code> so it can be focused.</td></tr>
+		<tr><td><code>axis</code></td><td><code>'y'</code></td><td><code>'y'</code> for a column, <code>'x'</code> for a row, <code>'grid'</code> for a grid.</td></tr>
+		<tr><td><code>label(item)</code></td><td><code>data-sort-label</code>, else the item's text</td><td>The item's name in announcements and on an icon handle.</td></tr>
+		<tr><td><code>messages</code></td><td>English</td><td>Announcement text, see below.</td></tr>
+		<tr><td><code>onChange(item, detail)</code></td><td></td><td>After the order changes.</td></tr>
+		<tr><td><code>row(item)</code></td><td>The <code>.sort-row</code> child</td><td>Tree: the part of an item that is its row.</td></tr>
+		<tr><td><code>canMove(item, parent)</code></td><td>Anywhere</td><td>Tree: return false to stop an item going into <code>parent</code> (an item, or null for the top level).</td></tr>
+		<tr><td><code>nest</code></td><td><code>true</code></td><td>Tree: <code>false</code> keeps items in their own branch.</td></tr>
+	</tbody>
+</table>
+
+<p><code>onChange</code> and the <code>fusioncss:sortchange</code> event (which bubbles from the root) get the same detail:</p>
+
+<pre><code class="language-javascript">{
+	item: li,              // what moved
+	method: 'keyboard',    // 'pointer', 'keyboard' or 'button'
+	items: [li, li, ...],  // its siblings, in the new order
+	ids: ['3', '1', ...],  // their data-id values
+	parent: li             // tree only: its parent item, or null
+}</code></pre>
+
+<p>The function returns an object with <code>refresh()</code> (items are set up again automatically when the list changes), <code>cancel()</code> and <code>destroy()</code>. It is also stored as <code>element.fusionCSSSortable</code>.</p>
+
+<h2>Messages</h2>
+
+<p>To translate the announcements, pass the ones to change. <code>{item}</code>, <code>{pos}</code>, <code>{total}</code> and, in a tree, <code>{parent}</code> are filled in.</p>
+
+<pre><code class="language-javascript">fusionCSSSortable(list, {
+	messages: {
+		instructions: 'Appuyez sur Espace pour saisir, les flèches pour déplacer, Espace pour déposer, Échap pour annuler.',
+		handle: 'Déplacer {item}',
+		picked: '{item} saisi, position {pos} sur {total}.',
+		moved: '{item}, position {pos} sur {total}.',
+		dropped: '{item} déposé à la position {pos} sur {total}.',
+		cancelled: 'Annulé. {item} est revenu à la position {pos} sur {total}.'
+	}
+});</code></pre>
+
+<p>A tree also uses <code>top</code> ("the top level") for <code>{parent}</code>. The defaults are in <code>fusionCSSSortable.messages</code> and <code>fusionCSSSortable.treeMessages</code>.</p>
+
+<h2>Styling</h2>
+
+<p><code>.sort-list</code>, <code>.sort-grid</code> and <code>.sort-tree</code> are ready-made layouts, and <code>.sort-handle</code> and <code>.sort-move</code> style the buttons. They are optional: the script works with any markup. While moving, the script adds:</p>
+
+<table class="bordered responsive">
+	<thead>
+		<tr><th>Class</th><th>On</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>.sort-placeholder</code></td><td>A list item being dragged, shown as a gap</td></tr>
+		<tr><td><code>.sort-ghost</code></td><td>The copy that follows the pointer</td></tr>
+		<tr><td><code>.sort-grabbed</code></td><td>An item picked up from the keyboard</td></tr>
+		<tr><td><code>.sort-source</code>, <code>.sort-into</code></td><td>Tree: the row being moved, and the row it would go inside</td></tr>
+		<tr><td><code>.sort-line</code></td><td>Tree: the line that shows where it would go</td></tr>
+		<tr><td><code>.is-sorting</code></td><td><code>&lt;html&gt;</code> during a drag</td></tr>
+	</tbody>
+</table>
+
+<p>Animation is skipped when the visitor asks for reduced motion.</p>
+
+<h2>Upgrading from makeDragContainer</h2>
+
+<p><code>$.fn.makeDragContainer</code> and <code>fusionCSSDragOrder.js</code> were removed in fusionCSS 4. They couldn't be used from the keyboard, had no alternative to dragging and announced nothing. To move across:</p>
+
+<ul>
+	<li>Add a handle button and move buttons to each item.</li>
+	<li>Replace <code>makeDragContainer()</code> with <code>fusionCSSSortable()</code>, or <code>fusionCSSSortable.tree()</code> if you used dropping onto an item.</li>
+	<li>Replace the <code>draggingEnd</code> handler with <code>onChange</code>. A <code>draggingOver</code> handler that refused a position becomes <code>canMove</code>.</li>
+</ul>
+
+<script type="text/javascript">
+	(function () {
+		var list = document.getElementById('demoList');
+		var out = document.getElementById('demoListOrder');
+		fusionCSSSortable(list, {
+			onChange: function (item, detail) {
+				out.textContent = detail.ids.join(', ');
+			}
+		});
+		fusionCSSSortable.tree(document.getElementById('demoTree'));
+	})();
+</script>
+
+
+		</div>
+	</main>
+
+	<footer class="row">
+		<div class="span-s12 text-center">
+			Copyright &copy; 2013 - 2026 <a href="http://fusioncss.com/">fusionCSS</a>. All rights reserved.
+		</div>
+	</footer>
+
+</div>
+
+</div>
+
+<nav id="slideInMenu" aria-label="Docs">
+	<ul>
+		<li class="logo">
+			<a href="http://fusioncss.com/"><img src="logo.png" alt="fusionCSS" /></a>
+		</li>
+		<li ><a href="index.html">Getting Started</a></li>
+		<li ><a href="typography.html">Typography</a></li>
+		<li ><a href="colors.html">Colors</a></li>
+		<li ><a href="colour-modes.html">Colour Modes</a></li>
+		<li ><a href="custom-colours.html">Custom Colours</a></li>
+		<li ><a href="flex-grid.html">Grid</a></li>
+		<li ><a href="display.html">Display</a></li>
+		<li ><a href="visibility.html">Visibility</a></li>
+		<li ><a href="navigation.html">Navigation</a></li>
+		<li ><a href="tables.html">Tables</a></li>
+		<li ><a href="alerts.html">Alerts</a></li>
+		<li ><a href="forms.html">Forms</a></li>
+		<li ><a href="images.html">Images</a></li>
+		<li ><a href="buttons.html">Buttons</a></li>
+		<li ><a href="shadows.html">Shadows</a></li>
+		<li ><a href="chips.html">Chips</a></li>
+		<li ><a href="cards.html">Cards</a></li>
+		<li ><a href="appbar.html">Appbar</a></li>
+		<li ><a href="misc.html">Miscellaneous</a></li>
+	</ul>
+
+	<ul>
+		<li ><a href="fam.html">Floating Action Menu</a></li>
+		<li ><a href="tabs.html">Tabs</a></li>
+		<li ><a href="toast.html">Toast</a></li>
+		<li ><a href="tags.html">Tag Input</a></li>
+		<li  class="active"><a aria-current="page" href="sortable.html">Sortable</a></li>
+		<li ><a href="sticky-scroll.html">Stick On Scroll</a></li>
+	</ul>
+</nav>
+
+<button type="button" id="scrollToTop" class="hide">Top</button>
+
+</body>
+</html>
