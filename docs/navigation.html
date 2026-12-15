@@ -53,6 +53,8 @@
 <h1>Navigation</h1>
 <p>fusionCSS makes use of JavaScript to convert horizontal or vertical navigation marked with the slideInMenu class into a menu that slides into view on demand. This functionality requires fusionCSS.js to be included.</p>
 
+<p>Mark the current page's link with <code>aria-current="page"</code> so screen readers say which page it is. It is styled the same as <code>class="active"</code> on the <code>&lt;li></code>, with a bar as well as a colour.</p>
+
 <h2>Horizontal Navigation</h2>
 
 <div class="card">
@@ -60,14 +62,14 @@
 
 		<ul class="hnav example">
 			<li><a href="#stay">Link</a></li>
-			<li class="active"><a href="#stay">Link</a></li>
+			<li class="active"><a href="#stay" aria-current="page">Link</a></li>
 			<li><a href="#stay">Link</a></li>
 			<li><a href="#stay">Link</a></li>
 		</ul>
 
 		<pre><code class="language-markup">&lt;ul class="hnav">
 	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li class="active">&lt;a href="#stay">Link&lt;/a>&lt;/li>
+	&lt;li class="active">&lt;a href="#stay" aria-current="page">Link&lt;/a>&lt;/li>
 	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
 	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
 &lt;/ul></code></pre>
@@ -82,14 +84,14 @@
 
 		<ul class="hnav pill example">
 			<li><a href="#stay">Link</a></li>
-			<li class="active"><a href="#stay">Link</a></li>
+			<li class="active"><a href="#stay" aria-current="page">Link</a></li>
 			<li><a href="#stay">Link</a></li>
 			<li><a href="#stay">Link</a></li>
 		</ul>
 
 		<pre><code class="language-markup">&lt;ul class="hnav pill">
 	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li class="active">&lt;a href="#stay">Link&lt;/a>&lt;/li>
+	&lt;li class="active">&lt;a href="#stay" aria-current="page">Link&lt;/a>&lt;/li>
 	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
 	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
 &lt;/ul></code></pre>
@@ -105,14 +107,14 @@
 
 		<ul class="vnav example">
 			<li><a href="#stay">Link</a></li>
-			<li class="active"><a href="#stay">Link</a></li>
+			<li class="active"><a href="#stay" aria-current="page">Link</a></li>
 			<li><a href="#stay">Link</a></li>
 			<li><a href="#stay">Link</a></li>
 		</ul>
 
 		<pre><code class="language-markup">&lt;ul class="vnav">
 	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
-	&lt;li class="active">&lt;a href="#stay">Link&lt;/a>&lt;/li>
+	&lt;li class="active">&lt;a href="#stay" aria-current="page">Link&lt;/a>&lt;/li>
 	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
 	&lt;li>&lt;a href="#stay">Link&lt;/a>&lt;/li>
 &lt;/ul></code></pre>
@@ -286,7 +288,7 @@
 <h2>Mobile Navigation</h2>
 <p>fusionCSS can convert an unordered list into a slide out navigation menu.</p>
 <p>Adding the class slideInMenu generates a slide out menu from the list.</p>
-<p>For a slide in menu a button with an id of viewSlideInMenu is required; when it is pressed the slide in menu is displayed. Opening the menu moves focus into it and makes the rest of the page inert. Escape, clicking outside it or a button with the id closeSlideInMenu closes it and returns focus to the button. The button's <code>aria-expanded</code> says whether the menu is open.</p>
+<p>For a slide in menu a button with an id of viewSlideInMenu is required; when it is pressed the slide in menu is displayed. Opening the menu moves focus into it and makes the rest of the page inert, apart from the button, which stays reachable so a touch screen reader user can close the menu with it. Escape, the button, clicking outside the menu or a button with the id closeSlideInMenu closes it and returns focus to the button. The button's <code>aria-expanded</code> says whether the menu is open.</p>
 
 <div class="card">
 	<div class="content">

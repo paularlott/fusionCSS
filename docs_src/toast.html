@@ -5,17 +5,17 @@ title: Toast
 
 <p>To use the toast popup functionality the fusionCSS.js library needs to be included.</p>
 
-<p>The message is read by screen readers: errors and warnings straight away, others when the reader is free. A toast that closes itself stays for at least 5 seconds (longer for long messages, and <code>$.toastDelay</code> sets the minimum) and waits while the pointer is over it or focus is in it. Escape closes it from inside. The action is a button. The message is HTML, so escape anything a visitor typed before showing it.</p>
+<p>The message is read by screen readers: errors and warnings straight away, others when the reader is free. A toast that closes itself stays for at least 5 seconds (longer for long messages, and <code>$.toastDelay</code> sets the minimum) and waits while the pointer is over it or focus is in it. A toast with an action never closes itself, so there is time to reach the action, and the action is read out with the message (<code>$.toastActionText</code>, default "Action:", goes before its label). Escape closes a toast from anywhere on the page, and while one shows the page keeps the bottom of the window clear of it, so what has focus isn't hidden behind it. The action is a button. The message is HTML, so escape anything a visitor typed before showing it.</p>
 
 <section class="card accent">
 	<div class="content">
 		<button type="button" class="button primary" id="testToast">Toast With Timeout</button>
 		<button type="button" class="button accent" id="testToast2">Toast With Click to Hide</button>
-		<button type="button" class="button accent" id="testToast3">Toast With Click &amp; Timeout</button>
+		<button type="button" class="button accent" id="testToast3">Toast Without Timeout</button>
 
 		<pre><code class="language-markup">&lt;button type="button" class="button primary" id="testToast">Toast With Timeout&lt;/button>
 &lt;button type="button" class="button accent" id="testToast2">Toast With Click to Hide&lt;/button>
-&lt;button type="button" class="button accent" id="testToast3">Toast With Click &amp; Timeout&lt;/button></code></pre>
+&lt;button type="button" class="button accent" id="testToast3">Toast Without Timeout&lt;/button></code></pre>
 
 		<pre><code class="language-javascript">$('#testToast').bind('click', function (e) {
 	$.toastShow('', 'This message will be dismissed automatically<br>' + (new Date()));
@@ -30,7 +30,7 @@ $('#testToast2').bind('click', function (e) {
 });
 
 $('#testToast3').bind('click', function (e) {
-	$.toastShow('success', 'Click dismiss or wait to remove this message<br>' + (new Date()), 'Dismiss', null, true);
+	$.toastShow('', 'This message stays until Escape is pressed<br>' + (new Date()), null, null, false);
 	e.preventDefault();
 });</code></pre>
 
@@ -40,7 +40,7 @@ $('#testToast3').bind('click', function (e) {
 	The message to show,
 	Optional action label,
 	Optional function to call when the action is clicked,
-	Optional bool to force with/without dismiss on timeout
+	Optional false to keep a toast without an action until it is closed
 );</code></pre>
 	</div>
 </section>
@@ -68,7 +68,7 @@ $('#testToast3').bind('click', function (e) {
 		e.preventDefault();
 	});
 	$('#testToast3').bind('click', function (e) {
-		$.toastShow('success', 'Click dismiss or wait to remove this message<br>' + (new Date()), 'Dismiss', null, true);
+		$.toastShow('', 'This message stays until Escape is pressed<br>' + (new Date()), null, null, false);
 		e.preventDefault();
 	});
 	$('.toastTest').bind('click', function (e) {

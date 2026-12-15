@@ -103,7 +103,8 @@ $(document).ready(function() {
 		var used = {};
 		$('pre').each(function() {
 			if (this.scrollWidth > this.clientWidth + 1) {
-				var h = $(this).closest('.card').prevAll('h1, h2, h3').first(),
+				var card = $(this).closest('.card'),
+					h = (card.length ? card : $(this)).prevAll('h1, h2, h3').first(),
 					base = 'Code example' + (h.length ? ': ' + h.text().trim() : ''),
 					n = used[base] = (used[base] || 0) + 1;
 				$(this).attr({ tabindex: '0', role: 'region', 'aria-label': n > 1 ? base + ' ' + n : base });

@@ -1,0 +1,56 @@
+// Windows High Contrast and other forced-colours modes. The browser drops
+// box-shadows, replaces backgrounds and recolours borders, so anything shown
+// only by those needs another mark here. System colours (Highlight, Canvas,
+// ButtonText) are kept as they are.
+@media (forced-colors: active) {
+
+	// Buttons have no border of their own, so they'd be bare text or icons
+	.uploadButton,
+	input[type="submit"],
+	button,
+	.button {
+		border: 1px solid ButtonText;
+	}
+
+	// The current page in navigation and the slide-in menu
+	.hnav,
+	.vnav,
+	#slideInMenu {
+		.active > a,
+		a[aria-current="page"] {
+			text-decoration: underline 3px;
+			text-underline-offset: .25em;
+			color: Highlight;
+		}
+	}
+
+	// Tabs: unselected tabs' transparent borders would show, so the selected
+	// tab would look like the rest. !important beats the vertical tabs' own
+	// more specific rules.
+	.tabs > li {
+		border-color: Canvas !important;
+
+		&.active,
+		&[aria-selected="true"] {
+			border-color: Highlight !important;
+		}
+	}
+
+	// The current tab in the "More tabs" list
+	.tabsMenuList [aria-current="true"] {
+		text-decoration: underline 3px;
+		text-underline-offset: .25em;
+	}
+
+	// Sortable: the line showing where a dragged item will go is a background
+	.sort-line {
+		height: 0;
+		background: none;
+		border-top: 2px solid Highlight;
+
+		&::before {
+			border-color: Highlight;
+			top: -5px;
+		}
+	}
+}

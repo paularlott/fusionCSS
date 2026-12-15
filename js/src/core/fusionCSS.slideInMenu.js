@@ -3,8 +3,8 @@
  *
  * #viewSlideInMenu (or any .slideInMenuOpener) opens the menu; use a
  * <button>. Opening moves focus into the menu and makes the page behind it
- * inert; Escape, the overlay or #closeSlideInMenu closes it and puts focus
- * back on the opener.
+ * inert, apart from the opener; Escape, the opener, the overlay or
+ * #closeSlideInMenu closes it and puts focus back on the opener.
  *
  * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR IMPLIED
  * WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF
@@ -111,13 +111,16 @@ jQuery(function () {
 			return [].some.call(el.querySelectorAll('[aria-live]'), keepLive);
 		}
 
+		// The opener stays reachable too: it is a toggle (aria-expanded="true"),
+		// and the only way out for a touch screen reader user, who has no Escape
+		// key and can't find the empty overlay.
 		function collectInert(parent, out) {
 			$(parent).children().each(function () {
-				if (this === menuEl || this.id === 'slideInMenuOverlay' || this.nodeName === 'SCRIPT' ||
+				if (this === menuEl || this === opener || this.id === 'slideInMenuOverlay' || this.nodeName === 'SCRIPT' ||
 					this.inert || keepLive(this)) {
 					return;
 				}
-				if ($.contains(this, menuEl) || holdsLive(this)) {
+				if ($.contains(this, menuEl) || (opener && $.contains(this, opener)) || holdsLive(this)) {
 					collectInert(this, out);
 				}
 				else {

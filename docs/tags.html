@@ -75,7 +75,10 @@
 				<input id="tagsInput2" data-delimiter="." data-placeholder="Add More Tags" type="text" value="" /></p>
 		</form>
 
-		<pre><code class="language-markup">&lt;input id="tagsInput1" data-delimiter="," data-placeholder="Add Tags" type="text" value="foo,bar" />
+		<pre><code class="language-markup">&lt;label for="tagsInput1">Tag Input with Defaults:&lt;/label>
+&lt;input id="tagsInput1" data-delimiter="," data-placeholder="Add Tags" type="text" value="foo,bar" />
+
+&lt;label for="tagsInput2">Tag Input with Custom Chip:&lt;/label>
 &lt;input id="tagsInput2" data-delimiter="." data-placeholder="Add More Tags" type="text" value="" /></code></pre>
 
 		<pre><code class="language-javascript">$('#tagsInput1').enableTagInput();

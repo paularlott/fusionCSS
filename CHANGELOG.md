@@ -30,8 +30,8 @@ fusionCSS 4 is about colour and accessibility. The grid and class names are unch
 Keyboard, screen reader and layout fixes across the components and docs. Existing markup keeps working; the docs show the recommended markup.
 
 - **Tabs:** the tab list is one stop for the Tab key, and the arrow keys, Home and End move between tabs. Tabs are linked to their panels (`aria-controls`, `aria-labelledby`) and say which is selected; panels no longer get `aria-expanded`, and a `role="tabpanel"` on the `.tabwidget` itself is removed. Tabs that don't fit (`data-tabs-hide-wrap`) go in a "More tabs" button after the list instead of a menu inside it (`data-tabs-more-label` names it), which marks the selected tab. `tabWidget()` now works on every element it is called on.
-- **Slide-in menu:** the opener is a button (a `div` is made to act as one) with `aria-expanded`. Opening moves focus into the menu (to the current page's link) and makes the page behind it inert, apart from live regions; Escape closes it and focus returns to the opener. The closed menu is inert, unless the page's own CSS shows it (a sidebar on wide screens). The menu is navigation, not `role="menu"`.
-- **Toast:** errors and warnings are announced straight away, other messages politely, from live regions that exist before the first toast. A toast that closes itself stays at least 5 seconds, longer for long messages (`$.toastDelay` sets the minimum), and waits while the pointer is over it or focus is in it. Escape closes it. The action is a `<button class="toastAction">`, its label is escaped, and focus returns to where it was. A hidden toast can't be reached by Tab.
+- **Slide-in menu:** the opener is a button (a `div` is made to act as one) with `aria-expanded`. Opening moves focus into the menu (to the current page's link) and makes the page behind it inert, apart from live regions and the opener, which stays reachable so a touch screen reader user (who has no Escape key) can close the menu with it; Escape closes it and focus returns to the opener. The closed menu is inert, unless the page's own CSS shows it (a sidebar on wide screens). The menu is navigation, not `role="menu"`.
+- **Toast:** errors and warnings are announced straight away, other messages politely, from live regions that exist before the first toast. A toast that closes itself stays at least 5 seconds, longer for long messages (`$.toastDelay` sets the minimum), and waits while the pointer is over it or focus is in it. Escape closes it. The action is a `<button class="toastAction">`, its label is escaped, and focus returns to where it was. A hidden toast can't be reached by Tab. A toast with an action never closes itself, and the action is read out with the message (`$.toastActionText` goes before its label). Escape closes a toast from anywhere, and while one shows the page keeps the bottom of the window clear of it (`scroll-padding-bottom`) so it doesn't cover what has focus. A new toast arriving while focus is in the old one puts focus back where it came from.
 - **Tag input:** the page's `<label for>` labels the text box. Each tag has a remove button (`.tagDelete` in a custom `tagHTML` is made into one). Adding, removing and duplicates are announced, and a duplicate is marked with `aria-invalid` and a wavy underline, not only colour. Leaving the box with text in it adds the tag without pulling focus back.
 - **Floating action menu:** the trigger is a button with `aria-expanded`, items without an `href` act as buttons, and Escape closes the menu. Choosing an action that closes the menu returns focus to the trigger. `.leave-open` works however deep the click lands (an icon or an SVG `<path>`). Floating buttons centre their icon with flex, so an inline SVG no longer sits low.
 - **Scroll to top:** works as a button from the keyboard, moves focus to the top of the page, and doesn't animate when reduced motion is asked for.
@@ -45,11 +45,14 @@ Keyboard, screen reader and layout fixes across the components and docs. Existin
 - **Upload button:** shows a focus ring (the file input inside is invisible), and the chosen file name is inserted as text, not HTML.
 - **Floating action menu:** is as wide as its items and wraps instead of running off narrow screens.
 - **App bar:** a fixed `.appbar` sets `scroll-padding-top` (`@appbarScrollPadding`, default 4.5rem) so it doesn't cover what is scrolled to or focused.
+- **Forced colours (Windows High Contrast):** buttons get a border, the current page in navigation and the slide-in menu is underlined, the selected tab keeps its bar while the others' disappear, and Sortable's drop line stays visible.
+- **Docs samples:** chips use a `<button class="chipClose">` to remove them and `alt=""` on decorative images, navigation samples mark the current page with `aria-current="page"`, and the tag input sample includes its label.
 - `fusionCSSA11y` in `js/fusionCSS.js` (`asButton()`, `announce()`, `id()`, `focusTop()`, `reducedMotion()`): the helpers the components use, for your own scripts too. `fusionCSSTagInput.js` includes it.
 
 ### Fixed
 
 - Toast timers were kept on the wrong object, so an earlier toast's timeout could hide a later toast early, and the action didn't stop the timeout.
+- Floating labels replaced `$.fn.focus`, so `$(el).focus(handler)` moved focus to the element instead of binding the handler.
 - `setTags()` on a tag input passed the wrong arguments and failed.
 - A duplicate tag was never marked as invalid.
 - `.sr-only` had `margin: -1` with no unit.
@@ -69,6 +72,7 @@ Keyboard, screen reader and layout fixes across the components and docs. Existin
   - Muted text (labels, descriptions, table headers, cite) is `rgba(0,0,0,.6)` instead of `.54`, and input borders use a new `@colorBorderControl` (`rgba(0,0,0,.5)`) instead of the 12% divider.
 - Hover on filled buttons and navigation now moves the fill away from its text colour (darker under white text) instead of always lightening, so hover keeps its contrast.
 - Outline buttons use the fill's own text colour on hover instead of always white.
+- `$.toastShow(..., withTimeout)`: `true` no longer makes a toast with an action close itself, since a keyboard user may not reach the action in time. `false` still keeps a toast without an action until it is closed.
 - `outline: none` was removed from buttons, tabs and selects. Inputs show a focus outline as well as the border colour change.
 - Flat and outline buttons, `.primary` and `.accent` text, focused labels and the select arrow use the ink colour.
 - `hr` uses the divider colour (12%) instead of 26%.

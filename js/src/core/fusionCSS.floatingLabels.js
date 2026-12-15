@@ -107,6 +107,10 @@ jQuery(function () {
 	// Replace focus function so that it updates the styles on the element
 	var fnFocus = $.fn.focus;
 	$.fn.focus = function () {
+		// .focus(handler) binds a handler: leave that to jQuery
+		if (arguments.length) {
+			return fnFocus.apply(this, arguments);
+		}
 		fnFocus.call(this);
 
 		var e = $(this[0]),
