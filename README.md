@@ -72,6 +72,8 @@ A toggle needs no script of your own:
 
 `fusionCSSTheme.set('light' | 'dark' | 'system')`, `.toggle()`, `.get()`, `.resolved()` and `.onChange(fn)` are available from `js/fusionCSS.js`, or from `js/fusionCSSTheme.js` alone for pages without jQuery.
 
+Colours can be set in a LESS theme (see `less/themes/`), by overriding the `--fc-*` properties in your own CSS, or at runtime with `style.setProperty`. The Custom Colours page in the docs covers all three.
+
 Contrast is checked numerically for every theme in both modes:
 
 ```shell

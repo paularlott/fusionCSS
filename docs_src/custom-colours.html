@@ -1,0 +1,216 @@
+
+<h1>Custom Colours</h1>
+
+<p>From version 4 you can set fusionCSS's colours in three places:</p>
+
+<ul>
+	<li><strong>In a LESS theme</strong>, when you build your own CSS. The build fills in the colours you leave out, makes the dark palette, and checks contrast.</li>
+	<li><strong>In your own CSS</strong>, on top of a pre-built stylesheet, by overriding the <code>--fc-*</code> custom properties. No build is needed.</li>
+	<li><strong>From JavaScript</strong> at runtime, for example to let users pick a brand colour.</li>
+</ul>
+
+<p>Whichever you use, the components read the same tokens, listed on the <a href="colour-modes.html#tokens">Colour Modes</a> page.</p>
+
+<section class="card">
+	<div class="header">Try it</div>
+	<div class="content" id="customDemo">
+		<p>
+			<label for="demoPrimary">Primary colour</label>
+			<input type="color" id="demoPrimary" value="#00695c">
+		</p>
+		<p>
+			<button type="button" class="button primary">Primary</button>
+			<button type="button" class="button outline primary">Outline</button>
+			<button type="button" class="button flat primary">Flat</button>
+			<button type="button" class="button" id="demoReset">Reset</button>
+		</p>
+		<p>Body text with <a href="#stays">a link</a> and <span class="primary">primary</span> text.</p>
+	</div>
+</section>
+
+<h2>In a LESS theme</h2>
+
+<p>This is the best place to set colours. Copy one of the files in <code>less/themes/</code>, change the palette, then run <code>npm run build</code>. A theme imports <code>variables.less</code>, sets the variables it wants to change, and then imports <code>fusionCSS.less</code>:</p>
+
+<pre><code class="language-css">@import "../variables";
+
+// Light palette
+@colorPrimary:      @teal-700;
+@colorPrimaryText:  @white;          // Text on a primary fill
+@colorPrimaryLight: @teal-50;
+@colorPrimaryDark:  @teal-900;
+@colorPrimaryInk:   @teal-800;       // Primary used as text or an icon on the page
+
+@colorAccent:       @deep-orange-800;
+@colorAccentText:   @white;
+@colorAccentInk:    @deep-orange-900;
+
+// Dark palette (optional, anything left out is derived from the light one)
+@darkColorPrimary:      @teal-200;
+@darkColorPrimaryText:  @black-alpha-87;
+@darkColorAccent:       @deep-orange-200;
+@darkColorBg:           #101418;
+
+@import "../fusionCSS.less";</code></pre>
+
+<p>The <a href="colors.html">Colors</a> page lists the named palette variables such as <code>@teal-700</code>. Any CSS colour works as well.</p>
+
+<h3>Main variables</h3>
+
+<table class="bordered">
+	<thead>
+		<tr><th>Variable</th><th>Used for</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>@colorBg</code> <code>@colorText</code> <code>@colorTextMuted</code></td><td>Page background, body text, and labels, descriptions and table headers</td></tr>
+		<tr><td><code>@colorSurface</code> <code>@colorSurfaceHover</code></td><td>Cards, menus and dropdowns, and hover/selected rows in them</td></tr>
+		<tr><td><code>@colorDivider</code> <code>@colorBorderControl</code></td><td>Decorative lines, and the borders of inputs and other controls (needs 3:1)</td></tr>
+		<tr><td><code>@colorPrimary</code> <code>@colorPrimaryText</code> <code>@colorPrimaryInk</code></td><td>Primary fill, text on that fill, and primary used as text on the page</td></tr>
+		<tr><td><code>@colorPrimaryLight</code> <code>@colorPrimaryDark</code></td><td>Subtle and strong variants, used by <code>.primary-light</code>, <code>.primary-dark</code> and tab hover</td></tr>
+		<tr><td><code>@colorAccent</code> <code>@colorAccentText</code> <code>@colorAccentInk</code></td><td>The same for the accent colour</td></tr>
+		<tr><td><code>@colorLink</code> <code>@colorLinkHover</code> <code>@colorFocus</code></td><td>Links and the keyboard focus ring. They follow <code>@colorPrimaryInk</code> by default.</td></tr>
+		<tr><td><code>@btnColorDanger</code> <code>@btnColorDangerText</code> <code>@btnColorDangerInk</code></td><td>Danger buttons</td></tr>
+		<tr><td><code>@btnColorSecondaryBg</code> <code>@btnColorSecondaryFg</code></td><td>Secondary buttons</td></tr>
+		<tr><td><code>@alertColorSuccessBg</code> <code>@alertColorSuccessFg</code>, and <code>Error</code>, <code>Warning</code>, <code>Info</code></td><td>Alerts and toasts</td></tr>
+		<tr><td><code>@appbarColorBg</code> <code>@appbarColorText</code> <code>@mnuColorBg</code> <code>@mnuColorText</code></td><td>App bar and navigation. They follow the primary colour by default.</td></tr>
+	</tbody>
+</table>
+
+<p>Every one has a dark twin with the same name prefixed <code>dark</code> and a capital letter, so <code>@colorBg</code> becomes <code>@darkColorBg</code> and <code>@btnColorDanger</code> becomes <code>@darkBtnColorDanger</code>. <code>variables.less</code> has the full list, including tables, chips, tabs, pagination, breadcrumbs, the slide-in menu and shadows.</p>
+
+<h3>Fill, text and ink</h3>
+
+<p>Each brand and status colour comes in three parts:</p>
+
+<ul>
+	<li>The <strong>fill</strong> (<code>@colorPrimary</code>) is the background of buttons, the app bar and other solid shapes.</li>
+	<li>The <strong>text</strong> (<code>@colorPrimaryText</code>) goes on top of the fill.</li>
+	<li>The <strong>ink</strong> (<code>@colorPrimaryInk</code>) is the hue used as text or an icon on the page: flat and outline buttons, links, <code>.primary</code> text, focused labels and the select arrow. It needs 4.5:1 against the page, so in light mode it is usually a shade darker than the fill.</li>
+</ul>
+
+<p>Hover colours are worked out from the fill, moving it away from its text colour by <code>@btnHoverLighten</code>.</p>
+
+<h3>Contrast in the build</h3>
+
+<p>With <code>@fcEnforceContrast: true</code> (the default) the build checks each colour against what it sits on and, if it falls short of WCAG 2.2 AA, darkens or lightens it in small steps until it passes. So a primary that is too light for white text still comes out readable. Set it to <code>false</code> to keep your values exactly, and use <code>npm run check-contrast</code> to see the ratios:</p>
+
+<pre><code class="language-bash">npm run check-contrast            # failures only
+npm run check-contrast -- --raw   # your palette as written, before adjustments</code></pre>
+
+<p><code>@fcTextContrast</code> (4.5) and <code>@fcUiContrast</code> (3) set the targets.</p>
+
+<h2>In your own CSS</h2>
+
+<p>To change colours without a build, load your own stylesheet after fusionCSS and set the tokens. Use the same selectors fusionCSS uses so each mode picks up its own values:</p>
+
+<pre><code class="language-css">/* Light */
+:root, [data-theme="light"] {
+	--fc-primary: #00695c;
+	--fc-primary-hover: #00796b;
+	--fc-primary-ink: #00695c;
+	--fc-on-primary: #fff;
+	--fc-link: #00695c;
+	--fc-focus: #00695c;
+}
+
+/* Dark, from the system setting */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--fc-primary: #80cbc4;
+		--fc-primary-hover: #9ed8d2;
+		--fc-primary-ink: #80cbc4;
+		--fc-on-primary: #000;
+		--fc-link: #80cbc4;
+		--fc-focus: #80cbc4;
+	}
+}
+
+/* Dark, forced with data-theme */
+[data-theme="dark"] {
+	--fc-primary: #80cbc4;
+	--fc-primary-hover: #9ed8d2;
+	--fc-primary-ink: #80cbc4;
+	--fc-on-primary: #000;
+	--fc-link: #80cbc4;
+	--fc-focus: #80cbc4;
+}</code></pre>
+
+<p>If the build uses <code>@fcColorModes: manual</code> leave out the media query, and with <code>light</code> only the first block is needed.</p>
+
+<p>Some things to know:</p>
+
+<ul>
+	<li>Tokens don't follow each other. Changing <code>--fc-primary</code> does not change <code>--fc-primary-hover</code>, <code>--fc-primary-ink</code>, <code>--fc-link</code>, the app bar or the navigation, so set each one you need.</li>
+	<li>The build's contrast check can't see these values. Check them yourself, for example with <code>npm run check-contrast</code> against a theme that uses the same colours.</li>
+	<li>Setting a token on any element changes it for that element and everything inside it, so one section of a page can have its own colours:</li>
+</ul>
+
+<pre><code class="language-css">.checkout {
+	--fc-primary: #2e7d32;
+	--fc-primary-hover: #388e3c;
+	--fc-primary-ink: #2e7d32;
+}</code></pre>
+
+<h2>From JavaScript</h2>
+
+<p>Tokens can be set at runtime with <code>style.setProperty</code>. On <code>&lt;html&gt;</code> they apply to the whole page; on any other element they apply to that element and its children:</p>
+
+<pre><code class="language-javascript">var root = document.documentElement;
+
+root.style.setProperty('--fc-primary', '#00695c');
+root.style.setProperty('--fc-primary-hover', '#00796b');
+root.style.setProperty('--fc-primary-ink', '#00695c');
+
+// Back to the stylesheet's colours
+root.style.removeProperty('--fc-primary');</code></pre>
+
+<p>An inline value is used in both light and dark mode. To keep separate colours for each mode, choose the value from <code>fusionCSSTheme.resolved()</code> and set it again in <code>fusionCSSTheme.onChange()</code>:</p>
+
+<pre><code class="language-javascript">var brand = { light: '#00695c', dark: '#80cbc4' };
+
+function applyBrand() {
+	var c = brand[fusionCSSTheme.resolved()];
+	var root = document.documentElement;
+	root.style.setProperty('--fc-primary', c);
+	root.style.setProperty('--fc-primary-ink', c);
+	root.style.setProperty('--fc-on-primary', fusionCSSTheme.resolved() === 'dark' ? '#000' : '#fff');
+}
+
+applyBrand();
+fusionCSSTheme.onChange(applyBrand);</code></pre>
+
+<p>Where only one colour is known, a browser that supports <code>color-mix()</code> can work out the hover colour from it:</p>
+
+<pre><code class="language-css">:root { --fc-primary-hover: color-mix(in srgb, var(--fc-primary), white 12%); }</code></pre>
+
+<script>
+(function () {
+	var demo = document.getElementById('customDemo');
+	var input = document.getElementById('demoPrimary');
+	var props = ['--fc-primary', '--fc-primary-hover', '--fc-primary-ink', '--fc-link', '--fc-focus', '--fc-on-primary'];
+
+	function luminance(hex) {
+		var n = parseInt(hex.slice(1), 16);
+		return [n >> 16, (n >> 8) & 255, n & 255].map(function (v) {
+			v /= 255;
+			return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+		}).reduce(function (sum, v, i) { return sum + v * [0.2126, 0.7152, 0.0722][i]; }, 0);
+	}
+
+	function apply() {
+		var c = input.value;
+		var onDark = luminance(c) < 0.18;
+		demo.style.setProperty('--fc-primary', c);
+		demo.style.setProperty('--fc-primary-hover', 'color-mix(in srgb, ' + c + ', ' + (onDark ? 'white' : 'black') + ' 12%)');
+		demo.style.setProperty('--fc-primary-ink', c);
+		demo.style.setProperty('--fc-link', c);
+		demo.style.setProperty('--fc-focus', c);
+		demo.style.setProperty('--fc-on-primary', onDark ? '#fff' : '#000');
+	}
+
+	input.addEventListener('input', apply);
+	document.getElementById('demoReset').addEventListener('click', function () {
+		props.forEach(function (p) { demo.style.removeProperty(p); });
+	});
+})();
+</script>

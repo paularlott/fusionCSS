@@ -10,6 +10,7 @@ fusionCSS 4 is about colour. The grid, class names and component markup are unch
 
 - Light and dark colour modes. Every colour the components use is a CSS custom property (`--fc-*`); see the Colour Modes page in the docs for the full list.
 - Dark mode follows `prefers-color-scheme`. `data-theme="light"` or `data-theme="dark"` on `<html>` forces a mode, and the attribute also works on an element to theme one section. `color-scheme` is set to match.
+- Colours can be changed without a build by overriding the `--fc-*` properties in CSS or from JavaScript. New Custom Colours docs page.
 - `@fcColorModes` (`auto`, `manual`, `light`) to limit which modes a build supports.
 - `@dark...` variables for every colour, so a theme can set its dark palette. Unset values are derived from the light palette.
 - `@fcEnforceContrast` (on by default): the build nudges any token below WCAG 2.2 AA (4.5:1 text, 3:1 control borders, focus rings and icons) until it passes.

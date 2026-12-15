@@ -110,14 +110,14 @@ document.addEventListener('fusioncss:themechange', function (e) {
 
 <p>Sites with a strict Content Security Policy can serve the snippet as a small file instead, loaded without <code>defer</code> or <code>async</code>.</p>
 
-<h2>Tokens</h2>
+<h2 id="tokens">Tokens</h2>
 
 <p>Components read these custom properties. Override any of them in your own CSS, for one mode or both:</p>
 
 <pre><code class="language-css">:root { --fc-primary: #00695c; --fc-primary-ink: #00695c; }
 [data-theme="dark"] { --fc-primary: #80cbc4; --fc-on-primary: #000; }</code></pre>
 
-<p>Values set this way skip the build's contrast check, so check them yourself.</p>
+<p>Values set this way skip the build's contrast check, so check them yourself. <a href="custom-colours.html">Custom Colours</a> covers setting colours in a theme, in CSS and from JavaScript, including the selectors for each mode.</p>
 
 <table class="bordered">
 	<thead>
